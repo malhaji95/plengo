@@ -31,9 +31,9 @@ class Bookmark {
     required this.userCard,
     required this.group,
   });
-  
+
   factory Bookmark.fromJson(Map<String, Object?> json) => _$BookmarkFromJson(json);
-  
+
   final String id;
   final BookmarkItemType itemType;
   final String itemId;

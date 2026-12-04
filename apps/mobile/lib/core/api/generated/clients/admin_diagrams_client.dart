@@ -38,26 +38,18 @@ abstract class AdminDiagramsClient {
   });
 
   @POST('/api/v1/admin/diagrams')
-  Future<AdminDiagramEnvelope> adminCreateDiagram({
-    @Body() required CreateDiagramRequest body,
-  });
+  Future<AdminDiagramEnvelope> adminCreateDiagram({@Body() required CreateDiagramRequest body});
 
   /// The diagram import layout with example rows, as CSV or XLSX.
   @GET('/api/v1/admin/diagrams/import/template')
-  Future<void> adminDiagramImportTemplate({
-    @Query('format') required ImportFormat format,
-  });
+  Future<void> adminDiagramImportTemplate({@Query('format') required ImportFormat format});
 
   /// One row per label (diagram_ref groups rows). A dry run validates and lists the image files needed; the real run creates every diagram in one transaction, or nothing when any row has an error.
   @POST('/api/v1/admin/diagrams/import')
-  Future<DiagramImportResultEnvelope> adminImportDiagrams({
-    @Body() required DiagramImportRequest body,
-  });
+  Future<DiagramImportResultEnvelope> adminImportDiagrams({@Body() required DiagramImportRequest body});
 
   @GET('/api/v1/admin/diagrams/{id}')
-  Future<AdminDiagramEnvelope> adminGetDiagram({
-    @Path('id') required String id,
-  });
+  Future<AdminDiagramEnvelope> adminGetDiagram({@Path('id') required String id});
 
   @PATCH('/api/v1/admin/diagrams/{id}')
   Future<AdminDiagramEnvelope> adminUpdateDiagram({
@@ -66,9 +58,7 @@ abstract class AdminDiagramsClient {
   });
 
   @DELETE('/api/v1/admin/diagrams/{id}')
-  Future<DeletedResultEnvelope> adminDeleteDiagram({
-    @Path('id') required String id,
-  });
+  Future<DeletedResultEnvelope> adminDeleteDiagram({@Path('id') required String id});
 
   @POST('/api/v1/admin/diagrams/{id}/status')
   Future<AdminDiagramEnvelope> adminSetDiagramStatus({

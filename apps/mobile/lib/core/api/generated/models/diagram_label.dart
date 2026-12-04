@@ -8,15 +8,10 @@ part 'diagram_label.g.dart';
 
 @JsonSerializable()
 class DiagramLabel {
-  const DiagramLabel({
-    required this.number,
-    required this.answers,
-    this.x,
-    this.y,
-  });
-  
+  const DiagramLabel({required this.number, required this.answers, this.x, this.y});
+
   factory DiagramLabel.fromJson(Map<String, Object?> json) => _$DiagramLabelFromJson(json);
-  
+
   final int number;
   @JsonKey(includeIfNull: false)
   final num? x;

@@ -13,10 +13,9 @@ DiagramLabel _$DiagramLabelFromJson(Map<String, dynamic> json) => DiagramLabel(
   y: json['y'] as num?,
 );
 
-Map<String, dynamic> _$DiagramLabelToJson(DiagramLabel instance) =>
-    <String, dynamic>{
-      'number': instance.number,
-      'x': ?instance.x,
-      'y': ?instance.y,
-      'answers': instance.answers,
-    };
+Map<String, dynamic> _$DiagramLabelToJson(DiagramLabel instance) => <String, dynamic>{
+  'number': instance.number,
+  'x': ?instance.x,
+  'y': ?instance.y,
+  'answers': instance.answers,
+};

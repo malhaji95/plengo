@@ -24,9 +24,9 @@ class AdminLoyaltyReward {
     required this.createdAt,
     required this.updatedAt,
   });
-  
+
   factory AdminLoyaltyReward.fromJson(Map<String, Object?> json) => _$AdminLoyaltyRewardFromJson(json);
-  
+
   final String id;
   final String titleAr;
   @JsonKey(includeIfNull: true)

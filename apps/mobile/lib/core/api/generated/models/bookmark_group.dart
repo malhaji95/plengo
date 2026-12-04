@@ -19,9 +19,9 @@ class BookmarkGroup {
     required this.deckTitle,
     required this.ownDeck,
   });
-  
+
   factory BookmarkGroup.fromJson(Map<String, Object?> json) => _$BookmarkGroupFromJson(json);
-  
+
   @JsonKey(includeIfNull: true)
   final String? subjectId;
   @JsonKey(includeIfNull: true)

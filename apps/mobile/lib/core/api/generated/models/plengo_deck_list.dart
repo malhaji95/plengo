@@ -10,12 +10,10 @@ part 'plengo_deck_list.g.dart';
 
 @JsonSerializable()
 class PlengoDeckList {
-  const PlengoDeckList({
-    required this.groups,
-  });
-  
+  const PlengoDeckList({required this.groups});
+
   factory PlengoDeckList.fromJson(Map<String, Object?> json) => _$PlengoDeckListFromJson(json);
-  
+
   final List<PlengoDeckGroup> groups;
 
   Map<String, Object?> toJson() => _$PlengoDeckListToJson(this);

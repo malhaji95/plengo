@@ -7,13 +7,11 @@ part of 'question_free_request.dart';
 // **************************************************************************
 
 QuestionFreeRequest _$QuestionFreeRequestFromJson(Map<String, dynamic> json) =>
-    QuestionFreeRequest(
-      mode: $enumDecode(_$QuestionFreeRequestModeEnumMap, json['mode']),
-    );
+    QuestionFreeRequest(mode: $enumDecode(_$QuestionFreeRequestModeEnumMap, json['mode']));
 
-Map<String, dynamic> _$QuestionFreeRequestToJson(
-  QuestionFreeRequest instance,
-) => <String, dynamic>{'mode': instance.mode};
+Map<String, dynamic> _$QuestionFreeRequestToJson(QuestionFreeRequest instance) => <String, dynamic>{
+  'mode': instance.mode,
+};
 
 const _$QuestionFreeRequestModeEnumMap = {
   QuestionFreeRequestMode.rule: 'rule',

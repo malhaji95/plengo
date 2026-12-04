@@ -10,14 +10,11 @@ part 'loyalty_redeem_result_envelope.g.dart';
 
 @JsonSerializable()
 class LoyaltyRedeemResultEnvelope {
-  const LoyaltyRedeemResultEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
-  factory LoyaltyRedeemResultEnvelope.fromJson(Map<String, Object?> json) => _$LoyaltyRedeemResultEnvelopeFromJson(json);
-  
+  const LoyaltyRedeemResultEnvelope({required this.success, required this.data, required this.error});
+
+  factory LoyaltyRedeemResultEnvelope.fromJson(Map<String, Object?> json) =>
+      _$LoyaltyRedeemResultEnvelopeFromJson(json);
+
   final bool success;
   final LoyaltyRedeemResult data;
   final dynamic error;

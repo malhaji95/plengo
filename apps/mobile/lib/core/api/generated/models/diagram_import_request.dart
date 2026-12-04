@@ -18,9 +18,9 @@ class DiagramImportRequest {
     this.images,
     this.publish,
   });
-  
+
   factory DiagramImportRequest.fromJson(Map<String, Object?> json) => _$DiagramImportRequestFromJson(json);
-  
+
   final ImportFormat format;
   final String fileName;
   final String contentBase64;

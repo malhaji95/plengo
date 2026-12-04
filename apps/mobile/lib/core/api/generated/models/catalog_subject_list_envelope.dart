@@ -10,14 +10,10 @@ part 'catalog_subject_list_envelope.g.dart';
 
 @JsonSerializable()
 class CatalogSubjectListEnvelope {
-  const CatalogSubjectListEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
+  const CatalogSubjectListEnvelope({required this.success, required this.data, required this.error});
+
   factory CatalogSubjectListEnvelope.fromJson(Map<String, Object?> json) => _$CatalogSubjectListEnvelopeFromJson(json);
-  
+
   final bool success;
   final CatalogSubjectList data;
   final dynamic error;

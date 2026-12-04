@@ -11,14 +11,10 @@ part 'mark_answer_correct_result.g.dart';
 
 @JsonSerializable()
 class MarkAnswerCorrectResult {
-  const MarkAnswerCorrectResult({
-    required this.questionId,
-    required this.result,
-    required this.attempt,
-  });
-  
+  const MarkAnswerCorrectResult({required this.questionId, required this.result, required this.attempt});
+
   factory MarkAnswerCorrectResult.fromJson(Map<String, Object?> json) => _$MarkAnswerCorrectResultFromJson(json);
-  
+
   final String questionId;
   final CheckResult result;
   final AttemptSummary attempt;

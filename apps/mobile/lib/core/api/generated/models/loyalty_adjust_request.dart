@@ -8,13 +8,10 @@ part 'loyalty_adjust_request.g.dart';
 
 @JsonSerializable()
 class LoyaltyAdjustRequest {
-  const LoyaltyAdjustRequest({
-    required this.delta,
-    required this.note,
-  });
-  
+  const LoyaltyAdjustRequest({required this.delta, required this.note});
+
   factory LoyaltyAdjustRequest.fromJson(Map<String, Object?> json) => _$LoyaltyAdjustRequestFromJson(json);
-  
+
   final int delta;
   final String note;
 

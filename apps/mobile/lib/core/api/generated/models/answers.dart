@@ -8,13 +8,10 @@ part 'answers.g.dart';
 
 @JsonSerializable()
 class Answers {
-  const Answers({
-    required this.number,
-    required this.answer,
-  });
-  
+  const Answers({required this.number, required this.answer});
+
   factory Answers.fromJson(Map<String, Object?> json) => _$AnswersFromJson(json);
-  
+
   final int number;
   final String answer;
 

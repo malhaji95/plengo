@@ -21,9 +21,9 @@ class CreateDiagramRequest {
     this.description,
     this.publish,
   });
-  
+
   factory CreateDiagramRequest.fromJson(Map<String, Object?> json) => _$CreateDiagramRequestFromJson(json);
-  
+
   final String subjectId;
   @JsonKey(includeIfNull: false)
   final String? teacherTrackId;

@@ -10,14 +10,10 @@ part 'diagram_check_result_envelope.g.dart';
 
 @JsonSerializable()
 class DiagramCheckResultEnvelope {
-  const DiagramCheckResultEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
+  const DiagramCheckResultEnvelope({required this.success, required this.data, required this.error});
+
   factory DiagramCheckResultEnvelope.fromJson(Map<String, Object?> json) => _$DiagramCheckResultEnvelopeFromJson(json);
-  
+
   final bool success;
   final DiagramCheckResult data;
   final dynamic error;

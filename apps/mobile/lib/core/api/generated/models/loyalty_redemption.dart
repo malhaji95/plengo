@@ -23,9 +23,9 @@ class LoyaltyRedemption {
     required this.createdAt,
     required this.handledAt,
   });
-  
+
   factory LoyaltyRedemption.fromJson(Map<String, Object?> json) => _$LoyaltyRedemptionFromJson(json);
-  
+
   final String id;
   final String rewardId;
   final String titleAr;

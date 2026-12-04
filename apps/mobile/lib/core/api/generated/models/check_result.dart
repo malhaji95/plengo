@@ -15,9 +15,9 @@ class CheckResult {
     required this.explanation,
     this.pointsEarned,
   });
-  
+
   factory CheckResult.fromJson(Map<String, Object?> json) => _$CheckResultFromJson(json);
-  
+
   final bool isCorrect;
   @JsonKey(includeIfNull: true)
   final String? correctOptionId;

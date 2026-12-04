@@ -356,6 +356,7 @@ export function createContainer(
     questionRepo,
     quizRepo,
     flashcardRepo,
+    diagramRepo,
     flashcards,
     userContent,
     structureRepo,

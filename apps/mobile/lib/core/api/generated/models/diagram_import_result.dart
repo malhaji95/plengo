@@ -20,9 +20,9 @@ class DiagramImportResult {
     required this.errors,
     required this.createdIds,
   });
-  
+
   factory DiagramImportResult.fromJson(Map<String, Object?> json) => _$DiagramImportResultFromJson(json);
-  
+
   final bool dryRun;
   final int totalRows;
   final List<DiagramImportPreview> diagrams;

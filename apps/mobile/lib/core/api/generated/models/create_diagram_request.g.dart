@@ -6,15 +6,11 @@ part of 'create_diagram_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-CreateDiagramRequest _$CreateDiagramRequestFromJson(
-  Map<String, dynamic> json,
-) => CreateDiagramRequest(
+CreateDiagramRequest _$CreateDiagramRequestFromJson(Map<String, dynamic> json) => CreateDiagramRequest(
   subjectId: json['subjectId'] as String,
   titleAr: json['titleAr'] as String,
   imageMediaId: json['imageMediaId'] as String,
-  labels: (json['labels'] as List<dynamic>)
-      .map((e) => DiagramLabel.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  labels: (json['labels'] as List<dynamic>).map((e) => DiagramLabel.fromJson(e as Map<String, dynamic>)).toList(),
   teacherTrackId: json['teacherTrackId'] as String?,
   unitId: json['unitId'] as String?,
   lessonId: json['lessonId'] as String?,
@@ -22,9 +18,7 @@ CreateDiagramRequest _$CreateDiagramRequestFromJson(
   publish: json['publish'] as bool?,
 );
 
-Map<String, dynamic> _$CreateDiagramRequestToJson(
-  CreateDiagramRequest instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$CreateDiagramRequestToJson(CreateDiagramRequest instance) => <String, dynamic>{
   'subjectId': instance.subjectId,
   'teacherTrackId': ?instance.teacherTrackId,
   'unitId': ?instance.unitId,

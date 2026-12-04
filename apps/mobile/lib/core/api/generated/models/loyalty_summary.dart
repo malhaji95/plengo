@@ -19,9 +19,9 @@ class LoyaltySummary {
     required this.day,
     required this.rules,
   });
-  
+
   factory LoyaltySummary.fromJson(Map<String, Object?> json) => _$LoyaltySummaryFromJson(json);
-  
+
   final bool enabled;
   final int balance;
   final int earnedToday;

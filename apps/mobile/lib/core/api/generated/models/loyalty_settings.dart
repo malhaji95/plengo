@@ -14,9 +14,9 @@ class LoyaltySettings {
     required this.dailyCap,
     required this.pointsPerCorrectQuestion,
   });
-  
+
   factory LoyaltySettings.fromJson(Map<String, Object?> json) => _$LoyaltySettingsFromJson(json);
-  
+
   final bool enabled;
   final int pointsPerReview;
   final int dailyCap;

@@ -21,9 +21,9 @@ class PracticeDiagram {
     required this.labels,
     required this.contentVersion,
   });
-  
+
   factory PracticeDiagram.fromJson(Map<String, Object?> json) => _$PracticeDiagramFromJson(json);
-  
+
   final String id;
   final String subjectId;
   @JsonKey(includeIfNull: true)

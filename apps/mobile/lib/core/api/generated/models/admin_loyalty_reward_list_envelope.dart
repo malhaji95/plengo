@@ -10,14 +10,11 @@ part 'admin_loyalty_reward_list_envelope.g.dart';
 
 @JsonSerializable()
 class AdminLoyaltyRewardListEnvelope {
-  const AdminLoyaltyRewardListEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
-  factory AdminLoyaltyRewardListEnvelope.fromJson(Map<String, Object?> json) => _$AdminLoyaltyRewardListEnvelopeFromJson(json);
-  
+  const AdminLoyaltyRewardListEnvelope({required this.success, required this.data, required this.error});
+
+  factory AdminLoyaltyRewardListEnvelope.fromJson(Map<String, Object?> json) =>
+      _$AdminLoyaltyRewardListEnvelopeFromJson(json);
+
   final bool success;
   final AdminLoyaltyRewardList data;
   final dynamic error;

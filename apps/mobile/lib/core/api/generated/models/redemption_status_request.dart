@@ -10,13 +10,10 @@ part 'redemption_status_request.g.dart';
 
 @JsonSerializable()
 class RedemptionStatusRequest {
-  const RedemptionStatusRequest({
-    required this.status,
-    this.note,
-  });
-  
+  const RedemptionStatusRequest({required this.status, this.note});
+
   factory RedemptionStatusRequest.fromJson(Map<String, Object?> json) => _$RedemptionStatusRequestFromJson(json);
-  
+
   final RedemptionStatusRequestStatus status;
   @JsonKey(includeIfNull: false)
   final String? note;

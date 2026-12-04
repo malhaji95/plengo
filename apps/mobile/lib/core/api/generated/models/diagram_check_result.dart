@@ -16,9 +16,9 @@ class DiagramCheckResult {
     required this.totalCount,
     required this.labels,
   });
-  
+
   factory DiagramCheckResult.fromJson(Map<String, Object?> json) => _$DiagramCheckResultFromJson(json);
-  
+
   final String diagramId;
   final int correctCount;
   final int totalCount;

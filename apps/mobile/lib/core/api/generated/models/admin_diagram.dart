@@ -34,9 +34,9 @@ class AdminDiagram {
     required this.createdAt,
     required this.updatedAt,
   });
-  
+
   factory AdminDiagram.fromJson(Map<String, Object?> json) => _$AdminDiagramFromJson(json);
-  
+
   final String id;
   final String subjectId;
   final String subjectNameAr;

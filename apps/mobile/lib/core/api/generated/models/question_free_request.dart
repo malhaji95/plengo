@@ -10,12 +10,10 @@ part 'question_free_request.g.dart';
 
 @JsonSerializable()
 class QuestionFreeRequest {
-  const QuestionFreeRequest({
-    required this.mode,
-  });
-  
+  const QuestionFreeRequest({required this.mode});
+
   factory QuestionFreeRequest.fromJson(Map<String, Object?> json) => _$QuestionFreeRequestFromJson(json);
-  
+
   final QuestionFreeRequestMode mode;
 
   Map<String, Object?> toJson() => _$QuestionFreeRequestToJson(this);

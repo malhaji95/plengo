@@ -10,14 +10,10 @@ part 'student_diagram_list_envelope.g.dart';
 
 @JsonSerializable()
 class StudentDiagramListEnvelope {
-  const StudentDiagramListEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
+  const StudentDiagramListEnvelope({required this.success, required this.data, required this.error});
+
   factory StudentDiagramListEnvelope.fromJson(Map<String, Object?> json) => _$StudentDiagramListEnvelopeFromJson(json);
-  
+
   final bool success;
   final StudentDiagramList data;
   final dynamic error;

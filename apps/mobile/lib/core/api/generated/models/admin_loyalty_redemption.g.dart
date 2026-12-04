@@ -6,9 +6,7 @@ part of 'admin_loyalty_redemption.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AdminLoyaltyRedemption _$AdminLoyaltyRedemptionFromJson(
-  Map<String, dynamic> json,
-) => AdminLoyaltyRedemption(
+AdminLoyaltyRedemption _$AdminLoyaltyRedemptionFromJson(Map<String, dynamic> json) => AdminLoyaltyRedemption(
   id: json['id'] as String,
   rewardId: json['rewardId'] as String,
   titleAr: json['titleAr'] as String,
@@ -25,9 +23,7 @@ AdminLoyaltyRedemption _$AdminLoyaltyRedemptionFromJson(
   handledByAdminId: json['handledByAdminId'] as String?,
 );
 
-Map<String, dynamic> _$AdminLoyaltyRedemptionToJson(
-  AdminLoyaltyRedemption instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$AdminLoyaltyRedemptionToJson(AdminLoyaltyRedemption instance) => <String, dynamic>{
   'id': instance.id,
   'rewardId': instance.rewardId,
   'titleAr': instance.titleAr,
@@ -44,10 +40,7 @@ Map<String, dynamic> _$AdminLoyaltyRedemptionToJson(
   'handledByAdminId': instance.handledByAdminId,
 };
 
-const _$LoyaltyRewardKindEnumMap = {
-  LoyaltyRewardKind.unlockDeck: 'unlock_deck',
-  LoyaltyRewardKind.custom: 'custom',
-};
+const _$LoyaltyRewardKindEnumMap = {LoyaltyRewardKind.unlockDeck: 'unlock_deck', LoyaltyRewardKind.custom: 'custom'};
 
 const _$LoyaltyRedemptionStatusEnumMap = {
   LoyaltyRedemptionStatus.pending: 'pending',

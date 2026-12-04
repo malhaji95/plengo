@@ -19,9 +19,9 @@ class CreateLoyaltyRewardRequest {
     this.isActive,
     this.sortOrder,
   });
-  
+
   factory CreateLoyaltyRewardRequest.fromJson(Map<String, Object?> json) => _$CreateLoyaltyRewardRequestFromJson(json);
-  
+
   final String titleAr;
   @JsonKey(includeIfNull: false)
   final String? description;

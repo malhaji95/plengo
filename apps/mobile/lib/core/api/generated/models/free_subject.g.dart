@@ -13,10 +13,9 @@ FreeSubject _$FreeSubjectFromJson(Map<String, dynamic> json) => FreeSubject(
   coverUrl: json['coverUrl'] as String?,
 );
 
-Map<String, dynamic> _$FreeSubjectToJson(FreeSubject instance) =>
-    <String, dynamic>{
-      'subjectId': instance.subjectId,
-      'nameAr': instance.nameAr,
-      'freeCount': instance.freeCount,
-      'coverUrl': instance.coverUrl,
-    };
+Map<String, dynamic> _$FreeSubjectToJson(FreeSubject instance) => <String, dynamic>{
+  'subjectId': instance.subjectId,
+  'nameAr': instance.nameAr,
+  'freeCount': instance.freeCount,
+  'coverUrl': instance.coverUrl,
+};

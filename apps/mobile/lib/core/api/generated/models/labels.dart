@@ -8,13 +8,10 @@ part 'labels.g.dart';
 
 @JsonSerializable()
 class Labels {
-  const Labels({
-    required this.number,
-    required this.answers,
-  });
-  
+  const Labels({required this.number, required this.answers});
+
   factory Labels.fromJson(Map<String, Object?> json) => _$LabelsFromJson(json);
-  
+
   final int number;
   final List<String> answers;
 

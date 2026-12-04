@@ -8,13 +8,10 @@ part 'uncategorized.g.dart';
 
 @JsonSerializable()
 class Uncategorized {
-  const Uncategorized({
-    required this.questionCount,
-    required this.accessibleCount,
-  });
-  
+  const Uncategorized({required this.questionCount, required this.accessibleCount});
+
   factory Uncategorized.fromJson(Map<String, Object?> json) => _$UncategorizedFromJson(json);
-  
+
   final int questionCount;
   final int accessibleCount;
 

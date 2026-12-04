@@ -19,9 +19,9 @@ class AdminStudentLoyalty {
     required this.redemptions,
     required this.unlockedDeckIds,
   });
-  
+
   factory AdminStudentLoyalty.fromJson(Map<String, Object?> json) => _$AdminStudentLoyaltyFromJson(json);
-  
+
   final String userId;
   final int balance;
   final int earnedToday;

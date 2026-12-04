@@ -18,9 +18,9 @@ class StudentQuestionCategory {
     required this.questionCount,
     required this.accessibleCount,
   });
-  
+
   factory StudentQuestionCategory.fromJson(Map<String, Object?> json) => _$StudentQuestionCategoryFromJson(json);
-  
+
   final String id;
   @JsonKey(includeIfNull: true)
   final String? subjectId;

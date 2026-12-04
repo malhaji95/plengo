@@ -14,11 +14,10 @@ CheckResult _$CheckResultFromJson(Map<String, dynamic> json) => CheckResult(
   pointsEarned: (json['pointsEarned'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$CheckResultToJson(CheckResult instance) =>
-    <String, dynamic>{
-      'isCorrect': instance.isCorrect,
-      'correctOptionId': instance.correctOptionId,
-      'correctAnswer': instance.correctAnswer,
-      'explanation': instance.explanation,
-      'pointsEarned': ?instance.pointsEarned,
-    };
+Map<String, dynamic> _$CheckResultToJson(CheckResult instance) => <String, dynamic>{
+  'isCorrect': instance.isCorrect,
+  'correctOptionId': instance.correctOptionId,
+  'correctAnswer': instance.correctAnswer,
+  'explanation': instance.explanation,
+  'pointsEarned': ?instance.pointsEarned,
+};

@@ -6,21 +6,15 @@ part of 'diagram_practice_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DiagramPracticeRequest _$DiagramPracticeRequestFromJson(
-  Map<String, dynamic> json,
-) => DiagramPracticeRequest(
+DiagramPracticeRequest _$DiagramPracticeRequestFromJson(Map<String, dynamic> json) => DiagramPracticeRequest(
   subjectId: json['subjectId'] as String,
   count: (json['count'] as num).toInt(),
   teacherTrackId: json['teacherTrackId'] as String?,
   unitId: json['unitId'] as String?,
-  lessonIds: (json['lessonIds'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
+  lessonIds: (json['lessonIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
 );
 
-Map<String, dynamic> _$DiagramPracticeRequestToJson(
-  DiagramPracticeRequest instance,
-) => <String, dynamic>{
+Map<String, dynamic> _$DiagramPracticeRequestToJson(DiagramPracticeRequest instance) => <String, dynamic>{
   'subjectId': instance.subjectId,
   'teacherTrackId': ?instance.teacherTrackId,
   'unitId': ?instance.unitId,

@@ -156,10 +156,17 @@ class _OutlineViewState extends ConsumerState<_OutlineView> {
   }
 }
 
-/// [lockedLessonIds] for the page: the subject's quizzes and decks are only fetched without access.
+/// The page's locked lessons: the server's per-lesson lock from the progress endpoint
+/// ([serverLockedLessonIds]); without it (offline, an older server) [lockedLessonIds], for which the
+/// subject's quizzes and decks are fetched.
 Set<String> _lockedLessons(WidgetRef ref, SubjectOutline outline, ScopeProgress? progress) {
   if (outline.access.hasAccess) return const {};
   final id = outline.subject.id;
+  // Nothing locked (and nothing else fetched) until the progress answers.
+  final state = ref.watch(progressProvider((subjectId: id, teacherTrackId: null)));
+  if (state.isLoading && !state.hasValue && !state.hasError) return const {};
+  final server = serverLockedLessonIds(outline, progress);
+  if (server != null) return server;
   return lockedLessonIds(
         outline: outline,
         quizzes: ref.watch(quizzesProvider((subjectId: id, teacherTrackId: null, unitId: null, lessonId: null))),

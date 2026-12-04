@@ -12,9 +12,8 @@ ImportError _$ImportErrorFromJson(Map<String, dynamic> json) => ImportError(
   message: json['message'] as String,
 );
 
-Map<String, dynamic> _$ImportErrorToJson(ImportError instance) =>
-    <String, dynamic>{
-      'rowNumber': instance.rowNumber,
-      'field': instance.field,
-      'message': instance.message,
-    };
+Map<String, dynamic> _$ImportErrorToJson(ImportError instance) => <String, dynamic>{
+  'rowNumber': instance.rowNumber,
+  'field': instance.field,
+  'message': instance.message,
+};

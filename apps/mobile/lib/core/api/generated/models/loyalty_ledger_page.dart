@@ -10,12 +10,10 @@ part 'loyalty_ledger_page.g.dart';
 
 @JsonSerializable()
 class LoyaltyLedgerPage {
-  const LoyaltyLedgerPage({
-    required this.items,
-  });
-  
+  const LoyaltyLedgerPage({required this.items});
+
   factory LoyaltyLedgerPage.fromJson(Map<String, Object?> json) => _$LoyaltyLedgerPageFromJson(json);
-  
+
   final List<LoyaltyLedgerEntry> items;
 
   Map<String, Object?> toJson() => _$LoyaltyLedgerPageToJson(this);

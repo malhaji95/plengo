@@ -29,17 +29,13 @@ abstract class AdminLoyaltyClient {
   Future<LoyaltySettingsEnvelope> adminGetLoyaltySettings();
 
   @PUT('/api/v1/admin/settings/loyalty')
-  Future<LoyaltySettingsEnvelope> adminUpdateLoyaltySettings({
-    @Body() required LoyaltySettings body,
-  });
+  Future<LoyaltySettingsEnvelope> adminUpdateLoyaltySettings({@Body() required LoyaltySettings body});
 
   @GET('/api/v1/admin/loyalty/rewards')
   Future<AdminLoyaltyRewardListEnvelope> adminListLoyaltyRewards();
 
   @POST('/api/v1/admin/loyalty/rewards')
-  Future<AdminLoyaltyRewardEnvelope> adminCreateLoyaltyReward({
-    @Body() required CreateLoyaltyRewardRequest body,
-  });
+  Future<AdminLoyaltyRewardEnvelope> adminCreateLoyaltyReward({@Body() required CreateLoyaltyRewardRequest body});
 
   @PATCH('/api/v1/admin/loyalty/rewards/{id}')
   Future<AdminLoyaltyRewardEnvelope> adminUpdateLoyaltyReward({
@@ -48,9 +44,7 @@ abstract class AdminLoyaltyClient {
   });
 
   @DELETE('/api/v1/admin/loyalty/rewards/{id}')
-  Future<DeletedResultEnvelope> adminDeleteLoyaltyReward({
-    @Path('id') required String id,
-  });
+  Future<DeletedResultEnvelope> adminDeleteLoyaltyReward({@Path('id') required String id});
 
   @GET('/api/v1/admin/loyalty/redemptions')
   Future<AdminLoyaltyRedemptionPageEnvelope> adminListLoyaltyRedemptions({
@@ -68,9 +62,7 @@ abstract class AdminLoyaltyClient {
   });
 
   @GET('/api/v1/admin/students/{id}/loyalty')
-  Future<AdminStudentLoyaltyEnvelope> adminGetStudentLoyalty({
-    @Path('id') required String id,
-  });
+  Future<AdminStudentLoyaltyEnvelope> adminGetStudentLoyalty({@Path('id') required String id});
 
   @POST('/api/v1/admin/students/{id}/loyalty/adjust')
   Future<AdminStudentLoyaltyEnvelope> adminAdjustStudentLoyalty({

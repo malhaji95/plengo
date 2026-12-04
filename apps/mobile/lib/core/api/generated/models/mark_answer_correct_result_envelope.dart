@@ -10,14 +10,11 @@ part 'mark_answer_correct_result_envelope.g.dart';
 
 @JsonSerializable()
 class MarkAnswerCorrectResultEnvelope {
-  const MarkAnswerCorrectResultEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
-  factory MarkAnswerCorrectResultEnvelope.fromJson(Map<String, Object?> json) => _$MarkAnswerCorrectResultEnvelopeFromJson(json);
-  
+  const MarkAnswerCorrectResultEnvelope({required this.success, required this.data, required this.error});
+
+  factory MarkAnswerCorrectResultEnvelope.fromJson(Map<String, Object?> json) =>
+      _$MarkAnswerCorrectResultEnvelopeFromJson(json);
+
   final bool success;
   final MarkAnswerCorrectResult data;
   final dynamic error;

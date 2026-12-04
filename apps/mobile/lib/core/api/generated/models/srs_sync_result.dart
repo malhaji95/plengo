@@ -16,9 +16,9 @@ class SrsSyncResult {
     required this.pointsEarned,
     required this.states,
   });
-  
+
   factory SrsSyncResult.fromJson(Map<String, Object?> json) => _$SrsSyncResultFromJson(json);
-  
+
   final int acceptedLogs;
   final int appliedStates;
   final int pointsEarned;

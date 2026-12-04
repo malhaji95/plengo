@@ -15,9 +15,9 @@ class DiagramPracticeRequest {
     this.unitId,
     this.lessonIds,
   });
-  
+
   factory DiagramPracticeRequest.fromJson(Map<String, Object?> json) => _$DiagramPracticeRequestFromJson(json);
-  
+
   final String subjectId;
   @JsonKey(includeIfNull: false)
   final String? teacherTrackId;

@@ -5055,6 +5055,9 @@ export interface components {
             flashcardsTotal: number;
             completionPercent: number;
             lessonId: string;
+            accessibleItems?: number;
+            lockedItems?: number;
+            locked?: boolean;
         };
         LoyaltyAdjustRequest: {
             delta: number;

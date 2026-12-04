@@ -10,14 +10,11 @@ part 'student_question_category_list_envelope.g.dart';
 
 @JsonSerializable()
 class StudentQuestionCategoryListEnvelope {
-  const StudentQuestionCategoryListEnvelope({
-    required this.success,
-    required this.data,
-    required this.error,
-  });
-  
-  factory StudentQuestionCategoryListEnvelope.fromJson(Map<String, Object?> json) => _$StudentQuestionCategoryListEnvelopeFromJson(json);
-  
+  const StudentQuestionCategoryListEnvelope({required this.success, required this.data, required this.error});
+
+  factory StudentQuestionCategoryListEnvelope.fromJson(Map<String, Object?> json) =>
+      _$StudentQuestionCategoryListEnvelopeFromJson(json);
+
   final bool success;
   final StudentQuestionCategoryList data;
   final dynamic error;

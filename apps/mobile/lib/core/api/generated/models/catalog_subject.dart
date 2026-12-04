@@ -23,9 +23,9 @@ class CatalogSubject {
     required this.isActive,
     required this.hasAccess,
   });
-  
+
   factory CatalogSubject.fromJson(Map<String, Object?> json) => _$CatalogSubjectFromJson(json);
-  
+
   final String id;
   final String educationLevelId;
   @JsonKey(includeIfNull: true)

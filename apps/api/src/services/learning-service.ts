@@ -9,6 +9,7 @@ import type {
 import { AppError } from '../lib/app-error.js';
 import type { AttemptRepository } from '../repositories/attempt-repository.js';
 import type { BookmarkRepository, BookmarkRow } from '../repositories/bookmark-repository.js';
+import type { DiagramRepository } from '../repositories/diagram-repository.js';
 import type { FlashcardRepository } from '../repositories/flashcard-repository.js';
 import type { LearningRepository } from '../repositories/learning-repository.js';
 import {
@@ -21,7 +22,7 @@ import type { QuizRepository } from '../repositories/quiz-repository.js';
 import type { SrsRepository } from '../repositories/srs-repository.js';
 import type { StructureRepository } from '../repositories/structure-repository.js';
 import type { TeacherRepository } from '../repositories/teacher-repository.js';
-import type { AccessService } from './access-service.js';
+import { subjectScope, trackScope, type AccessService } from './access-service.js';
 import type { ConfigService } from './config-service.js';
 import { assertVisibleScope } from './content-placement.js';
 import { SIGNED_URL_TTL_SECONDS, type FlashcardService } from './flashcard-service.js';
@@ -45,6 +46,8 @@ export function createLearningService(deps: {
   questionRepo: QuestionRepository;
   quizRepo: QuizRepository;
   flashcardRepo: FlashcardRepository;
+  /** Diagrams only decide which lessons are open (they have no completion). */
+  diagramRepo: DiagramRepository;
   flashcards: FlashcardService;
   userContent: UserContentService;
   structureRepo: StructureRepository;
@@ -61,6 +64,7 @@ export function createLearningService(deps: {
     questionRepo,
     quizRepo,
     flashcardRepo,
+    diagramRepo,
     flashcards: cards,
     userContent,
     structureRepo,
@@ -443,7 +447,7 @@ export function createLearningService(deps: {
       await assertVisibleScope({ structureRepo, teacherRepo }, subjectId, teacherTrackId);
       const ctx = await access.context(userId);
 
-      const [qRows, zRows, cRows, pointer] = await Promise.all([
+      const [qRows, zRows, cRows, dRows, pointer] = await Promise.all([
         questionRepo.publishedRowsInScope(subjectId, teacherTrackId),
         quizRepo.list({
           subjectId,
@@ -452,6 +456,7 @@ export function createLearningService(deps: {
           status: 'published',
         }),
         flashcardRepo.publishedCardsInScope(subjectId, teacherTrackId),
+        diagramRepo.publishedInScope(teacherTrackId ? trackScope(teacherTrackId) : subjectScope(subjectId)),
         repo.progressPointer(userId, subjectId, teacherTrackId),
       ]);
 
@@ -488,15 +493,50 @@ export function createLearningService(deps: {
       const studiedIds = new Set(studied.map((r) => r.id!));
       const calc = (pick: (i: Item) => boolean) => counts(qs, attempted, zs, completed, cs, studiedIds, pick);
 
+      // Which lessons the student can open (v3 §3 stations): every published question, quiz, deck and
+      // diagram placed on a lesson, open or not, through the same checks as the lists (free flags from
+      // the default/explicit rules and manual overrides, entitlements, promotions, deck unlocks).
+      const decks = new Map(cRows.map((c) => [c.deck.id, c.deck]));
+      const placed: { lessonId: string | null; open: boolean }[] = [
+        ...qRows.map((q) => ({ lessonId: q.lessonId, open: ctx.canAccessItem(q) })),
+        ...zRows.map((z) => ({ lessonId: z.lessonId, open: zs.includes(z) })),
+        ...[...decks.values()].map((d) => ({ lessonId: d.lessonId, open: ctx.canAccessDeck(d) })),
+        ...dRows.map((d) => ({
+          lessonId: d.lessonId,
+          open: ctx.canAccessItem({ subjectId, teacherTrackId, isFree: d.isFree }),
+        })),
+      ];
+      const lessonAccess = new Map<string, { accessibleItems: number; lockedItems: number }>();
+      for (const p of placed) {
+        if (!p.lessonId) continue;
+        const a = lessonAccess.get(p.lessonId) ?? { accessibleItems: 0, lockedItems: 0 };
+        if (p.open) a.accessibleItems++;
+        else a.lockedItems++;
+        lessonAccess.set(p.lessonId, a);
+      }
+
       const unitIds = [...new Set([...qs, ...zs, ...cs].flatMap((i) => (i.unitId ? [i.unitId] : [])))];
-      const lessonIds = [...new Set([...qs, ...zs, ...cs].flatMap((i) => (i.lessonId ? [i.lessonId] : [])))];
+      const lessonIds = [
+        ...new Set([
+          ...[...qs, ...zs, ...cs].flatMap((i) => (i.lessonId ? [i.lessonId] : [])),
+          ...lessonAccess.keys(),
+        ]),
+      ];
       return {
         subjectId,
         teacherTrackId,
         ...calc(() => true),
         lastActivityAt: pointer[0]?.lastActivityAt.toISOString() ?? null,
         units: unitIds.map((unitId) => ({ unitId, ...calc((i) => i.unitId === unitId) })),
-        lessons: lessonIds.map((lessonId) => ({ lessonId, ...calc((i) => i.lessonId === lessonId) })),
+        lessons: lessonIds.map((lessonId) => {
+          const a = lessonAccess.get(lessonId) ?? { accessibleItems: 0, lockedItems: 0 };
+          return {
+            lessonId,
+            ...calc((i) => i.lessonId === lessonId),
+            ...a,
+            locked: a.accessibleItems === 0 && a.lockedItems > 0,
+          };
+        }),
       };
     },
 

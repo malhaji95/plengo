@@ -16,9 +16,9 @@ class StudentDiagramList {
     required this.accessibleCount,
     required this.lockedCount,
   });
-  
+
   factory StudentDiagramList.fromJson(Map<String, Object?> json) => _$StudentDiagramListFromJson(json);
-  
+
   final List<StudentDiagram> items;
   final int totalCount;
   final int accessibleCount;
