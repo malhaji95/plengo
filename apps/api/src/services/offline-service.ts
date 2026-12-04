@@ -11,6 +11,10 @@ import { AppError } from '../lib/app-error.js';
 import type { Scope } from '../repositories/access-repository.js';
 import type { MediaRow } from '../repositories/flashcard-repository.js';
 import type { OfflineRepository } from '../repositories/offline-repository.js';
+import type {
+  CategoryRow,
+  QuestionCategoryRepository,
+} from '../repositories/question-category-repository.js';
 import type { QuestionRepository, QuestionWithContent } from '../repositories/question-repository.js';
 import type { StructureRepository } from '../repositories/structure-repository.js';
 import type { TeacherRepository } from '../repositories/teacher-repository.js';
@@ -26,10 +30,11 @@ const PAGE = 50;
 const QUESTION_BYTES = 1500;
 const QUIZ_BYTES = 400;
 const DECK_BYTES = 400;
+const CATEGORY_BYTES = 150;
 
 type Kind = 'questions' | 'decks' | 'quizzes' | 'deck';
 type ManifestItem = {
-  type: 'question' | 'deck' | 'card' | 'quiz';
+  type: 'question' | 'deck' | 'card' | 'quiz' | 'category';
   id: string;
   version: number;
   free: boolean;
@@ -80,6 +85,19 @@ const versionOf = (items: { type: string; id: string; version: number }[]) =>
     .digest('hex')
     .slice(0, 16);
 
+/** A category's item version: changes whenever anything the device keeps of it changes. */
+const categoryVersion = (c: CategoryRow) =>
+  parseInt(
+    createHash('sha1')
+      .update(JSON.stringify([c.subjectId, c.parentId, c.code, c.nameAr, c.sortOrder]))
+      .digest('hex')
+      .slice(0, 7),
+    16,
+  );
+
+/** Content items of a pack: what the catalog counts (category items ride along). */
+const contentItems = (items: ManifestItem[]) => items.filter((i) => i.type !== 'category');
+
 const imageSize = (m: MediaRow) => m.variants.full?.size ?? m.optimizedSize ?? m.originalSize;
 
 /**
@@ -93,6 +111,7 @@ const imageSize = (m: MediaRow) => m.variants.full?.size ?? m.optimizedSize ?? m
 export function createOfflineService(deps: {
   repo: OfflineRepository;
   questionRepo: QuestionRepository;
+  categoryRepo: QuestionCategoryRepository;
   structureRepo: StructureRepository;
   teacherRepo: TeacherRepository;
   access: AccessService;
@@ -100,7 +119,7 @@ export function createOfflineService(deps: {
   storage: ObjectStorage;
   now?: () => Date;
 }) {
-  const { repo, questionRepo, structureRepo, teacherRepo, access, attempts, storage } = deps;
+  const { repo, questionRepo, categoryRepo, structureRepo, teacherRepo, access, attempts, storage } = deps;
   const now = deps.now ?? (() => new Date());
   const notFound = (): never => {
     throw new AppError('NOT_FOUND');
@@ -127,11 +146,13 @@ export function createOfflineService(deps: {
     const ctx = await access.context(userId);
     const entitled = ctx.hasActiveEntitlement(scope);
     const ok = (item: { isFree: boolean }) => item.isFree || entitled;
-    const [questionRows, decks, quizRows] = await Promise.all([
+    const [questionRows, decks, quizRows, categoryRows] = await Promise.all([
       questionRepo.publishedRowsInScope(subjectId, trackId),
       repo.decksInScope(subjectId, trackId),
       repo.quizzesInScope(subjectId, trackId),
+      categoryRepo.list({ subjectId }),
     ]);
+    const categories = categoryRows.map((r) => r.category);
     const questions = questionRows.filter(ok);
     const openDecks = decks.filter((d) => ok(d) || ctx.isDeckUnlocked(d.id));
     const cards = await repo.cardsOfDecks(openDecks.map((d) => d.id));
@@ -141,7 +162,7 @@ export function createOfflineService(deps: {
       .filter(ok)
       .map((q) => ({ quiz: q, questionIds: (members.get(q.id) ?? []).filter((id) => questionIds.has(id)) }))
       .filter((q) => q.questionIds.length > 0);
-    return { subjectId, trackId, entitled, questions, decks: openDecks, cards, quizzes };
+    return { subjectId, trackId, entitled, questions, decks: openDecks, cards, quizzes, categories };
   }
   type Content = Awaited<ReturnType<typeof scopeContent>>;
 
@@ -149,10 +170,22 @@ export function createOfflineService(deps: {
   function packItems(content: Content, p: Parsed): ManifestItem[] {
     const inUnit = (x: { unitId: string | null }) => x.unitId === p.unit;
     switch (p.kind) {
-      case 'questions':
-        return content.questions
+      case 'questions': {
+        const questions = content.questions
           .filter(inUnit)
           .map((q) => ({ type: 'question' as const, id: q.id, version: q.contentVersion, free: q.isFree }));
+        if (!questions.length) return [];
+        // The whole category tree, so a parent's children and empty categories are known offline.
+        return [
+          ...questions,
+          ...content.categories.map((c) => ({
+            type: 'category' as const,
+            id: c.id,
+            version: categoryVersion(c),
+            free: true,
+          })),
+        ];
+      }
       case 'quizzes':
         return content.quizzes
           .filter((q) => inUnit(q.quiz))
@@ -192,6 +225,7 @@ export function createOfflineService(deps: {
       if (i.type === 'question') return sum + QUESTION_BYTES;
       if (i.type === 'quiz') return sum + QUIZ_BYTES;
       if (i.type === 'deck') return sum + DECK_BYTES;
+      if (i.type === 'category') return sum + CATEGORY_BYTES;
       const c = cards.get(i.id)!;
       return sum + imageSize(c.front) + (c.back ? imageSize(c.back) : 0);
     }, 0);
@@ -218,7 +252,7 @@ export function createOfflineService(deps: {
           unitId: unit,
           deckId: null,
           titleAr: `${unit ? (units.get(unit) ?? '') : 'عام'} · ${kindTitle[kind]}`,
-          itemCount: items.length,
+          itemCount: contentItems(items).length,
           sizeBytes: sizeOf(content, items),
           version: versionOf(items),
           premium: items.some((i) => !i.free),
@@ -364,6 +398,7 @@ export function createOfflineService(deps: {
       const decks = new Map(content.decks.map((d) => [d.id, d]));
       const cards = new Map(content.cards.map((c) => [c.card.id, c]));
       const quizzes = new Map(content.quizzes.map((z) => [z.quiz.id, z]));
+      const categories = new Map(content.categories.map((c) => [c.id, c]));
       const cardIdsOf = (deckId: string) =>
         content.cards.filter((c) => c.card.deckId === deckId).map((c) => c.card.id);
 
@@ -377,8 +412,23 @@ export function createOfflineService(deps: {
           deck: null,
           card: null,
           quiz: null,
+          category: null,
         };
         if (i.type === 'question') items.push({ ...base, question: toQuestion(questions.get(i.id)!) });
+        if (i.type === 'category') {
+          const c = categories.get(i.id)!;
+          items.push({
+            ...base,
+            category: {
+              id: c.id,
+              subjectId: c.subjectId,
+              parentId: c.parentId,
+              code: c.code,
+              nameAr: c.nameAr,
+              sortOrder: c.sortOrder,
+            },
+          });
+        }
         if (i.type === 'deck') {
           const d = decks.get(i.id)!;
           items.push({

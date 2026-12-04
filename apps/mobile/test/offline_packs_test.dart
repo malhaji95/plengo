@@ -9,6 +9,7 @@ import 'package:plengo/core/api/api_client.dart';
 import 'package:plengo/core/api/api_exception.dart';
 import 'package:plengo/core/api/generated/export.dart';
 import 'package:plengo/core/auth/token_store.dart';
+import 'package:plengo/core/content/question_repository.dart';
 import 'package:plengo/core/db/app_database.dart';
 import 'package:plengo/core/offline/local_learning.dart';
 import 'package:plengo/core/offline/offline_content.dart';
@@ -159,6 +160,8 @@ Map<String, Object?> questionItem(
   bool free = true,
   List<String> accepted = const [],
   int version = 1,
+  String? lessonId,
+  String? categoryId,
 }) => {
   'type': 'question',
   'id': id,
@@ -172,7 +175,8 @@ Map<String, Object?> questionItem(
     'subjectId': subject,
     'teacherTrackId': null,
     'unitId': unit,
-    'lessonId': null,
+    'lessonId': lessonId,
+    'categoryId': categoryId,
     'sortOrder': 0,
     'difficulty': null,
     'isFree': free,
@@ -187,6 +191,32 @@ Map<String, Object?> questionItem(
     'acceptedAnswers': [
       for (final a in accepted) {'original': a, 'normalized': a, 'normalizationVersion': 1},
     ],
+  },
+};
+
+/// A question category item (v3 §3): global when [subjectId] is null.
+Map<String, Object?> categoryItem(
+  String id,
+  String name, {
+  String? parentId,
+  String? subjectId,
+  int sortOrder = 0,
+  int version = 1,
+}) => {
+  'type': 'category',
+  'id': id,
+  'version': version,
+  'question': null,
+  'deck': null,
+  'card': null,
+  'quiz': null,
+  'category': {
+    'id': id,
+    'subjectId': subjectId,
+    'parentId': parentId,
+    'code': id,
+    'nameAr': name,
+    'sortOrder': sortOrder,
   },
 };
 
@@ -566,6 +596,117 @@ void main() {
       final questions = OfflineQuestionRepository(client, content());
       // The multiple-choice question still grades on the device.
       expect((await questions.check('q1', selectedOptionId: 'q1-ok')).isCorrect, isTrue);
+    });
+  });
+
+  group('category filters offline (v3 §3, §5)', () {
+    const l1 = 'aaaaaaaa-1111-4111-8111-000000000001';
+    const l2 = 'aaaaaaaa-1111-4111-8111-000000000002';
+    const otherSubject = '99999999-9999-4999-8999-999999999999';
+
+    /// علل (global) with a child of this subject, قارن (global), and a category of another subject.
+    Future<void> serveCategorised() async {
+      server.items
+        ..['explain'] = categoryItem('explain', 'علل', sortOrder: 1)
+        ..['compare'] = categoryItem('compare', 'قارن', sortOrder: 2)
+        ..['explain-chem'] = categoryItem('explain-chem', 'علل كيميائياً', parentId: 'explain', subjectId: subject)
+        ..['foreign'] = categoryItem('foreign', 'فئة أخرى', subjectId: otherSubject)
+        ..['q1'] = questionItem('q1', lessonId: l1, categoryId: 'explain-chem')
+        ..['q2'] = questionItem('q2', lessonId: l2, categoryId: 'explain')
+        ..['q3'] = questionItem('q3', lessonId: l1, type: 'written', accepted: ['دمشق'])
+        ..['q4'] = questionItem('q4', lessonId: l2, type: 'true_false', categoryId: 'compare');
+      server.packs[questionsKey] = ['q1', 'q2', 'q3', 'q4', 'explain', 'compare', 'explain-chem', 'foreign'];
+      await download(questionsKey, kind: 'questions');
+      server.offline = true;
+    }
+
+    QuestionQuery query({String? lessonId}) =>
+        (subjectId: subject, teacherTrackId: null, unitId: null, lessonId: lessonId);
+
+    test('the downloaded tree keeps parents before children, and only this subject’s own', () async {
+      await serveCategorised();
+      final tree = await content().categories(subject);
+      expect(tree.map((c) => c.id), ['explain', 'explain-chem', 'compare']);
+      expect(expandCategoryIds({'explain'}, tree), {'explain', 'explain-chem'});
+      expect(expandCategoryIds({'compare'}, tree), {'compare'});
+    });
+
+    test('categories and their counts for the subject and for one lesson come from the device', () async {
+      await serveCategorised();
+      final repo = OfflineQuestionRepository(client, content());
+      final all = await repo.categories(query());
+      expect(
+        [for (final c in all.items) (c.id, c.parentId, c.questionCount, c.accessibleCount)],
+        [('explain', null, 1, 1), ('explain-chem', 'explain', 1, 1), ('compare', null, 1, 1)],
+      );
+      expect(all.uncategorized.questionCount, 1);
+      // The lesson page groups by category with the parent counting its child.
+      final lesson = await repo.categories(query(lessonId: l1));
+      expect({for (final c in lesson.items) c.id: c.questionCount}, {'explain': 0, 'explain-chem': 1, 'compare': 0});
+      expect(lesson.uncategorized.accessibleCount, 1);
+      // Nothing of a subject downloaded: the network error stands.
+      await expectLater(
+        repo.categories((subjectId: otherSubject, teacherTrackId: null, unitId: null, lessonId: null)),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+    });
+
+    test('a parent category lists its children’s questions offline', () async {
+      await serveCategorised();
+      final repo = OfflineQuestionRepository(client, content());
+      final page = await repo.page(query(), categoryIds: 'explain');
+      expect(page.items.map((q) => q.id), unorderedEquals(['q1', 'q2']));
+      final child = await repo.page(query(), categoryIds: 'explain-chem,compare');
+      expect(child.items.map((q) => q.id), unorderedEquals(['q1', 'q4']));
+    });
+
+    test('the practice setup filters (lessons, categories, types, count, all) apply to local questions', () async {
+      await serveCategorised();
+      final repo = OfflineLearningRepository(
+        client,
+        content: content(),
+        local: LocalAttemptStore(db),
+        clock: () => now,
+      );
+      var n = 0;
+      Future<List<String>> draw(AttemptFilters f) async {
+        final a = await repo.start(
+          StartAttemptRequest(
+            clientAttemptId: 'bbbbbbbb-0000-4000-8000-00000000000${n++}',
+            source: StartAttemptRequestSource.random,
+            mode: StartAttemptRequestMode.practice,
+            filters: f,
+          ),
+        );
+        return [for (final q in a.questions) q.questionId];
+      }
+
+      expect(
+        await draw(const AttemptFilters(subjectId: subject, categoryIds: ['explain'], allQuestions: true)),
+        unorderedEquals(['q1', 'q2']),
+      );
+      expect(
+        await draw(const AttemptFilters(subjectId: subject, lessonIds: [l1], allQuestions: true)),
+        unorderedEquals(['q1', 'q3']),
+      );
+      expect(
+        await draw(
+          const AttemptFilters(
+            subjectId: subject,
+            lessonIds: [l1, l2],
+            types: [AttemptFiltersTypes.mcq, AttemptFiltersTypes.trueFalse],
+            allQuestions: true,
+          ),
+        ),
+        unorderedEquals(['q1', 'q2', 'q4']),
+      );
+      expect(await draw(const AttemptFilters(subjectId: subject, count: 2)), hasLength(2));
+      expect(await draw(const AttemptFilters(subjectId: subject, allQuestions: true)), hasLength(4));
+      // Nothing matches: the student is told to connect.
+      await expectLater(
+        draw(const AttemptFilters(subjectId: subject, categoryIds: ['compare'], lessonIds: [l1])),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
     });
   });
 

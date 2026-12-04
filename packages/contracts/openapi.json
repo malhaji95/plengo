@@ -9995,6 +9995,16 @@
                 "type": "null"
               }
             ]
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfflineQuestionCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -10004,7 +10014,8 @@
           "question",
           "deck",
           "card",
-          "quiz"
+          "quiz",
+          "category"
         ],
         "additionalProperties": false
       },
@@ -10061,7 +10072,8 @@
           "question",
           "deck",
           "card",
-          "quiz"
+          "quiz",
+          "category"
         ]
       },
       "OfflineLease": {
@@ -10409,6 +10421,46 @@
           "explanation",
           "options",
           "acceptedAnswers"
+        ],
+        "additionalProperties": false
+      },
+      "OfflineQuestionCategory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "parentId",
+          "code",
+          "nameAr",
+          "sortOrder"
         ],
         "additionalProperties": false
       },

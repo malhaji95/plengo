@@ -14,6 +14,9 @@ OfflineItem _$OfflineItemFromJson(Map<String, dynamic> json) => OfflineItem(
   deck: json['deck'] == null ? null : OfflineDeck.fromJson(json['deck'] as Map<String, dynamic>),
   card: json['card'] == null ? null : OfflineCard.fromJson(json['card'] as Map<String, dynamic>),
   quiz: json['quiz'] == null ? null : OfflineQuiz.fromJson(json['quiz'] as Map<String, dynamic>),
+  category: json['category'] == null
+      ? null
+      : OfflineQuestionCategory.fromJson(json['category'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$OfflineItemToJson(OfflineItem instance) => <String, dynamic>{
@@ -24,6 +27,7 @@ Map<String, dynamic> _$OfflineItemToJson(OfflineItem instance) => <String, dynam
   'deck': instance.deck,
   'card': instance.card,
   'quiz': instance.quiz,
+  'category': instance.category,
 };
 
 const _$OfflineItemTypeEnumMap = {
@@ -31,4 +35,5 @@ const _$OfflineItemTypeEnumMap = {
   OfflineItemType.deck: 'deck',
   OfflineItemType.card: 'card',
   OfflineItemType.quiz: 'quiz',
+  OfflineItemType.category: 'category',
 };

@@ -196,6 +196,7 @@ export 'models/offline_option.dart';
 export 'models/offline_pack.dart';
 export 'models/offline_pack_kind.dart';
 export 'models/offline_question.dart';
+export 'models/offline_question_category.dart';
 export 'models/offline_quiz.dart';
 export 'models/offline_scope.dart';
 export 'models/offline_scope_catalog.dart';

@@ -476,6 +476,7 @@ export function createContainer(
     offline: createOfflineService({
       repo: createOfflineRepository(db),
       questionRepo,
+      categoryRepo: createQuestionCategoryRepository(db),
       structureRepo,
       teacherRepo,
       access,

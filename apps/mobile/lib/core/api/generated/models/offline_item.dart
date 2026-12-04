@@ -8,6 +8,7 @@ import 'offline_card.dart';
 import 'offline_deck.dart';
 import 'offline_item_type.dart';
 import 'offline_question.dart';
+import 'offline_question_category.dart';
 import 'offline_quiz.dart';
 
 part 'offline_item.g.dart';
@@ -22,6 +23,7 @@ class OfflineItem {
     required this.deck,
     required this.card,
     required this.quiz,
+    required this.category,
   });
 
   factory OfflineItem.fromJson(Map<String, Object?> json) => _$OfflineItemFromJson(json);
@@ -37,6 +39,8 @@ class OfflineItem {
   final OfflineCard? card;
   @JsonKey(includeIfNull: true)
   final OfflineQuiz? quiz;
+  @JsonKey(includeIfNull: true)
+  final OfflineQuestionCategory? category;
 
   Map<String, Object?> toJson() => _$OfflineItemToJson(this);
 }

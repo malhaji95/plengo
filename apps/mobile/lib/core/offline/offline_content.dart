@@ -152,23 +152,47 @@ class OfflineContent {
     return null;
   }
 
-  /// Usable questions of one subject scope, in reading order.
+  /// Usable questions of one subject scope, in reading order. [lessonIds] keeps questions of any of
+  /// those lessons; [categoryIds] those filed under any of those categories or their children (v3 §3:
+  /// a parent includes its children, as on the server).
   Future<List<PackQuestion>> questions({
     required String subjectId,
     String? teacherTrackId,
     String? unitId,
     String? lessonId,
+    Set<String>? lessonIds,
+    Set<String>? categoryIds,
     Set<OfflineQuestionType>? types,
   }) async {
+    final categories = categoryIds == null ? null : expandCategoryIds(categoryIds, await this.categories(subjectId));
     final out = [for (final (p, i) in await _usableOf('question')) _question(p, i)].where((pq) {
       final q = pq.question;
       return q.subjectId == subjectId &&
           q.teacherTrackId == teacherTrackId &&
           (unitId == null || q.unitId == unitId) &&
           (lessonId == null || q.lessonId == lessonId) &&
+          (lessonIds == null || lessonIds.contains(q.lessonId)) &&
+          (categories == null || categories.contains(q.categoryId)) &&
           (types == null || types.contains(q.type));
     }).toList()..sort((a, b) => a.question.sortOrder.compareTo(b.question.sortOrder));
     return out;
+  }
+
+  /// The question category tree of a subject from downloaded questions packs (global categories and the
+  /// subject's own, v3 §3), in tree order: global first, by sort order; children follow their parent.
+  /// Empty when no pack of the subject carries it.
+  Future<List<OfflineQuestionCategory>> categories(String subjectId) async {
+    final rows = [
+      for (final (_, i) in await _usableOf('category'))
+        OfflineQuestionCategory.fromJson(jsonDecode(i.json) as Map<String, Object?>),
+    ].where((c) => c.subjectId == null || c.subjectId == subjectId).toList();
+    rows.sort((a, b) {
+      final scope = (a.subjectId == null ? 0 : 1).compareTo(b.subjectId == null ? 0 : 1);
+      if (scope != 0) return scope;
+      final order = a.sortOrder.compareTo(b.sortOrder);
+      return order != 0 ? order : a.nameAr.compareTo(b.nameAr);
+    });
+    return categoryTreeOrder(rows);
   }
 
   Future<OfflineQuiz?> quiz(String id) async {
@@ -215,6 +239,40 @@ class OfflineContent {
     final f = await store.anyFile(mediaId);
     return f == null ? null : files.read(f.path);
   }
+}
+
+/// [rows] with each child right after its parent (and its siblings), keeping [rows]' order otherwise; a
+/// child whose parent is missing stands at the top level. Mirrors the server's tree order.
+List<OfflineQuestionCategory> categoryTreeOrder(List<OfflineQuestionCategory> rows) {
+  final ids = {for (final r in rows) r.id};
+  final out = <OfflineQuestionCategory>[];
+  final seen = <String>{};
+  void visit(String? parentId) {
+    for (final r in rows) {
+      if (seen.contains(r.id)) continue;
+      final top = parentId == null ? r.parentId == null || !ids.contains(r.parentId) : r.parentId == parentId;
+      if (!top) continue;
+      seen.add(r.id);
+      out.add(r);
+      visit(r.id);
+    }
+  }
+
+  visit(null);
+  return [...out, ...rows.where((r) => !seen.contains(r.id))];
+}
+
+/// [ids] with every descendant in [tree] (a parent category includes its children, v3 §3).
+Set<String> expandCategoryIds(Iterable<String> ids, List<OfflineQuestionCategory> tree) {
+  final out = {...ids};
+  var grew = true;
+  while (grew) {
+    grew = false;
+    for (final c in tree) {
+      if (c.parentId != null && out.contains(c.parentId) && out.add(c.id)) grew = true;
+    }
+  }
+  return out;
 }
 
 /// Grades like the server (spec §14, §22.6): the correct option, or the written answer normalized

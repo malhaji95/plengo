@@ -13,7 +13,9 @@ enum OfflineItemType {
   @JsonValue('card')
   card('card'),
   @JsonValue('quiz')
-  quiz('quiz');
+  quiz('quiz'),
+  @JsonValue('category')
+  category('category');
 
   const OfflineItemType(this.json);
 

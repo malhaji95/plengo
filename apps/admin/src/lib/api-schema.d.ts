@@ -5441,6 +5441,7 @@ export interface components {
             deck: components["schemas"]["OfflineDeck"] | null;
             card: components["schemas"]["OfflineCard"] | null;
             quiz: components["schemas"]["OfflineQuiz"] | null;
+            category: components["schemas"]["OfflineQuestionCategory"] | null;
         };
         OfflineItemsPage: {
             items: components["schemas"]["OfflineItem"][];
@@ -5454,7 +5455,7 @@ export interface components {
             error: null;
         };
         /** @enum {string} */
-        OfflineItemType: "question" | "deck" | "card" | "quiz";
+        OfflineItemType: "question" | "deck" | "card" | "quiz" | "category";
         OfflineLease: {
             /** @enum {string} */
             scopeType: "subject" | "teacher_track";
@@ -5526,6 +5527,14 @@ export interface components {
             explanation: string | null;
             options: components["schemas"]["OfflineOption"][];
             acceptedAnswers: components["schemas"]["OfflineAcceptedAnswer"][];
+        };
+        OfflineQuestionCategory: {
+            id: string;
+            subjectId: string | null;
+            parentId: string | null;
+            code: string;
+            nameAr: string;
+            sortOrder: number;
         };
         OfflineQuiz: {
             id: string;

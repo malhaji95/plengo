@@ -11,6 +11,11 @@ import '../learning/learning_repository.dart';
 import 'offline_content.dart';
 
 const localAttemptPrefix = 'local-';
+
+/// The server's random practice sizes: the default draw, and the cap of «جميع الأسئلة»
+/// (`DEFAULT_PRACTICE_COUNT`, `PRACTICE_ALL_MAX`).
+const defaultPracticeCount = 20;
+const practiceAllMax = 200;
 bool isLocalAttempt(String id) => id.startsWith(localAttemptPrefix);
 
 /// Attempts taken from downloaded packs (spec §22.6), kept in the local database until the server
@@ -118,11 +123,14 @@ class OfflineLearningRepository extends LearningRepository {
       List<PackQuestion> pool;
       if (body.source == StartAttemptRequestSource.random) {
         if (f?.subjectId == null) rethrow;
+        // The practice setup's filters (v3 §5) apply to downloaded questions as on the server.
         pool = await content.questions(
           subjectId: f!.subjectId!,
           teacherTrackId: f.teacherTrackId,
           unitId: f.unitId,
           lessonId: f.lessonId,
+          lessonIds: f.lessonIds?.toSet(),
+          categoryIds: f.categoryIds == null || f.categoryIds!.isEmpty ? null : f.categoryIds!.toSet(),
           types: f.types?.map((t) => OfflineQuestionType.values.firstWhere((x) => x.json == t.json)).toSet(),
         );
       } else {
@@ -134,7 +142,8 @@ class OfflineLearningRepository extends LearningRepository {
       if (pool.isEmpty) {
         throw const ApiException('NETWORK_ERROR', 'لا توجد أسئلة محمّلة لهذا الاختيار، اتصل بالإنترنت');
       }
-      return _begin(body, questions: pool.take(f?.count?.toInt() ?? 20).toList(), shuffleOptions: true);
+      final count = f?.allQuestions == true ? practiceAllMax : (f?.count?.toInt() ?? defaultPracticeCount);
+      return _begin(body, questions: pool.take(count).toList(), shuffleOptions: true);
     }
   }
 

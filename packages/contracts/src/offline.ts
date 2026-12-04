@@ -6,6 +6,8 @@ import { attemptModeSchema, attemptSourceSchema } from './quizzes.js';
 /*
  * Offline packs (spec §22). Pack keys: `{scope_type}:{scope_id}:{unit_id|none}:{kind}` with kind
  * `questions`, `decks` or `quizzes`; a single deck is `{scope_type}:{scope_id}:-:deck.{deck_id}`.
+ * A questions pack also carries the subject's question category tree (global and the subject's own,
+ * v3 §3) as `category` items, so category filters and counts work offline.
  */
 
 const int = () => z.number().int();
@@ -60,7 +62,7 @@ export const offlineScopeSummarySchema = z.object({
 });
 export const offlineCatalogSchema = z.object({ scopes: z.array(offlineScopeSummarySchema) });
 
-export const offlineItemTypeSchema = z.enum(['question', 'deck', 'card', 'quiz']);
+export const offlineItemTypeSchema = z.enum(['question', 'deck', 'card', 'quiz', 'category']);
 
 export const offlineManifestItemSchema = z.object({
   type: offlineItemTypeSchema,
@@ -99,6 +101,16 @@ export const offlineQuestionSchema = z.object({
   explanation: z.string().nullable(),
   options: z.array(offlineOptionSchema),
   acceptedAnswers: z.array(offlineAcceptedAnswerSchema),
+});
+
+/** A question category (v3 §3): global (`subjectId` null) or of the pack's subject. */
+export const offlineQuestionCategorySchema = z.object({
+  id: z.string(),
+  subjectId: z.string().nullable(),
+  parentId: z.string().nullable(),
+  code: z.string(),
+  nameAr: z.string(),
+  sortOrder: int(),
 });
 
 export const offlineImageSchema = z.object({
@@ -158,6 +170,7 @@ export const offlineItemSchema = z.object({
   deck: offlineDeckSchema.nullable(),
   card: offlineCardSchema.nullable(),
   quiz: offlineQuizSchema.nullable(),
+  category: offlineQuestionCategorySchema.nullable(),
 });
 
 export const offlineItemsPageSchema = z.object({
@@ -260,6 +273,7 @@ const named: [z.ZodType, string][] = [
   [offlineItemTypeSchema, 'OfflineItemType'],
   [offlineManifestSchema, 'OfflineManifest'],
   [offlineQuestionSchema, 'OfflineQuestion'],
+  [offlineQuestionCategorySchema, 'OfflineQuestionCategory'],
   [offlineImageSchema, 'OfflineImage'],
   [offlineDeckSchema, 'OfflineDeck'],
   [offlineCardSchema, 'OfflineCard'],
