@@ -6655,6 +6655,318 @@ class LocalMistakesCompanion extends UpdateCompanion<LocalMistakeRow> {
   }
 }
 
+class $LocalDiagramChecksTable extends LocalDiagramChecks
+    with TableInfo<$LocalDiagramChecksTable, LocalDiagramCheckRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalDiagramChecksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diagramIdMeta = const VerificationMeta(
+    'diagramId',
+  );
+  @override
+  late final GeneratedColumn<String> diagramId = GeneratedColumn<String>(
+    'diagram_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _answersMeta = const VerificationMeta(
+    'answers',
+  );
+  @override
+  late final GeneratedColumn<String> answers = GeneratedColumn<String>(
+    'answers',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _checkedAtMeta = const VerificationMeta(
+    'checkedAt',
+  );
+  @override
+  late final GeneratedColumn<int> checkedAt = GeneratedColumn<int>(
+    'checked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, diagramId, answers, checkedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_diagram_checks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalDiagramCheckRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('diagram_id')) {
+      context.handle(
+        _diagramIdMeta,
+        diagramId.isAcceptableOrUnknown(data['diagram_id']!, _diagramIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diagramIdMeta);
+    }
+    if (data.containsKey('answers')) {
+      context.handle(
+        _answersMeta,
+        answers.isAcceptableOrUnknown(data['answers']!, _answersMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_answersMeta);
+    }
+    if (data.containsKey('checked_at')) {
+      context.handle(
+        _checkedAtMeta,
+        checkedAt.isAcceptableOrUnknown(data['checked_at']!, _checkedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_checkedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalDiagramCheckRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalDiagramCheckRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      diagramId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diagram_id'],
+      )!,
+      answers: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answers'],
+      )!,
+      checkedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}checked_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalDiagramChecksTable createAlias(String alias) {
+    return $LocalDiagramChecksTable(attachedDatabase, alias);
+  }
+}
+
+class LocalDiagramCheckRow extends DataClass
+    implements Insertable<LocalDiagramCheckRow> {
+  final String id;
+  final String diagramId;
+  final String answers;
+  final int checkedAt;
+  const LocalDiagramCheckRow({
+    required this.id,
+    required this.diagramId,
+    required this.answers,
+    required this.checkedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['diagram_id'] = Variable<String>(diagramId);
+    map['answers'] = Variable<String>(answers);
+    map['checked_at'] = Variable<int>(checkedAt);
+    return map;
+  }
+
+  LocalDiagramChecksCompanion toCompanion(bool nullToAbsent) {
+    return LocalDiagramChecksCompanion(
+      id: Value(id),
+      diagramId: Value(diagramId),
+      answers: Value(answers),
+      checkedAt: Value(checkedAt),
+    );
+  }
+
+  factory LocalDiagramCheckRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalDiagramCheckRow(
+      id: serializer.fromJson<String>(json['id']),
+      diagramId: serializer.fromJson<String>(json['diagramId']),
+      answers: serializer.fromJson<String>(json['answers']),
+      checkedAt: serializer.fromJson<int>(json['checkedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'diagramId': serializer.toJson<String>(diagramId),
+      'answers': serializer.toJson<String>(answers),
+      'checkedAt': serializer.toJson<int>(checkedAt),
+    };
+  }
+
+  LocalDiagramCheckRow copyWith({
+    String? id,
+    String? diagramId,
+    String? answers,
+    int? checkedAt,
+  }) => LocalDiagramCheckRow(
+    id: id ?? this.id,
+    diagramId: diagramId ?? this.diagramId,
+    answers: answers ?? this.answers,
+    checkedAt: checkedAt ?? this.checkedAt,
+  );
+  LocalDiagramCheckRow copyWithCompanion(LocalDiagramChecksCompanion data) {
+    return LocalDiagramCheckRow(
+      id: data.id.present ? data.id.value : this.id,
+      diagramId: data.diagramId.present ? data.diagramId.value : this.diagramId,
+      answers: data.answers.present ? data.answers.value : this.answers,
+      checkedAt: data.checkedAt.present ? data.checkedAt.value : this.checkedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalDiagramCheckRow(')
+          ..write('id: $id, ')
+          ..write('diagramId: $diagramId, ')
+          ..write('answers: $answers, ')
+          ..write('checkedAt: $checkedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, diagramId, answers, checkedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalDiagramCheckRow &&
+          other.id == this.id &&
+          other.diagramId == this.diagramId &&
+          other.answers == this.answers &&
+          other.checkedAt == this.checkedAt);
+}
+
+class LocalDiagramChecksCompanion
+    extends UpdateCompanion<LocalDiagramCheckRow> {
+  final Value<String> id;
+  final Value<String> diagramId;
+  final Value<String> answers;
+  final Value<int> checkedAt;
+  final Value<int> rowid;
+  const LocalDiagramChecksCompanion({
+    this.id = const Value.absent(),
+    this.diagramId = const Value.absent(),
+    this.answers = const Value.absent(),
+    this.checkedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalDiagramChecksCompanion.insert({
+    required String id,
+    required String diagramId,
+    required String answers,
+    required int checkedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       diagramId = Value(diagramId),
+       answers = Value(answers),
+       checkedAt = Value(checkedAt);
+  static Insertable<LocalDiagramCheckRow> custom({
+    Expression<String>? id,
+    Expression<String>? diagramId,
+    Expression<String>? answers,
+    Expression<int>? checkedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (diagramId != null) 'diagram_id': diagramId,
+      if (answers != null) 'answers': answers,
+      if (checkedAt != null) 'checked_at': checkedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalDiagramChecksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? diagramId,
+    Value<String>? answers,
+    Value<int>? checkedAt,
+    Value<int>? rowid,
+  }) {
+    return LocalDiagramChecksCompanion(
+      id: id ?? this.id,
+      diagramId: diagramId ?? this.diagramId,
+      answers: answers ?? this.answers,
+      checkedAt: checkedAt ?? this.checkedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (diagramId.present) {
+      map['diagram_id'] = Variable<String>(diagramId.value);
+    }
+    if (answers.present) {
+      map['answers'] = Variable<String>(answers.value);
+    }
+    if (checkedAt.present) {
+      map['checked_at'] = Variable<int>(checkedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalDiagramChecksCompanion(')
+          ..write('id: $id, ')
+          ..write('diagramId: $diagramId, ')
+          ..write('answers: $answers, ')
+          ..write('checkedAt: $checkedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6673,6 +6985,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $LocalAttemptsTable localAttempts = $LocalAttemptsTable(this);
   late final $LocalMistakesTable localMistakes = $LocalMistakesTable(this);
+  late final $LocalDiagramChecksTable localDiagramChecks =
+      $LocalDiagramChecksTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6691,6 +7005,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     offlineLeaseRows,
     localAttempts,
     localMistakes,
+    localDiagramChecks,
   ];
 }
 
@@ -10151,6 +10466,211 @@ typedef $$LocalMistakesTableProcessedTableManager =
       LocalMistakeRow,
       PrefetchHooks Function()
     >;
+typedef $$LocalDiagramChecksTableCreateCompanionBuilder =
+    LocalDiagramChecksCompanion Function({
+      required String id,
+      required String diagramId,
+      required String answers,
+      required int checkedAt,
+      Value<int> rowid,
+    });
+typedef $$LocalDiagramChecksTableUpdateCompanionBuilder =
+    LocalDiagramChecksCompanion Function({
+      Value<String> id,
+      Value<String> diagramId,
+      Value<String> answers,
+      Value<int> checkedAt,
+      Value<int> rowid,
+    });
+
+class $$LocalDiagramChecksTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalDiagramChecksTable> {
+  $$LocalDiagramChecksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diagramId => $composableBuilder(
+    column: $table.diagramId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get answers => $composableBuilder(
+    column: $table.answers,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalDiagramChecksTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalDiagramChecksTable> {
+  $$LocalDiagramChecksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diagramId => $composableBuilder(
+    column: $table.diagramId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get answers => $composableBuilder(
+    column: $table.answers,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalDiagramChecksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalDiagramChecksTable> {
+  $$LocalDiagramChecksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get diagramId =>
+      $composableBuilder(column: $table.diagramId, builder: (column) => column);
+
+  GeneratedColumn<String> get answers =>
+      $composableBuilder(column: $table.answers, builder: (column) => column);
+
+  GeneratedColumn<int> get checkedAt =>
+      $composableBuilder(column: $table.checkedAt, builder: (column) => column);
+}
+
+class $$LocalDiagramChecksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalDiagramChecksTable,
+          LocalDiagramCheckRow,
+          $$LocalDiagramChecksTableFilterComposer,
+          $$LocalDiagramChecksTableOrderingComposer,
+          $$LocalDiagramChecksTableAnnotationComposer,
+          $$LocalDiagramChecksTableCreateCompanionBuilder,
+          $$LocalDiagramChecksTableUpdateCompanionBuilder,
+          (
+            LocalDiagramCheckRow,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalDiagramChecksTable,
+              LocalDiagramCheckRow
+            >,
+          ),
+          LocalDiagramCheckRow,
+          PrefetchHooks Function()
+        > {
+  $$LocalDiagramChecksTableTableManager(
+    _$AppDatabase db,
+    $LocalDiagramChecksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalDiagramChecksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalDiagramChecksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalDiagramChecksTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> diagramId = const Value.absent(),
+                Value<String> answers = const Value.absent(),
+                Value<int> checkedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalDiagramChecksCompanion(
+                id: id,
+                diagramId: diagramId,
+                answers: answers,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String diagramId,
+                required String answers,
+                required int checkedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalDiagramChecksCompanion.insert(
+                id: id,
+                diagramId: diagramId,
+                answers: answers,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalDiagramChecksTable, LocalDiagramCheckRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalDiagramChecksTable,
+                    LocalDiagramCheckRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalDiagramChecksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalDiagramChecksTable,
+      LocalDiagramCheckRow,
+      $$LocalDiagramChecksTableFilterComposer,
+      $$LocalDiagramChecksTableOrderingComposer,
+      $$LocalDiagramChecksTableAnnotationComposer,
+      $$LocalDiagramChecksTableCreateCompanionBuilder,
+      $$LocalDiagramChecksTableUpdateCompanionBuilder,
+      (
+        LocalDiagramCheckRow,
+        BaseReferences<
+          _$AppDatabase,
+          $LocalDiagramChecksTable,
+          LocalDiagramCheckRow
+        >,
+      ),
+      LocalDiagramCheckRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10181,4 +10701,6 @@ class $AppDatabaseManager {
       $$LocalAttemptsTableTableManager(_db, _db.localAttempts);
   $$LocalMistakesTableTableManager get localMistakes =>
       $$LocalMistakesTableTableManager(_db, _db.localMistakes);
+  $$LocalDiagramChecksTableTableManager get localDiagramChecks =>
+      $$LocalDiagramChecksTableTableManager(_db, _db.localDiagramChecks);
 }

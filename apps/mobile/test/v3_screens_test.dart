@@ -49,7 +49,7 @@ void main() {
   Lesson lesson(String id, String title, {String subjectId = 'p', String? unitId = 'u1', num order = 0}) =>
       Lesson(id: id, subjectId: subjectId, unitId: unitId, code: id, titleAr: title, sortOrder: order);
 
-  LessonProgress lessonProgress(String id, int percent) => LessonProgress(
+  LessonProgress lessonProgress(String id, int percent, {bool? locked}) => LessonProgress(
     questionsAttempted: 0,
     questionsCorrect: 0,
     questionsTotal: 0,
@@ -59,6 +59,9 @@ void main() {
     flashcardsTotal: 0,
     completionPercent: percent,
     lessonId: id,
+    accessibleItems: locked == null ? null : (locked ? 0 : 2),
+    lockedItems: locked == null ? null : (locked ? 3 : 1),
+    locked: locked,
   );
 
   ScopeProgress progressOf(String subjectId, int percent, List<LessonProgress> lessons) => ScopeProgress(
@@ -520,6 +523,72 @@ void main() {
       expect(stationState(percent: 1, locked: false), StationState.started);
       expect(stationState(percent: 0, locked: false), StationState.open);
       expect(stationState(percent: 100, locked: true), StationState.locked);
+    });
+
+    test('the server lock wins when the progress carries it; otherwise the derivation', () {
+      final server = progressOf('p', 0, [
+        lessonProgress('l1', 0, locked: false),
+        lessonProgress('l2', 0, locked: true),
+        lessonProgress('l3', 0, locked: false),
+        lessonProgress('l4', 0, locked: true),
+      ]);
+      expect(serverLockedLessonIds(stations, server), {'l2', 'l4'});
+      // Access to the subject: nothing is locked.
+      expect(serverLockedLessonIds(outlineOf('p', 'الفيزياء', units: stations.units), server), isEmpty);
+      // No per-lesson lock (an older server), no lessons, or no progress at all: fall back.
+      expect(serverLockedLessonIds(stations, progressOf('p', 0, [lessonProgress('l1', 10)])), isNull);
+      expect(serverLockedLessonIds(stations, progressOf('p', 0, const [])), isNull);
+      expect(serverLockedLessonIds(stations, null), isNull);
+    });
+
+    testWidgets('a lesson whose only free content is questions is an open station', (tester) async {
+      useSize(tester, const Size(390, 2000));
+      final app = await pumpApp(
+        tester,
+        signedInAs: testMe,
+        arrangeCatalog: (c) => when(() => c.outline('p')).thenAnswer((_) async => stations),
+        arrangeFlashcards: (f) => when(() => f.decks(any())).thenAnswer((_) async => const []),
+        arrangeLearning: (l) {
+          // No quiz or deck is open anywhere; القوة has free questions only, so the server says open.
+          when(() => l.quizzes(any())).thenAnswer((_) async => [quizOn('l4', locked: true)]);
+          when(() => l.progress('p', teacherTrackId: null)).thenAnswer(
+            (_) async => progressOf('p', 0, [
+              lessonProgress('l1', 0, locked: true),
+              lessonProgress('l2', 0, locked: true),
+              lessonProgress('l3', 0, locked: false),
+              lessonProgress('l4', 0, locked: true),
+            ]),
+          );
+        },
+      );
+      app.container.read(routerProvider).go('/subjects/p');
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('القوة، مقفل، يحتاج إلى تفعيل'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('^القوة، ')), findsOneWidget);
+      expect(find.bySemanticsLabel('الطاقة، مقفل، يحتاج إلى تفعيل'), findsOneWidget);
+      expect(find.bySemanticsLabel('السرعة، مقفل، يحتاج إلى تفعيل'), findsOneWidget);
+      // With the server's answer the quizzes and decks are not needed for the lock.
+      verifyNever(() => app.flashcards.decks(any()));
+    });
+
+    testWidgets('offline (no progress): the stations fall back to quizzes, decks and progress', (tester) async {
+      useSize(tester, const Size(390, 2000));
+      final app = await pumpApp(
+        tester,
+        signedInAs: testMe,
+        arrangeCatalog: (c) => when(() => c.outline('p')).thenAnswer((_) async => stations),
+        arrangeFlashcards: (f) => when(() => f.decks(any())).thenAnswer((_) async => const []),
+        arrangeLearning: (l) {
+          when(() => l.quizzes(any())).thenAnswer((_) async => [quizOn('l3'), quizOn('l4', locked: true)]);
+          when(
+            () => l.progress('p', teacherTrackId: null),
+          ).thenThrow(const ApiException('NETWORK_ERROR', 'لا يوجد اتصال'));
+        },
+      );
+      app.container.read(routerProvider).go('/subjects/p');
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('القوة، مقفل، يحتاج إلى تفعيل'), findsNothing);
+      expect(find.bySemanticsLabel('الطاقة، مقفل، يحتاج إلى تفعيل'), findsOneWidget);
     });
 
     testWidgets('stations: finished green, started blue, open outlined, locked grey with a lock', (tester) async {

@@ -36,4 +36,5 @@ const _$OfflinePackKindEnumMap = {
   OfflinePackKind.decks: 'decks',
   OfflinePackKind.quizzes: 'quizzes',
   OfflinePackKind.deck: 'deck',
+  OfflinePackKind.diagrams: 'diagrams',
 };

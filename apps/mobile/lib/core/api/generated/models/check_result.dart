@@ -13,6 +13,7 @@ class CheckResult {
     required this.correctOptionId,
     required this.correctAnswer,
     required this.explanation,
+    this.pointsEarned,
   });
   
   factory CheckResult.fromJson(Map<String, Object?> json) => _$CheckResultFromJson(json);
@@ -24,6 +25,8 @@ class CheckResult {
   final String? correctAnswer;
   @JsonKey(includeIfNull: true)
   final String? explanation;
+  @JsonKey(includeIfNull: false)
+  final int? pointsEarned;
 
   Map<String, Object?> toJson() => _$CheckResultToJson(this);
 }

@@ -329,8 +329,89 @@ describe('offline catalog and packs (§22.1, §22.3)', () => {
       'GET',
       `/offline/packs/subject:${w.subjectId}:${w.unitId}:questions/items`,
     );
-    expect(items.data.items.map((i) => i.id)).toEqual([w.free.id]);
+    expect(items.data.items.filter((i) => i.type === 'question').map((i) => i.id)).toEqual([w.free.id]);
     expect(items.raw).not.toContain('سؤال مدفوع');
+  });
+
+  it('questions packs carry the category tree (global and the subject’s own) for offline filters', async () => {
+    const w = await world();
+    const other = await world();
+    const globals = (
+      await adminCall<{ id: string; code: string }[]>('GET', '/question-categories?globalOnly=true')
+    ).data;
+    const explain = globals.find((c) => c.code === 'explain')!;
+    const child = (
+      await adminCall<{ id: string }>('POST', '/question-categories', {
+        subjectId: w.subjectId,
+        parentId: explain.id,
+        code: slug('explain-chem'),
+        nameAr: 'علل كيميائياً',
+      })
+    ).data;
+    const foreign = (
+      await adminCall<{ id: string }>('POST', '/question-categories', {
+        subjectId: other.subjectId,
+        code: slug('other'),
+        nameAr: 'فئة مادة أخرى',
+      })
+    ).data;
+    expect((await adminCall('PATCH', `/questions/${w.free.id}`, { categoryId: child.id })).status).toBe(200);
+
+    const s = await student();
+    const c = (await catalog(s, w)).data;
+    const questions = pack(c, 'questions', w.unitId);
+    // Categories ride along: the pack still counts its one free question.
+    expect(questions.itemCount).toBe(1);
+    const manifest = (await call<Manifest>(s, 'GET', `/offline/packs/${questions.packKey}/manifest`)).data;
+    const categoryIds = manifest.items.filter((i) => i.type === 'category').map((i) => i.id);
+    expect(categoryIds).toContain(child.id);
+    for (const g of globals) expect(categoryIds).toContain(g.id);
+    expect(categoryIds).not.toContain(foreign.id);
+
+    type CategoryItem = {
+      type: string;
+      id: string;
+      category: {
+        id: string;
+        subjectId: string | null;
+        parentId: string | null;
+        code: string;
+        nameAr: string;
+      };
+    };
+    const items = (
+      await call<{ items: (Item & CategoryItem)[] }>(s, 'GET', `/offline/packs/${questions.packKey}/items`)
+    ).data.items;
+    expect(items.find((i) => i.id === child.id)!.category).toMatchObject({
+      subjectId: w.subjectId,
+      parentId: explain.id,
+      nameAr: 'علل كيميائياً',
+    });
+    expect(items.find((i) => i.id === explain.id)!.category).toMatchObject({
+      subjectId: null,
+      parentId: null,
+    });
+    expect(
+      (items.find((i) => i.id === w.free.id)!.question as unknown as { categoryId: string }).categoryId,
+    ).toBe(child.id);
+
+    // Renaming a category is an update: a new pack version, and only that item changed.
+    expect(
+      (await adminCall('PATCH', `/question-categories/${child.id}`, { nameAr: 'علل كيميائياً (معدّل)' }))
+        .status,
+    ).toBe(200);
+    const after = (await call<Manifest>(s, 'GET', `/offline/packs/${questions.packKey}/manifest`)).data;
+    expect(after.version).not.toBe(manifest.version);
+    const changed = after.items.filter(
+      (i) => manifest.items.find((m) => m.id === i.id)?.version !== i.version,
+    );
+    expect(changed.map((i) => i.id)).toEqual([child.id]);
+
+    // A pack without questions (the deck's) carries no categories.
+    await grant(s, w);
+    const decks = pack((await catalog(s, w)).data, 'decks', w.unitId);
+    const deckManifest = (await call<Manifest>(s, 'GET', `/offline/packs/${decks.packKey}/manifest`)).data;
+    expect(deckManifest.items.some((i) => i.type === 'category')).toBe(false);
   });
 });
 

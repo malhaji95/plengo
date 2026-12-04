@@ -4,6 +4,7 @@ import {
   flashcardDecks,
   flashcards,
   mediaFiles,
+  offlineDiagramChecks,
   offlineGradeMismatches,
   offlineLeases,
   questions,
@@ -141,6 +142,28 @@ export function createOfflineRepository(db: Db) {
 
     async recordMismatches(rows: (typeof offlineGradeMismatches.$inferInsert)[]) {
       if (rows.length) await db.insert(offlineGradeMismatches).values(rows);
+    },
+
+    // ---- offline diagram checks ----
+
+    /** Stores a check once per client id; false when it was already stored (a repeated upload). */
+    async insertDiagramCheck(values: typeof offlineDiagramChecks.$inferInsert) {
+      const rows = await db
+        .insert(offlineDiagramChecks)
+        .values(values)
+        .onConflictDoNothing({ target: [offlineDiagramChecks.userId, offlineDiagramChecks.clientCheckId] })
+        .returning({ id: offlineDiagramChecks.id });
+      return rows.length > 0;
+    },
+
+    async diagramCheck(userId: string, clientCheckId: string) {
+      const [row] = await db
+        .select()
+        .from(offlineDiagramChecks)
+        .where(
+          and(eq(offlineDiagramChecks.userId, userId), eq(offlineDiagramChecks.clientCheckId, clientCheckId)),
+        );
+      return row ?? null;
     },
   };
 }

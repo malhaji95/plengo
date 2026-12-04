@@ -27,7 +27,8 @@ enum _Stage { setup, session, results }
 
 /// رسمات العلوم (V3_PLAN §9): choose the subject, «وحدة كاملة» / «عدة دروس» / «درس واحد», the unit or
 /// lessons, how many diagrams and when to check; then name the numbered parts of each diagram; then
-/// the results with «إعادة التدريب» / «تدريب آخر». Online only.
+/// the results with «إعادة التدريب» / «تدريب آخر». Offline, downloaded diagrams are used
+/// ([OfflineDiagramRepository]).
 class DiagramsScreen extends ConsumerStatefulWidget {
   const DiagramsScreen({super.key, this.subjectId, this.teacherTrackId});
 
@@ -583,7 +584,7 @@ class _ErrorBox extends StatelessWidget {
         icon: offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
         hue: offline ? PlengoColors.orange : PlengoColors.red,
         title: diagramErrorText(error),
-        message: offline ? 'رسمات العلوم تحتاج إلى الإنترنت لتحميل الصور وتصحيح الإجابات.' : null,
+        message: offline ? 'دون إنترنت تعمل الرسومات التي نزّلتها من التحميلات فقط.' : null,
         onRetry: onRetry,
       );
     }

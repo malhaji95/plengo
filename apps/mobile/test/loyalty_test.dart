@@ -6,10 +6,13 @@ import 'package:plengo/app/router.dart';
 import 'package:plengo/core/api/api_exception.dart';
 import 'package:plengo/core/api/generated/export.dart';
 import 'package:plengo/features/flashcards/deck_screen.dart';
+import 'package:plengo/features/flashcards/flashcard_providers.dart';
+import 'package:plengo/features/questions/questions_screen.dart';
 import 'package:plengo/features/loyalty/loyalty_screen.dart';
 import 'package:plengo/shared/ui/ui.dart';
 
 import 'helpers.dart';
+import 'questions_test.dart' show mcq, outlineWithQuestions;
 
 /// نقاطي (V3_PLAN §10): the screen, redeeming (deck unlock, custom, not enough points), the Home chip
 /// and the drawer row, all hidden while loyalty is off.
@@ -260,5 +263,89 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
       await tester.pumpAndSettle();
     }
+  });
+
+  group('«+N نقطة»', () {
+    Future<PumpedApp> syncing(WidgetTester tester, {required bool enabled, required int points}) async {
+      final app = await open(tester, enabled: enabled);
+      var calls = 0;
+      when(
+        () => app.flashcards.push(any(), ready: any(named: 'ready')),
+      ).thenAnswer((_) async => calls++ == 0 ? (logs: 5, pointsEarned: points) : (logs: 0, pointsEarned: 0));
+      return app;
+    }
+
+    testWidgets('a review sync that earned points shows a short message and refreshes the ★ chip', (tester) async {
+      final app = await syncing(tester, enabled: true, points: 3);
+      clearInteractions(app.loyalty);
+      when(() => app.loyalty.summary()).thenAnswer((_) async => loyaltySummary(balance: 123));
+      await app.container.read(srsSyncProvider).syncNow();
+      await tester.pump();
+      expect(find.byKey(const Key('loyalty.pointsEarned')), findsOneWidget);
+      expect(find.text('+3 نقطة'), findsOneWidget);
+      await tester.pumpAndSettle();
+      verify(() => app.loyalty.summary()).called(1);
+      expect(find.byType(LoyaltyPointsChip), findsOneWidget);
+      expect(find.descendant(of: find.byType(LoyaltyPointsChip), matching: find.text('123')), findsOneWidget);
+      // It goes away by itself.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('loyalty.pointsEarned')), findsNothing);
+    });
+
+    testWidgets('no message when the sync earned nothing', (tester) async {
+      final app = await syncing(tester, enabled: true, points: 0);
+      clearInteractions(app.loyalty);
+      await app.container.read(srsSyncProvider).syncNow();
+      await tester.pump();
+      expect(find.byKey(const Key('loyalty.pointsEarned')), findsNothing);
+      verifyNever(() => app.loyalty.summary());
+    });
+
+    testWidgets('no message while loyalty is off', (tester) async {
+      final app = await syncing(tester, enabled: false, points: 4);
+      await app.container.read(srsSyncProvider).syncNow();
+      await tester.pump();
+      expect(find.byKey(const Key('loyalty.pointsEarned')), findsNothing);
+      expect(find.text('+4 نقطة'), findsNothing);
+    });
+
+    testWidgets('a correct question check that earned points shows the message', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final app = await pumpApp(
+        tester,
+        signedInAs: testMe,
+        arrangeLoyalty: (l) => arrange(l),
+        arrangeCatalog: (c) => when(() => c.outline('p')).thenAnswer((_) async => outlineWithQuestions()),
+        arrangeQuestions: (q) {
+          when(() => q.page(any(), cursor: any(named: 'cursor'))).thenAnswer(
+            (_) async => StudentQuestionPage(items: [mcq], nextCursor: null, totalCount: 1, accessibleCount: 1),
+          );
+          when(() => q.check('q1', selectedOptionId: 'o1')).thenAnswer(
+            (_) async => const CheckResult(
+              isCorrect: true,
+              correctOptionId: 'o1',
+              correctAnswer: null,
+              explanation: null,
+              pointsEarned: 2,
+            ),
+          );
+        },
+      );
+      app.container.read(routerProvider).go('/subjects/p');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('بنك الأسئلة'));
+      await tester.pumpAndSettle();
+      expect(find.byType(QuestionsScreen), findsOneWidget);
+      await tester.tap(find.text('ابدأ التدريب'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('النيوتن'));
+      await tester.pump();
+      await tester.tap(find.text('تحقق'));
+      await tester.pump();
+      expect(find.text('+2 نقطة'), findsOneWidget);
+    });
   });
 }

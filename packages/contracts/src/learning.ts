@@ -209,7 +209,21 @@ export const progressCountsSchema = z.object({
 });
 
 export const unitProgressSchema = progressCountsSchema.extend({ unitId: z.string() });
-export const lessonProgressSchema = progressCountsSchema.extend({ lessonId: z.string() });
+/**
+ * Every lesson with published content is listed, also one whose content is all locked (its counts are
+ * then 0). `locked`: the student can open nothing placed on the lesson (v3 §3 stations) — some item
+ * exists and none is accessible. A lesson with no content is not locked.
+ */
+export const lessonProgressSchema = progressCountsSchema.extend({
+  lessonId: z.string(),
+  /**
+   * Published questions, quizzes, decks and diagrams on the lesson the student can open / cannot.
+   * Always sent; optional so clients of an older server fall back to their own derivation.
+   */
+  accessibleItems: int().optional(),
+  lockedItems: int().optional(),
+  locked: z.boolean().optional(),
+});
 
 export const scopeProgressSchema = progressCountsSchema.extend({
   subjectId: z.string(),

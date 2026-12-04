@@ -74,7 +74,7 @@ export function createQuestionService(deps: {
   /** A graded check counts toward the daily goal (§19.4). */
   onGraded?: (userId: string) => Promise<void>;
   /** A correct check may earn loyalty points (v3 §10). */
-  onCorrect?: (userId: string, questionId: string) => Promise<unknown>;
+  onCorrect?: (userId: string, questionId: string) => Promise<number>;
   /** Publishing, unpublishing or deleting a question changes the quizzes that contain it. */
   onVisibilityChange?: (questionId: string) => Promise<void>;
   now?: () => Date;
@@ -541,8 +541,8 @@ export function createQuestionService(deps: {
       }
       const result = grade(q, input);
       await deps.onGraded?.(userId);
-      if (result.isCorrect) await deps.onCorrect?.(userId, id);
-      return result;
+      const points = result.isCorrect ? ((await deps.onCorrect?.(userId, id)) ?? 0) : 0;
+      return points > 0 ? { ...result, pointsEarned: points } : result;
     },
   };
 }

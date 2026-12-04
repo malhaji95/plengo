@@ -17,6 +17,9 @@ LessonProgress _$LessonProgressFromJson(Map<String, dynamic> json) =>
       flashcardsTotal: (json['flashcardsTotal'] as num).toInt(),
       completionPercent: (json['completionPercent'] as num).toInt(),
       lessonId: json['lessonId'] as String,
+      accessibleItems: (json['accessibleItems'] as num?)?.toInt(),
+      lockedItems: (json['lockedItems'] as num?)?.toInt(),
+      locked: json['locked'] as bool?,
     );
 
 Map<String, dynamic> _$LessonProgressToJson(LessonProgress instance) =>
@@ -30,4 +33,7 @@ Map<String, dynamic> _$LessonProgressToJson(LessonProgress instance) =>
       'flashcardsTotal': instance.flashcardsTotal,
       'completionPercent': instance.completionPercent,
       'lessonId': instance.lessonId,
+      'accessibleItems': ?instance.accessibleItems,
+      'lockedItems': ?instance.lockedItems,
+      'locked': ?instance.locked,
     };

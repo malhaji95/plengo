@@ -34,6 +34,12 @@ final databaseProvider = Provider<AppDatabase>((ref) => throw UnimplementedError
 /// Whether local storage is only in memory this session (a browser without persistent storage).
 final ephemeralStorageProvider = Provider<ValueListenable<bool>>((ref) => ephemeralDatabase);
 
+/// The app's root ScaffoldMessenger: short notices from background work (e.g. «+N نقطة» after a
+/// review sync) show on whatever screen is open.
+final scaffoldMessengerKeyProvider = Provider<GlobalKey<ScaffoldMessengerState>>(
+  (ref) => GlobalKey<ScaffoldMessengerState>(),
+);
+
 /// Encrypted pack image files (spec §22.5); `main` provides the real store on Android and iOS.
 final packFilesProvider = Provider<PackFileStore>((ref) => MemoryPackFiles());
 

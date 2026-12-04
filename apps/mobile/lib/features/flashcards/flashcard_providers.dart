@@ -15,6 +15,7 @@ import '../../core/srs/srs_key.dart';
 import '../../core/srs/srs_store.dart';
 import '../my_decks/my_decks_providers.dart';
 import 'hard_cards.dart';
+import '../loyalty/loyalty_repository.dart' show loyaltyPointsAnnouncerProvider;
 import '../../shared/util/uuid.dart';
 
 /// Downloaded decks are read from the device (spec §22.11).
@@ -101,7 +102,17 @@ class SrsSync {
           return card == null ? null : !card.dirty || card.deletedAt != null;
         }
 
-        while (await repo.push(store, ready: ready) > 0) {}
+        var points = 0;
+        try {
+          while (true) {
+            final pushed = await repo.push(store, ready: ready);
+            points += pushed.pointsEarned;
+            if (pushed.logs == 0) break;
+          }
+        } finally {
+          // Points from the batches that did go up are shown even if a later one failed.
+          ref.read(loyaltyPointsAnnouncerProvider).announce(points);
+        }
         await repo.pull(store);
       } catch (_) {
         // Offline or server error: keep the logs for later.

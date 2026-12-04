@@ -218,6 +218,19 @@ class LocalMistakes extends Table {
   Set<Column<Object>> get primaryKey => {questionId};
 }
 
+/// A diagram checked from downloaded packs (v3 §9). `answers` is the typed names as JSON
+/// (`[{number, answer}]`); kept until the server has re-graded it and counted it toward the daily goal.
+@DataClassName('LocalDiagramCheckRow')
+class LocalDiagramChecks extends Table {
+  TextColumn get id => text()();
+  TextColumn get diagramId => text()();
+  TextColumn get answers => text()();
+  IntColumn get checkedAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     KeyValues,
@@ -233,13 +246,14 @@ class LocalMistakes extends Table {
     OfflineLeaseRows,
     LocalAttempts,
     LocalMistakes,
+    LocalDiagramChecks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -269,6 +283,7 @@ class AppDatabase extends _$AppDatabase {
         }
       }
       if (from < 6) await m.addColumn(localDecks, localDecks.templateKey);
+      if (from < 7) await m.createTable(localDiagramChecks);
     },
   );
 

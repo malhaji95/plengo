@@ -23,21 +23,72 @@ class OfflineQuestionRepository extends QuestionRepository {
     return super.check(questionId, selectedOptionId: selectedOptionId, writtenAnswer: writtenAnswer);
   }
 
+  /// The categories with counts from downloaded packs (v3 §3, §5), as the server would list them for
+  /// [q]: every category of the tree with the questions filed directly under it (children are added
+  /// up by the screens), and the uncategorized ones. Only downloaded questions are counted; they are
+  /// all usable, so both counts are equal. Null when no question of the subject scope is downloaded.
+  Future<StudentQuestionCategoryList?> localCategories(QuestionQuery q) async {
+    final tree = await content.categories(q.subjectId);
+    final local = await content.questions(
+      subjectId: q.subjectId,
+      teacherTrackId: q.teacherTrackId,
+      unitId: q.unitId,
+      lessonId: q.lessonId,
+    );
+    // Nothing of this subject scope downloaded (global categories alone do not count).
+    if (local.isEmpty && (await content.questions(subjectId: q.subjectId, teacherTrackId: q.teacherTrackId)).isEmpty) {
+      return null;
+    }
+    final known = {for (final c in tree) c.id};
+    final counts = <String?, int>{};
+    for (final pq in local) {
+      final id = known.contains(pq.question.categoryId) ? pq.question.categoryId : null;
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+    return StudentQuestionCategoryList(
+      items: [
+        for (final c in tree)
+          StudentQuestionCategory(
+            id: c.id,
+            subjectId: c.subjectId,
+            parentId: c.parentId,
+            code: c.code,
+            nameAr: c.nameAr,
+            sortOrder: c.sortOrder,
+            questionCount: counts[c.id] ?? 0,
+            accessibleCount: counts[c.id] ?? 0,
+          ),
+      ],
+      uncategorized: Uncategorized(questionCount: counts[null] ?? 0, accessibleCount: counts[null] ?? 0),
+    );
+  }
+
+  /// Offline, the categories and their counts come from downloaded packs ([localCategories]).
+  @override
+  Future<StudentQuestionCategoryList> categories(QuestionQuery q) async {
+    try {
+      return await super.categories(q);
+    } catch (e) {
+      final local = _offline(e) ? await localCategories(q) : null;
+      if (local == null) rethrow;
+      return local;
+    }
+  }
+
   @override
   Future<StudentQuestionPage> page(QuestionQuery q, {String? cursor, String? categoryIds}) async {
     try {
       return await super.page(q, cursor: cursor, categoryIds: categoryIds);
     } catch (e) {
       if (!_offline(e) || cursor != null) rethrow;
-      final local = await content.questions(
+      // Packs carry the category tree: a parent category keeps its children's questions too.
+      final shown = await content.questions(
         subjectId: q.subjectId,
         teacherTrackId: q.teacherTrackId,
         unitId: q.unitId,
         lessonId: q.lessonId,
+        categoryIds: categoryIds?.split(',').where((id) => id.isNotEmpty).toSet(),
       );
-      // Packs do not know the category tree: a filtered list keeps the questions filed directly under it.
-      final wanted = categoryIds?.split(',').toSet();
-      final shown = wanted == null ? local : local.where((pq) => wanted.contains(pq.question.categoryId)).toList();
       if (shown.isEmpty) rethrow;
       return StudentQuestionPage(
         items: [

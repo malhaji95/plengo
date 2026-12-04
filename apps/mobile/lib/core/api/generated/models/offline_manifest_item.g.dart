@@ -26,4 +26,6 @@ const _$OfflineItemTypeEnumMap = {
   OfflineItemType.deck: 'deck',
   OfflineItemType.card: 'card',
   OfflineItemType.quiz: 'quiz',
+  OfflineItemType.category: 'category',
+  OfflineItemType.diagram: 'diagram',
 };

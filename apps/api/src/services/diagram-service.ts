@@ -148,7 +148,7 @@ export function createDiagramService(deps: {
   /** Signed URLs for a processed private image (the flashcard image helper). */
   image: (m: MediaRow) => Promise<CardImage>;
   /** A checked diagram counts toward the daily goal (§19.4). */
-  onChecked?: (userId: string) => Promise<void>;
+  onChecked?: (userId: string, at?: Date) => Promise<void>;
   now?: () => Date;
 }) {
   const { db, repo, structureRepo, teacherRepo, access, freeRules, imports, audit } = deps;

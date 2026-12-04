@@ -11,7 +11,13 @@ OfflineSyncRequest _$OfflineSyncRequestFromJson(Map<String, dynamic> json) =>
       attempts: (json['attempts'] as List<dynamic>)
           .map((e) => OfflineAttempt.fromJson(e as Map<String, dynamic>))
           .toList(),
+      diagramChecks: (json['diagramChecks'] as List<dynamic>?)
+          ?.map((e) => OfflineDiagramCheck.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$OfflineSyncRequestToJson(OfflineSyncRequest instance) =>
-    <String, dynamic>{'attempts': instance.attempts};
+    <String, dynamic>{
+      'attempts': instance.attempts,
+      'diagramChecks': ?instance.diagramChecks,
+    };

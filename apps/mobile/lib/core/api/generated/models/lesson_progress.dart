@@ -18,6 +18,9 @@ class LessonProgress {
     required this.flashcardsTotal,
     required this.completionPercent,
     required this.lessonId,
+    this.accessibleItems,
+    this.lockedItems,
+    this.locked,
   });
   
   factory LessonProgress.fromJson(Map<String, Object?> json) => _$LessonProgressFromJson(json);
@@ -31,6 +34,12 @@ class LessonProgress {
   final int flashcardsTotal;
   final int completionPercent;
   final String lessonId;
+  @JsonKey(includeIfNull: false)
+  final int? accessibleItems;
+  @JsonKey(includeIfNull: false)
+  final int? lockedItems;
+  @JsonKey(includeIfNull: false)
+  final bool? locked;
 
   Map<String, Object?> toJson() => _$LessonProgressToJson(this);
 }

@@ -61,12 +61,12 @@ void main() {
         ok({
           'acceptedLogs': 1,
           'appliedStates': 1,
-          'pointsEarned': 0,
+          'pointsEarned': 3,
           'states': [serverState('c1', newer)],
         }),
       );
     });
-    expect(await repoWith(adapter).push(store), 1);
+    expect(await repoWith(adapter).push(store), (logs: 1, pointsEarned: 3));
     expect(adapter.calls.single.path, '/api/v1/srs/sync');
     final logs = sent!['logs']! as List;
     expect((logs.single as Map)['id'], 'log-1');
@@ -76,7 +76,7 @@ void main() {
     // Another device's newer review wins (§13.8).
     expect((await store.statesFor(['c1']))['c1']!.lastReviewedAt, newer.lastReviewedAt);
     // Nothing pending: no request.
-    expect(await repoWith(adapter).push(store), 0);
+    expect(await repoWith(adapter).push(store), (logs: 0, pointsEarned: 0));
     expect(adapter.calls, hasLength(1));
   });
 

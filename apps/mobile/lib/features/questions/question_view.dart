@@ -8,6 +8,7 @@ import '../../core/api/generated/export.dart';
 import '../../shared/text/bidi.dart';
 import '../../shared/ui/ui.dart';
 import '../bookmarks/bookmark_button.dart';
+import '../loyalty/loyalty_repository.dart' show loyaltyPointsAnnouncerProvider;
 import '../reports/report_sheet.dart';
 import 'question_providers.dart';
 
@@ -541,6 +542,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
             selectedOptionId: _isWritten ? null : _selected,
             writtenAnswer: _isWritten ? _written.text : null,
           );
+      ref.read(loyaltyPointsAnnouncerProvider).announce(result.pointsEarned);
       if (!mounted) return;
       setState(() {
         _result = result;

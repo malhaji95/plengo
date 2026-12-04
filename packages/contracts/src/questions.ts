@@ -76,6 +76,8 @@ export const checkResultSchema = z.object({
   /** Written questions: the first accepted answer, as the admin wrote it. */
   correctAnswer: z.string().nullable(),
   explanation: z.string().nullable(),
+  /** Loyalty points this check earned (v3 §10); omitted when none (loyalty off, cap, repeat). */
+  pointsEarned: z.number().int().optional(),
 });
 
 // ---- admin ----

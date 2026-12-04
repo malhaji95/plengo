@@ -252,7 +252,7 @@ Future<PumpedApp> pumpApp(
   arrangeQuestions?.call(questions);
 
   final flashcards = MockFlashcardRepository();
-  when(() => flashcards.push(any(), ready: any(named: 'ready'))).thenAnswer((_) async => 0);
+  when(() => flashcards.push(any(), ready: any(named: 'ready'))).thenAnswer((_) async => (logs: 0, pointsEarned: 0));
   when(() => flashcards.pull(any())).thenAnswer((_) async {});
   when(
     () => flashcards.plengoDecks(

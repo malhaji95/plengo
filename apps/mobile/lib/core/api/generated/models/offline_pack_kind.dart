@@ -13,7 +13,9 @@ enum OfflinePackKind {
   @JsonValue('quizzes')
   quizzes('quizzes'),
   @JsonValue('deck')
-  deck('deck');
+  deck('deck'),
+  @JsonValue('diagrams')
+  diagrams('diagrams');
 
   const OfflinePackKind(this.json);
 

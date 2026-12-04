@@ -351,8 +351,8 @@ export function createContainer(
     imports,
     audit,
     image: (m) => flashcards.image(m),
-    onChecked: (userId) =>
-      learningRepo.addDailyActivity(db, userId, (overrides.now ?? (() => new Date()))(), 1),
+    onChecked: (userId, at) =>
+      learningRepo.addDailyActivity(db, userId, at ?? (overrides.now ?? (() => new Date()))(), 1),
     now: overrides.now,
   });
   const learning = createLearningService({
@@ -363,6 +363,7 @@ export function createContainer(
     questionRepo,
     quizRepo,
     flashcardRepo,
+    diagramRepo,
     flashcards,
     userContent,
     structureRepo,
@@ -496,6 +497,9 @@ export function createContainer(
     offline: createOfflineService({
       repo: createOfflineRepository(db),
       questionRepo,
+      categoryRepo: createQuestionCategoryRepository(db),
+      diagramRepo,
+      onDiagramChecked: (userId, at) => learningRepo.addDailyActivity(db, userId, at, 1),
       structureRepo,
       teacherRepo,
       access,

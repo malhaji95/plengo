@@ -11,18 +11,41 @@ import '../access/access_providers.dart';
 /// The lessons of a subject's general content that are locked for the student (v3 §3, black-and-white
 /// stations with a lock).
 ///
-/// The outline carries access per subject only, not per lesson, so the lock is derived from data the
-/// app already loads:
+/// The server decides: the progress endpoint lists every lesson with published content and whether the
+/// student can open any of it ([LessonProgress.locked], with [LessonProgress.accessibleItems] /
+/// [LessonProgress.lockedItems]). It checks questions, quizzes, decks and diagrams exactly like the
+/// lists do — the default free first lessons, explicit free rules, manual overrides, entitlements,
+/// running promotions and decks unlocked with points — so a lesson whose only free content is questions
+/// is open.
+///
+/// Without that data (offline, the progress call failed or is still loading, or an older server) the
+/// lock is derived from what the app already loads ([lockedLessonIds]):
 /// - with access to the subject ([ScopeAccess.hasAccess]: an entitlement or a running promotion)
 ///   nothing is locked;
 /// - otherwise a lesson is open when something in it is: a quiz or deck placed on the lesson that the
-///   server reports as not locked (its free rules, including the default free first lessons, open
-///   them), or progress the student already made in it ([percents] above 0);
-/// - every other lesson is locked.
+///   server reports as not locked, or progress the student already made in it ([percents] above 0);
+/// - every other lesson is locked. Free questions are not listed per lesson, so in this fallback a
+///   lesson whose only free content is questions shows locked: its sheet keeps «عرض الدرس» to reach
+///   them.
 ///
-/// Returns null while [quizzes] or [decks] are still loading, so stations do not flash locked; a list
-/// that failed to load counts as empty. Free questions are not listed per lesson, so a lesson whose
-/// only free content is questions shows locked: its sheet keeps «عرض الدرس» to reach them.
+/// This returns the server's per-lesson lock from [progress], or null when it does not carry one (then use
+/// [lockedLessonIds]). Lessons the progress does not list have no content and are not locked.
+Set<String>? serverLockedLessonIds(SubjectOutline outline, ScopeProgress? progress) {
+  if (outline.access.hasAccess) return const {};
+  final lessons = progress?.lessons ?? const <LessonProgress>[];
+  if (lessons.isEmpty || lessons.any((l) => l.locked == null)) return null;
+  final locked = {
+    for (final l in lessons)
+      if (l.locked!) l.lessonId,
+  };
+  return {
+    for (final l in [...outline.units.expand((u) => u.lessons), ...outline.lessons])
+      if (locked.contains(l.id)) l.id,
+  };
+}
+
+/// The fallback derivation (see above). Returns null while [quizzes] or [decks] are still loading, so
+/// stations do not flash locked; a list that failed to load counts as empty.
 Set<String>? lockedLessonIds({
   required SubjectOutline outline,
   required AsyncValue<List<StudentQuiz>> quizzes,

@@ -1,5 +1,6 @@
-import { boolean, index, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, index, integer, pgTable, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { questions } from './content.js';
+import { diagrams } from './diagrams.js';
 import { scopeTypeEnum } from './enums.js';
 import { sessions, users } from './identity.js';
 import { quizAttempts } from './learning.js';
@@ -50,4 +51,28 @@ export const offlineGradeMismatches = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('offline_grade_mismatches_created_idx').on(t.createdAt)],
+);
+
+/**
+ * A diagram checked on the device from a downloaded pack (v3 §9, §22.6), uploaded later. The server
+ * re-grades it; the row makes the upload idempotent (one per client check id), and the check counts
+ * toward the daily goal on the day it was made, like an online check.
+ */
+export const offlineDiagramChecks = pgTable(
+  'offline_diagram_checks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    clientCheckId: uuid('client_check_id').notNull(),
+    diagramId: uuid('diagram_id')
+      .notNull()
+      .references(() => diagrams.id),
+    correctCount: integer('correct_count').notNull(),
+    totalCount: integer('total_count').notNull(),
+    checkedAt: timestamp('checked_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('offline_diagram_checks_client_uq').on(t.userId, t.clientCheckId)],
 );

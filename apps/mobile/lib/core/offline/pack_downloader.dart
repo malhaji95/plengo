@@ -13,7 +13,7 @@ import 'pack_store.dart';
 /// Items fetched per request (ids travel in the query string).
 const _chunk = 50;
 
-/// Card images fetched at once. Each is small (~15 KB), so time goes to round trips: for a
+/// Card and diagram images fetched at once. Each is small (~15 KB), so time goes to round trips: for a
 /// 130-card deck, 1 at a time took 99 s, 6 took 17 s and 16 took 8 s.
 const _parallelImages = 16;
 
@@ -130,7 +130,7 @@ class PackDownloader {
     // Removed or archived on the server: delete here too (learning history is kept on the server).
     final gone = local.keys.where((id) => !wanted.containsKey(id)).toList();
     for (final id in gone) {
-      if (local[id]!.type == 'card') await _dropCardImages(key, local[id]!);
+      if (local[id]!.type case 'card' || 'diagram') await _dropImages(key, local[id]!);
     }
     await store.removeItems(key, gone);
 
@@ -148,9 +148,12 @@ class PackDownloader {
         () async => (await client.api.offline.offlineItems(packKey: key, ids: ids.join(','))).data,
       );
       final images = <String, OfflineImage>{
-        for (final item in page.items)
+        for (final item in page.items) ...{
           if (item.card case final card?)
             for (final img in [card.front, ?card.back]) '${img.mediaId}:${img.version}': img,
+          // A diagram's image goes through the same pool (v3 §9).
+          if (item.diagram case final d?) '${d.image.mediaId}:${d.image.version}': d.image,
+        },
       };
       // Progress moves with every image, so a large deck never looks frozen between chunks.
       final perImage = images.isEmpty ? 0 : ids.length * perItem ~/ images.length;
@@ -233,7 +236,7 @@ class PackDownloader {
     }
   }
 
-  Future<void> _dropCardImages(String key, OfflineItemRow row) async {
+  Future<void> _dropImages(String key, OfflineItemRow row) async {
     final files = await store.filesOf(key);
     for (final f in files) {
       if (row.json.contains(f.mediaId)) {

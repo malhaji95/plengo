@@ -1,7 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { mediaFiles, questionStats, userMistakes, userSubjectStats, users } from '@plengo/db';
+import {
+  mediaFiles,
+  questionStats,
+  studentDeckUnlocks,
+  userMistakes,
+  userSubjectStats,
+  users,
+} from '@plengo/db';
 import { newCardState, schedule } from '@plengo/srs';
 import { toCsv } from '../src/lib/tabular.js';
 import {
@@ -723,6 +730,111 @@ describe('free lessons by default (v3 §3)', () => {
     expect(catalog.status).toBe(200);
     const deckPacks = catalog.data.packs.filter((p) => p.kind === 'decks');
     expect(deckPacks).toEqual([expect.objectContaining({ unitId: w.u1, itemCount: 3 })]);
+  });
+});
+
+describe('per-lesson lock in progress (v3 §3 stations)', () => {
+  afterAll(async () => {
+    await setDefaultFreeLessons(0);
+  });
+
+  type LessonLock = { lessonId: string; accessibleItems: number; lockedItems: number; locked: boolean };
+  const lessonsOf = async (s: Student, subjectId: string, trackId?: string) => {
+    const res = await call<{ lessons: LessonLock[] }>(
+      s,
+      'GET',
+      `/progress?subjectId=${subjectId}${trackId ? `&teacherTrackId=${trackId}` : ''}`,
+    );
+    expect(res.status, JSON.stringify(res.error)).toBe(200);
+    return new Map(res.data.lessons.map((l) => [l.lessonId, l]));
+  };
+
+  it('opens a lesson whose only free content is questions; honours every free source', async () => {
+    await setDefaultFreeLessons(1);
+    const w = await world();
+    // l1: only questions, free by the default first lesson.
+    await question({ subjectId: w.subjectId, lessonId: w.l1 });
+    await question({ subjectId: w.subjectId, lessonId: w.l1 });
+    // l2: a paid question and a paid deck.
+    await question({ subjectId: w.subjectId, lessonId: w.l2 });
+    const dl2 = await deck({ subjectId: w.subjectId, lessonId: w.l2 });
+    // l3: a question made free by a manual override, next to a paid one.
+    const manual = await question({ subjectId: w.subjectId, lessonId: w.l3 });
+    await adminCall('PUT', `/questions/${manual.id}/free`, { mode: 'free' });
+    await question({ subjectId: w.subjectId, lessonId: w.l3 });
+    // l4: only a deck the student will unlock with points.
+    const dl4 = await deck({ subjectId: w.subjectId, lessonId: w.l4 });
+    // Unit-level content belongs to no lesson; the loose lesson stays empty.
+    await question({ subjectId: w.subjectId, unitId: w.u2 });
+
+    const s = await student();
+    let lessons = await lessonsOf(s, w.subjectId);
+    expect(lessons.get(w.l1)).toMatchObject({ accessibleItems: 2, lockedItems: 0, locked: false });
+    expect(lessons.get(w.l2)).toMatchObject({ accessibleItems: 0, lockedItems: 2, locked: true });
+    expect(lessons.get(w.l3)).toMatchObject({ accessibleItems: 1, lockedItems: 1, locked: false });
+    expect(lessons.get(w.l4)).toMatchObject({ accessibleItems: 0, lockedItems: 1, locked: true });
+    // A lesson with nothing published is not listed (nothing to lock).
+    expect(lessons.has(w.loose)).toBe(false);
+    // A locked lesson is still listed, with 0 % completion over what the student can open.
+    expect(lessons.get(w.l2)).toMatchObject({ completionPercent: 0, questionsTotal: 0 });
+
+    // A deck unlocked with loyalty points opens its lesson for that student only.
+    await t.c.db.insert(studentDeckUnlocks).values({ userId: s.id, deckId: dl4.id });
+    lessons = await lessonsOf(s, w.subjectId);
+    expect(lessons.get(w.l4)).toMatchObject({ accessibleItems: 1, locked: false });
+    expect((await lessonsOf(await student(), w.subjectId)).get(w.l4)!.locked).toBe(true);
+
+    // An explicit rule replaces the default for its kind: three free lessons of decks opens l2.
+    const rule = await adminCall<{ id: string }>('PUT', '/free-rules', {
+      scopeType: 'subject',
+      subjectId: w.subjectId,
+      contentKind: 'flashcard_decks',
+      ruleType: 'first_n_lessons',
+      ruleValue: 3,
+    });
+    expect(rule.status, JSON.stringify(rule.error)).toBe(200);
+    await t.queue.drain(t.c.jobHandlers);
+    expect((await adminCall<{ isFree: boolean }>('GET', `/decks/${dl2.id}`)).data.isFree).toBe(true);
+    lessons = await lessonsOf(s, w.subjectId);
+    expect(lessons.get(w.l2)).toMatchObject({ accessibleItems: 1, lockedItems: 1, locked: false });
+
+    // Removing the rule falls back to the default; raising the default opens the next lesson.
+    await adminCall('DELETE', `/free-rules/${rule.data.id}`);
+    await t.queue.drain(t.c.jobHandlers);
+    expect((await lessonsOf(s, w.subjectId)).get(w.l2)!.locked).toBe(true);
+    await setDefaultFreeLessons(2);
+    expect((await lessonsOf(s, w.subjectId)).get(w.l2)).toMatchObject({ locked: false, lockedItems: 0 });
+  });
+
+  it('an entitlement or a running promotion opens every lesson of its scope', async () => {
+    await setDefaultFreeLessons(0);
+    const w = await world();
+    await question({ subjectId: w.subjectId, lessonId: w.l1 });
+    await question({ subjectId: w.subjectId, lessonId: w.l3 });
+    const trackQ = await question({ subjectId: w.subjectId, teacherTrackId: w.trackId, lessonId: w.l1 });
+    expect(trackQ.isFree).toBe(false);
+
+    const owner = await student();
+    const other = await student();
+    const before = await lessonsOf(other, w.subjectId);
+    expect(before.size).toBe(2);
+    for (const l of before.values()) expect(l.locked).toBe(true);
+    await grant(owner, { scopeType: 'subject', subjectId: w.subjectId });
+    for (const l of (await lessonsOf(owner, w.subjectId)).values())
+      expect(l).toMatchObject({ locked: false, lockedItems: 0 });
+    // The subject entitlement does not open the track's lessons.
+    expect((await lessonsOf(owner, w.subjectId, w.trackId)).get(w.l1)!.locked).toBe(true);
+
+    const now = Date.now();
+    const promo = await adminCall('POST', '/promotions', {
+      scopeType: 'subject',
+      subjectId: w.subjectId,
+      titleAr: 'عرض',
+      startsAt: new Date(now - 86_400_000).toISOString(),
+      endsAt: new Date(now + 86_400_000).toISOString(),
+    });
+    expect(promo.status, JSON.stringify(promo.error)).toBe(200);
+    for (const l of (await lessonsOf(other, w.subjectId)).values()) expect(l.locked).toBe(false);
   });
 });
 

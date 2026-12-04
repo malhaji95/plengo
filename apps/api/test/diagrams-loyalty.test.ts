@@ -454,6 +454,168 @@ describe('diagrams «رسمات العلوم» (v3 §9)', () => {
 
 // ---------------------------------------------------------------------------------------------
 
+describe('diagrams offline (v3 §9, spec §22)', () => {
+  type Pack = { packKey: string; kind: string; unitId: string | null; itemCount: number; version: string };
+  type Manifest = {
+    version: string;
+    normalizationVersion: number;
+    items: { type: string; id: string; version: number }[];
+  };
+  type DiagramItem = {
+    type: string;
+    id: string;
+    diagram: {
+      id: string;
+      lessonId: string | null;
+      isFree: boolean;
+      image: { mediaId: string; url: string; width: number | null; sizeBytes: number };
+      labels: {
+        number: number;
+        x: number | null;
+        y: number | null;
+        acceptedAnswers: { original: string; normalized: string; normalizationVersion: number }[];
+      }[];
+    } | null;
+  };
+  type SyncResult = {
+    results: unknown[];
+    diagramChecks?: {
+      clientCheckId: string;
+      status: string;
+      reason: string | null;
+      correctCount: number | null;
+      totalCount: number | null;
+    }[];
+  };
+
+  const packs = async (s: Student, subjectId: string) =>
+    (
+      await call<{ packs: Pack[] }>(s, 'GET', `/offline/catalog/scope?subjectId=${subjectId}`)
+    ).data.packs.filter((p) => p.kind === 'diagrams');
+
+  it('packs carry accessible diagrams with image, label positions and folded answers; locked ones stay out', async () => {
+    const w = await world();
+    const inL1 = await diagram({ subjectId: w.subject.id, lessonId: w.l1.id });
+    const inL3 = await diagram({ subjectId: w.subject.id, lessonId: w.l3.id });
+    const inL4 = await diagram({ subjectId: w.subject.id, lessonId: w.l4.id });
+    await diagram({ subjectId: w.subject.id, lessonId: w.l3.id }, false); // draft: never packed
+    expect([inL1.isFree, inL3.isFree, inL4.isFree]).toEqual([true, true, false]);
+
+    const s = await student();
+    const open = await packs(s, w.subject.id);
+    expect(open.map((p) => [p.unitId, p.itemCount])).toEqual([
+      [w.u1.id, 1],
+      [w.u2.id, 1],
+    ]);
+    const u2 = open.find((p) => p.unitId === w.u2.id)!;
+    const manifest = (await call<Manifest>(s, 'GET', `/offline/packs/${u2.packKey}/manifest`)).data;
+    expect(manifest.items.map((i) => [i.type, i.id])).toEqual([['diagram', inL3.id]]);
+    expect(manifest.normalizationVersion).toBe(1);
+
+    const items = (await call<{ items: DiagramItem[] }>(s, 'GET', `/offline/packs/${u2.packKey}/items`)).data
+      .items;
+    expect(items).toHaveLength(1);
+    const d = items[0]!;
+    expect(d.diagram).toMatchObject({ id: inL3.id, lessonId: w.l3.id, isFree: true });
+    expect(d.diagram!.image).toMatchObject({ width: 1080, sizeBytes: 10 });
+    expect(d.diagram!.image.url).toMatch(/sig=/);
+    expect(d.diagram!.labels.map((l) => [l.number, l.x, l.y])).toEqual([
+      [1, null, null],
+      [2, 0.2, 0.75],
+      [3, null, null],
+    ]);
+    // Accepted answers with the diagram key: the written-answer normaliser, then ة → ه.
+    expect(d.diagram!.labels[2]!.acceptedAnswers).toEqual([
+      { original: 'الميتوكوندريا', normalized: 'الميتوكوندريا', normalizationVersion: 1 },
+      { original: 'المتقدرة', normalized: 'المتقدره', normalizationVersion: 1 },
+    ]);
+
+    // With an entitlement the locked diagram is downloadable too.
+    const owner = await student();
+    await adminCall('POST', `/students/${owner.id}/entitlements`, {
+      scopeType: 'subject',
+      subjectId: w.subject.id,
+      permanentAccess: true,
+    });
+    const full = (await packs(owner, w.subject.id)).find((p) => p.unitId === w.u2.id)!;
+    expect(full.itemCount).toBe(2);
+
+    // An edit is an update: a new pack version and only that diagram's version changes.
+    expect((await adminCall('PATCH', `/diagrams/${inL3.id}`, { titleAr: 'الخلية (معدّلة)' })).status).toBe(
+      200,
+    );
+    const after = (await call<Manifest>(s, 'GET', `/offline/packs/${u2.packKey}/manifest`)).data;
+    expect(after.version).not.toBe(manifest.version);
+    expect(after.items[0]!.version).toBe(manifest.items[0]!.version + 1);
+    // Unpublished: it leaves the pack.
+    expect((await adminCall('POST', `/diagrams/${inL1.id}/status`, { status: 'archived' })).status).toBe(200);
+    expect((await packs(s, w.subject.id)).map((p) => p.unitId)).toEqual([w.u2.id]);
+  });
+
+  it('uploads offline checks: re-graded, idempotent, counted once toward the daily goal', async () => {
+    const w = await world();
+    const inL3 = await diagram({ subjectId: w.subject.id, lessonId: w.l3.id });
+    const inL4 = await diagram({ subjectId: w.subject.id, lessonId: w.l4.id });
+    const s = await student();
+    const today = async () => {
+      const rows = await t.c.db.select().from(userDailyActivity).where(eq(userDailyActivity.userId, s.id));
+      return rows.reduce((n, r) => n + r.itemsDone, 0);
+    };
+    const check = {
+      clientCheckId: randomUUID(),
+      diagramId: inL3.id,
+      // ة/ه folded, alef forms and tashkeel normalised, label 2 left blank.
+      answers: [
+        { number: 1, answer: 'النُّواة' },
+        { number: 3, answer: 'المتقدره' },
+      ],
+      checkedAt: new Date().toISOString(),
+    };
+    const locked = { ...check, clientCheckId: randomUUID(), diagramId: inL4.id };
+    const unknown = { ...check, clientCheckId: randomUUID(), diagramId: randomUUID() };
+    const first = await call<SyncResult>(s, 'POST', '/offline/sync', {
+      attempts: [],
+      diagramChecks: [check, locked, unknown],
+    });
+    expect(first.status, JSON.stringify(first.error)).toBe(200);
+    expect(first.data.diagramChecks).toEqual([
+      {
+        clientCheckId: check.clientCheckId,
+        status: 'accepted',
+        reason: null,
+        correctCount: 2,
+        totalCount: 3,
+      },
+      {
+        clientCheckId: locked.clientCheckId,
+        status: 'rejected',
+        reason: 'locked',
+        correctCount: null,
+        totalCount: null,
+      },
+      {
+        clientCheckId: unknown.clientCheckId,
+        status: 'rejected',
+        reason: 'diagram_unavailable',
+        correctCount: null,
+        totalCount: null,
+      },
+    ]);
+    expect(await today()).toBe(1);
+    // The same upload again (a lost response): the stored result, nothing counted twice.
+    const again = await call<SyncResult>(s, 'POST', '/offline/sync', {
+      attempts: [],
+      diagramChecks: [check],
+    });
+    expect(again.data.diagramChecks![0]).toMatchObject({ status: 'accepted', correctCount: 2 });
+    expect(await today()).toBe(1);
+    // Without diagram checks the response has none.
+    expect(
+      (await call<SyncResult>(s, 'POST', '/offline/sync', { attempts: [] })).data.diagramChecks,
+    ).toBeUndefined();
+  });
+});
+
 describe('loyalty points (v3 §10)', () => {
   afterAll(async () => {
     await setLoyalty({});
@@ -545,11 +707,23 @@ describe('loyalty points (v3 §10)', () => {
     );
     const right = q.data.options.find((o) => o.isCorrect)!.id;
     const wrong = q.data.options.find((o) => !o.isCorrect)!.id;
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    type Checked = { isCorrect: boolean; pointsEarned?: number };
+    const capped = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, {
+      selectedOptionId: right,
+    });
+    expect(capped.data.isCorrect).toBe(true);
+    expect(capped.data.pointsEarned).toBeUndefined();
     expect((await call<Summary>(s, 'GET', '/loyalty')).data.balance).toBe(3);
     await setLoyalty({ dailyCap: 10, pointsPerCorrectQuestion: 2 });
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    // The check response carries the points it earned, so the app can show «+N نقطة».
+    const earned = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, {
+      selectedOptionId: right,
+    });
+    expect(earned.data.pointsEarned).toBe(2);
+    const repeat = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, {
+      selectedOptionId: right,
+    });
+    expect(repeat.data.pointsEarned).toBeUndefined();
     await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: wrong });
     expect((await call<Summary>(s, 'GET', '/loyalty')).data).toMatchObject({ balance: 5, earnedToday: 5 });
 
