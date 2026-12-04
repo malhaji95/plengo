@@ -46,20 +46,34 @@ bool faceHasImage(CardFaceView face) => face.image != null || face.localImage !=
 /// A flashcard that flips between its two faces (V-FcBrowse / V-Flashcards): a 3D turn around the
 /// vertical axis (≈500 ms, ease-out), or a crossfade when the system asks for reduced motion. Official
 /// cards are images shown as they are (DECISIONS #14: no extra frame or logo); the student's own cards
-/// can have text, an image or both on each face (spec §13.9). With [maxHeight], an image card is
-/// narrowed so it fits that height; a long card (one that would end up narrower than
-/// [longCardMinWidthFraction] of the room) keeps the full width instead and scrolls vertically inside
-/// the card (v3 §6), while a tap still flips it.
+/// can have text, an image or both on each face (spec §13.9).
+///
+/// With [maxHeight] (browse, study, the due session, saved cards): an image card whose full-width
+/// height is more than [maxHeight] is shown at the full width and scrolls vertically inside the card
+/// (visible scrollbar, a bottom fade and, once per session, an «اسحب للأسفل» hint), so dense cards
+/// stay readable instead of shrinking. Only a card that would lose at most [narrowTolerance] of its
+/// width is narrowed to fit instead (no scrolling for a few pixels). Text cards scroll the same way
+/// once they are taller than [maxHeight]. A tap still flips; horizontal swipes still reach the
+/// screen (the inner scroll only claims vertical drags). With [zoomable], two fingers zoom the card
+/// (double-tap resets).
 class FlashcardView extends ConsumerWidget {
-  const FlashcardView({super.key, required this.card, required this.flipped, required this.onTap, this.maxHeight});
+  const FlashcardView({
+    super.key,
+    required this.card,
+    required this.flipped,
+    required this.onTap,
+    this.maxHeight,
+    this.zoomable = true,
+  });
 
   final StudyCard card;
   final bool flipped;
   final VoidCallback onTap;
   final double? maxHeight;
+  final bool zoomable;
 
-  /// Below this share of the available width a fitted image card counts as long and scrolls instead.
-  static const longCardMinWidthFraction = 0.6;
+  /// A card that fits [maxHeight] when narrowed by at most this share of its width is narrowed.
+  static const narrowTolerance = 0.1;
 
   static double? _aspect(CardFaceView f) {
     final text = f.text?.trim();
@@ -75,17 +89,24 @@ class FlashcardView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final aspect = _aspect(_flipped ? card.back : card.front);
     final h = maxHeight;
-    if (h == null || aspect == null) return _build(context, aspect: aspect);
+    if (h == null) return _build(context, narrowTo: null, scrollHeight: null);
+    if (aspect == null) return _build(context, narrowTo: null, scrollHeight: h);
     return LayoutBuilder(
       builder: (context, box) {
-        final long = box.maxWidth.isFinite && h * aspect < box.maxWidth * longCardMinWidthFraction;
-        return _build(context, aspect: aspect, scrollHeight: long ? h : null);
+        final width = box.maxWidth.isFinite ? box.maxWidth : h * aspect;
+        if (width / aspect <= h) return _build(context, narrowTo: null, scrollHeight: null);
+        final fitted = h * aspect;
+        if (fitted >= width * (1 - narrowTolerance)) {
+          return _build(context, narrowTo: fitted, scrollHeight: null);
+        }
+        return _build(context, narrowTo: null, scrollHeight: h);
       },
     );
   }
 
-  /// [scrollHeight]: the card is that high and its faces scroll vertically inside it.
-  Widget _build(BuildContext context, {required double? aspect, double? scrollHeight}) {
+  /// [narrowTo]: the card's width so that it fits. [scrollHeight]: the most the card may take; a
+  /// taller face scrolls inside it.
+  Widget _build(BuildContext context, {required double? narrowTo, required double? scrollHeight}) {
     final flipped = _flipped;
     Widget face(bool back) => _FaceSurface(
       key: ValueKey('${card.key}:$back'),
@@ -116,7 +137,12 @@ class FlashcardView extends ConsumerWidget {
         },
       );
     }
-    final h = maxHeight;
+    final sized = narrowTo != null
+        ? ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: narrowTo),
+            child: body,
+          )
+        : body;
     return Semantics(
       button: true,
       label: card.singleFace
@@ -127,14 +153,58 @@ class FlashcardView extends ConsumerWidget {
       onTapHint: card.singleFace ? null : 'اقلب البطاقة',
       child: GestureDetector(
         onTap: onTap,
-        child: h != null && aspect != null && scrollHeight == null
-            ? ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: h * aspect),
-                child: body,
-              )
-            : body,
+        child: zoomable ? _PinchZoom(key: ValueKey('zoom:${card.key}'), child: sized) : sized,
       ),
     );
+  }
+}
+
+/// Two-finger zoom on a card. One-finger drags are left alone until the card is zoomed (so a tap
+/// flips, a swipe changes cards and a long card scrolls); once zoomed, one finger pans and a double
+/// tap resets.
+class _PinchZoom extends StatefulWidget {
+  const _PinchZoom({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_PinchZoom> createState() => _PinchZoomState();
+}
+
+class _PinchZoomState extends State<_PinchZoom> {
+  final _controller = TransformationController();
+  bool _zoomed = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _settle() {
+    final zoomed = _controller.value.getMaxScaleOnAxis() > 1.01;
+    if (!zoomed) _controller.value = Matrix4.identity();
+    if (zoomed != _zoomed) setState(() => _zoomed = zoomed);
+  }
+
+  void _reset() {
+    _controller.value = Matrix4.identity();
+    setState(() => _zoomed = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewer = InteractiveViewer(
+      key: const Key('flashcard.zoom'),
+      transformationController: _controller,
+      maxScale: 4,
+      panEnabled: _zoomed,
+      clipBehavior: Clip.none,
+      onInteractionEnd: (_) => _settle(),
+      child: widget.child,
+    );
+    if (!_zoomed) return viewer;
+    return GestureDetector(onDoubleTap: _reset, child: viewer);
   }
 }
 
@@ -147,13 +217,19 @@ class _FaceSurface extends StatelessWidget {
   /// The student's card frame, drawn around the face.
   final String? templateKey;
 
-  /// A long card: this high, its face scrolling vertically inside.
+  /// At most this high; a taller face scrolls vertically inside the card.
   final double? scrollHeight;
 
   @override
   Widget build(BuildContext context) {
     final s = context.surface;
     final r = BorderRadius.circular(PlengoRadius.flashcard);
+    final Widget content = templateKey != null
+        ? TemplateFrame(
+            templateKey: templateKey!,
+            child: CardFace(face: face, framed: true),
+          )
+        : CardFace(face: face);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: s.card,
@@ -168,32 +244,45 @@ class _FaceSurface extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: r,
-        child: templateKey != null
-            ? TemplateFrame(
-                templateKey: templateKey!,
-                child: CardFace(face: face, framed: true),
-              )
-            : scrollHeight == null
-            ? CardFace(face: face)
-            : _LongFace(face: face, height: scrollHeight!),
+        child: scrollHeight == null ? content : ScrollingFace(maxHeight: scrollHeight!, child: content),
       ),
     );
   }
 }
 
-/// A long card's face: [height] high, scrolling vertically with a visible scrollbar.
-class _LongFace extends StatefulWidget {
-  const _LongFace({required this.face, required this.height});
+/// A face that may be taller than the card: at most [maxHeight] high, scrolling vertically with a
+/// visible scrollbar. While there is more below, a soft fade sits at the bottom; until the student
+/// scrolls a long card once in this session it also says «اسحب للأسفل».
+class ScrollingFace extends StatefulWidget {
+  const ScrollingFace({super.key, required this.maxHeight, required this.child});
 
-  final CardFaceView face;
-  final double height;
+  final double maxHeight;
+  final Widget child;
+
+  /// A long card was scrolled in this session: the hint stays away.
+  static bool hintSeen = false;
 
   @override
-  State<_LongFace> createState() => _LongFaceState();
+  State<ScrollingFace> createState() => _ScrollingFaceState();
 }
 
-class _LongFaceState extends State<_LongFace> {
+class _ScrollingFaceState extends State<ScrollingFace> {
   final _scroll = ScrollController();
+  bool _scrollable = false;
+  bool _atEnd = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_update);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
+
+  @override
+  void didUpdateWidget(ScrollingFace old) {
+    super.didUpdateWidget(old);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
 
   @override
   void dispose() {
@@ -201,19 +290,89 @@ class _LongFaceState extends State<_LongFace> {
     super.dispose();
   }
 
+  void _update() {
+    if (!mounted || !_scroll.hasClients) return;
+    final p = _scroll.position;
+    if (!p.hasContentDimensions) return;
+    final scrollable = p.maxScrollExtent > 0.5;
+    final atEnd = p.pixels >= p.maxScrollExtent - 0.5;
+    if (scrollable && p.pixels > 8 && !ScrollingFace.hintSeen) {
+      ScrollingFace.hintSeen = true;
+      setState(() {});
+    }
+    if (scrollable != _scrollable || atEnd != _atEnd) {
+      setState(() {
+        _scrollable = scrollable;
+        _atEnd = atEnd;
+      });
+    }
+  }
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    key: const Key('flashcard.longScroll'),
-    height: widget.height,
-    child: Scrollbar(
-      controller: _scroll,
-      thumbVisibility: true,
-      child: SingleChildScrollView(
-        controller: _scroll,
-        child: CardFace(face: widget.face),
+  Widget build(BuildContext context) {
+    final s = context.surface;
+    return ConstrainedBox(
+      key: const Key('flashcard.scroll'),
+      constraints: BoxConstraints(maxHeight: widget.maxHeight),
+      child: Stack(
+        children: [
+          Scrollbar(
+            controller: _scroll,
+            thumbVisibility: _scrollable,
+            child: SingleChildScrollView(controller: _scroll, child: widget.child),
+          ),
+          if (_scrollable && !_atEnd)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: IgnorePointer(
+                child: Container(
+                  key: const Key('flashcard.scrollFade'),
+                  height: 64,
+                  alignment: Alignment.bottomCenter,
+                  padding: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [s.card.withValues(alpha: 0), s.card.withValues(alpha: 0.9)],
+                    ),
+                  ),
+                  child: ScrollingFace.hintSeen
+                      ? null
+                      : DecoratedBox(
+                          key: const Key('flashcard.scrollHint'),
+                          decoration: BoxDecoration(
+                            color: s.ink.withValues(alpha: 0.75),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: s.card),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    'اسحب للأسفل',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: PlengoType.chip.copyWith(color: s.card),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+            ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Opens [face] full screen with pinch-to-zoom (the zoom button of image cards).

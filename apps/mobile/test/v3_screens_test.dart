@@ -654,7 +654,7 @@ void main() {
 
     testWidgets('a long card keeps its width and scrolls inside the card; a tap still flips it', (tester) async {
       await pumpCard(tester, width: 300, height: 1500);
-      final scroll = find.byKey(const Key('flashcard.longScroll'));
+      final scroll = find.byKey(const Key('flashcard.scroll'));
       expect(scroll, findsOneWidget);
       expect(tester.getSize(scroll).height, 500);
       expect(tester.getSize(find.byType(FlashcardView)).width, 390);
@@ -670,7 +670,7 @@ void main() {
 
     testWidgets('a regular card is narrowed to fit, with no scrolling', (tester) async {
       await pumpCard(tester, width: 600, height: 800);
-      expect(find.byKey(const Key('flashcard.longScroll')), findsNothing);
+      expect(find.byKey(const Key('flashcard.scroll')), findsNothing);
       expect(tester.getSize(find.byType(FlashcardView)).height, lessThanOrEqualTo(500));
     });
   });
