@@ -19,3 +19,4 @@ export * from './home.js';
 export * from './admin-tools.js';
 export * from './diagrams.js';
 export * from './loyalty.js';
+export * from './flashcard-import.js';

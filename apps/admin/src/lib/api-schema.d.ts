@@ -4,13160 +4,13407 @@
  */
 
 export interface paths {
-    "/api/v1/config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getConfig"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/levels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listLevels"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["register"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/verify-email": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["verifyEmail"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/resend-otp": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["resendOtp"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/forgot-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["forgotPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/reset-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["resetPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/mobile/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["mobileLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/mobile/refresh": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["mobileRefresh"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/mobile/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["mobileLogout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/web/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["webLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/web/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["webLogout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getMe"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["updateMe"];
-        trace?: never;
-    };
-    "/api/v1/me/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Deletes the account after the password is confirmed (spec §33): personal data, sessions, access and student decks go; learning history stays anonymous. */
-        post: operations["deleteMyAccount"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sessions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listSessions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sessions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["revokeSession"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["studentCreateUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/uploads/{id}/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["studentCompleteUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/uploads/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["studentGetUpload"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/universities": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listUniversities"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/faculties": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listFaculties"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/academic-years": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listAcademicYears"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/subjects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listSubjects"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/subjects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getSubjectOutline"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/units/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getUnit"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/lessons/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getLesson"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/teachers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listTeachers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/teachers/following": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listFollowedTeachers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/teachers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getTeacherProfile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/teachers/{id}/follow": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["followTeacher"];
-        post?: never;
-        delete: operations["unfollowTeacher"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/teacher-tracks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getTrack"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/access": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMyEntitlements"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/coupons/redeem": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["redeemCoupon"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/questions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listQuestions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/question-categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Question categories of a subject (global and its own) with published question counts for the scope, unit or lesson (v3 §3, §5). The lesson page groups its questions with it: pass `lessonId`. */
-        get: operations["listQuestionCategories"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/questions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getQuestion"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/questions/{id}/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["checkQuestionAnswer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/decks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listDecks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/decks/plengo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description «فلاش كاردز بلينغو» (v3 §6): published general decks of the level (the student's own by default), grouped by subject, with cover (product image), card count and locked/free. */
-        get: operations["listPlengoDecks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/decks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getDeck"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/decks/{id}/cards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getDeckCards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/srs/states": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listSrsStates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/srs/sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["syncSrs"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/srs/due": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listDueCards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/diagrams": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Published diagrams of a scope: the subject (general content or a track), a unit with its lessons, or some lessons. Locked ones are listed with `locked: true` and no content. */
-        get: operations["listDiagrams"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/diagrams/practice": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Up to `count` random accessible diagrams of the scope with signed image URLs and their labels (numbers and marker positions, never answers). */
-        post: operations["startDiagramPractice"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/diagrams/{id}/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Grades the typed names (normalised like written answers) and reveals every label’s accepted answers. Counts toward the daily goal. */
-        post: operations["checkDiagram"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/loyalty": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Balance, points earned today toward the daily cap, and the current rules. */
-        get: operations["getLoyaltySummary"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/loyalty/history": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The latest 100 point changes, newest first. */
-        get: operations["listLoyaltyHistory"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/loyalty/rewards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listLoyaltyRewards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/loyalty/rewards/{id}/redeem": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Spends points. `unlock_deck` opens the deck at once (ALREADY_ENTITLED if it is already open); `custom` is recorded for the admin. INSUFFICIENT_POINTS when the balance is short. */
-        post: operations["redeemLoyaltyReward"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/loyalty/redemptions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMyLoyaltyRedemptions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/quizzes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listQuizzes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/quizzes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getQuiz"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listAttempts"];
-        put?: never;
-        post: operations["startAttempt"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getAttempt"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts/{id}/answers/{questionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["saveAttemptAnswer"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts/{id}/answers/{questionId}/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["checkAttemptAnswer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts/{id}/answers/{questionId}/mark-correct": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description «إجابتي صحيحة لكن بصياغة مختلفة» (v3 §5): practice attempts only, for a graded written answer. Counts it as correct and updates the score, mistakes and statistics. Idempotent. */
-        post: operations["markAttemptAnswerCorrect"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/attempts/{id}/submit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["submitAttempt"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mistakes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMistakes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/mistakes/{questionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["removeMistake"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/stats/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getStatsOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/stats/subjects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getSubjectStats"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/stats/trend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getStatsTrend"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/stats/flashcards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getFlashcardStats"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/bookmarks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listBookmarks"];
-        put: operations["addBookmark"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/bookmarks/keys": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listBookmarkKeys"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/bookmarks/{itemType}/{itemId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["removeBookmark"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/progress": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getProgress"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/progress/resume": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getResume"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/my-decks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMyDecks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/my-decks/changes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["myDeckChanges"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/my-decks/sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["syncMyDecks"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/my-decks/{id}/cards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getMyDeckCards"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/reports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMyReports"];
-        put?: never;
-        post: operations["createReport"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/catalog": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["offlineCatalog"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/catalog/scope": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["offlineScopeCatalog"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/packs/{packKey}/manifest": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["offlineManifest"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/packs/{packKey}/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["offlineItems"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/licenses/refresh": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["refreshOfflineLicenses"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/offline/sync": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["syncOffline"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/home": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getHome"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me/settings": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getGoalSettings"];
-        put: operations["updateGoalSettings"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listNotifications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notifications/{id}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["markNotificationRead"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notifications/read-all": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["markAllNotificationsRead"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notifications/preferences": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getNotificationPreferences"];
-        put: operations["updateNotificationPreferences"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/push-tokens": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["registerPushToken"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/push-tokens/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["revokePushToken"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/2fa/verify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminVerifyTotp"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/2fa/backup": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminVerifyBackupCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/2fa/enroll": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminStartEnrollment"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/2fa/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminConfirmEnrollment"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminLogout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetMe"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/uploads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminCreateUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/uploads/{id}/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminCompleteUpload"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/uploads/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetUpload"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/levels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListLevels"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/levels/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateLevel"];
-        trace?: never;
-    };
-    "/api/v1/admin/universities": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListUniversities"];
-        put?: never;
-        post: operations["adminCreateUniversity"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/universities/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteUniversity"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateUniversity"];
-        trace?: never;
-    };
-    "/api/v1/admin/universities/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderUniversitys"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/faculties": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListFaculties"];
-        put?: never;
-        post: operations["adminCreateFaculty"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/faculties/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteFaculty"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateFaculty"];
-        trace?: never;
-    };
-    "/api/v1/admin/faculties/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderFacultys"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/academic-years": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListAcademicYears"];
-        put?: never;
-        post: operations["adminCreateAcademicYear"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/academic-years/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteAcademicYear"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateAcademicYear"];
-        trace?: never;
-    };
-    "/api/v1/admin/academic-years/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderAcademicYears"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/subjects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListSubjects"];
-        put?: never;
-        post: operations["adminCreateSubject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/subjects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetSubject"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteSubject"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateSubject"];
-        trace?: never;
-    };
-    "/api/v1/admin/subjects/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderSubjects"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/units": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListUnits"];
-        put?: never;
-        post: operations["adminCreateUnit"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/units/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteUnit"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateUnit"];
-        trace?: never;
-    };
-    "/api/v1/admin/units/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderUnits"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/lessons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListLessons"];
-        put?: never;
-        post: operations["adminCreateLesson"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/lessons/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteLesson"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateLesson"];
-        trace?: never;
-    };
-    "/api/v1/admin/lessons/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderLessons"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/teachers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListTeachers"];
-        put?: never;
-        post: operations["adminCreateTeacher"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/teachers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetTeacher"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteTeacher"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateTeacher"];
-        trace?: never;
-    };
-    "/api/v1/admin/teachers/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderTeachers"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/teacher-tracks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListTracks"];
-        put?: never;
-        post: operations["adminCreateTrack"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/teacher-tracks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteTrack"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateTrack"];
-        trace?: never;
-    };
-    "/api/v1/admin/teacher-tracks/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminReorderTracks"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListStudents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetStudent"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/delete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Deletes a student account on request (spec §33). Irreversible; audited. */
-        post: operations["adminDeleteStudent"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/entitlements": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminGrantEntitlement"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/entitlements/{id}/extend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminExtendEntitlement"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/entitlements/{id}/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminRevokeEntitlement"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-batches": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListCouponBatches"];
-        put?: never;
-        post: operations["adminCreateCouponBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-batches/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetCouponBatch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-batches/{id}/coupons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListBatchCoupons"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-batches/{id}/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description CSV or XLSX file with the plaintext codes (spec §9.6). Audited. */
-        get: operations["adminExportCouponBatch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-batches/{id}/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminRevokeCouponBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupons": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminSearchCoupons"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/coupon-failures": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminCouponFailureReport"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/settings/access": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetAccessSettings"];
-        put: operations["adminUpdateAccessSettings"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/settings/remote-config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetRemoteConfig"];
-        put: operations["adminUpdateRemoteConfig"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/settings/learning": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetLearningSettings"];
-        put: operations["adminUpdateLearningSettings"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/promotions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListPromotions"];
-        put?: never;
-        post: operations["adminCreatePromotion"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/promotions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeletePromotion"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdatePromotion"];
-        trace?: never;
-    };
-    "/api/v1/admin/free-rules": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListFreeRules"];
-        put: operations["adminSaveFreeRule"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/free-rules/preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminPreviewFreeRule"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/free-rules/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteFreeRule"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/question-categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListQuestionCategories"];
-        put?: never;
-        post: operations["adminCreateQuestionCategory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/question-categories/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteQuestionCategory"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateQuestionCategory"];
-        trace?: never;
-    };
-    "/api/v1/admin/questions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListQuestions"];
-        put?: never;
-        post: operations["adminCreateQuestion"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/questions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetQuestion"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteQuestion"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateQuestion"];
-        trace?: never;
-    };
-    "/api/v1/admin/questions/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminSetQuestionStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/questions/{id}/free": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminSetQuestionFree"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/questions/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReorderQuestions"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/questions/normalize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminNormalizePreview"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListDecks"];
-        put?: never;
-        post: operations["adminCreateDeck"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetDeck"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteDeck"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateDeck"];
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminSetDeckStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}/free": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminSetDeckFree"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReorderDecks"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}/cards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListCards"];
-        put?: never;
-        post: operations["adminCreateCard"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}/cards/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description Flashcard bulk upload (spec §27): image pairs already uploaded and processed. */
-        post: operations["adminBulkCreateCards"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/decks/{id}/cards/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReorderCards"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/cards/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteCard"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateCard"];
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListQuizzes"];
-        put?: never;
-        post: operations["adminCreateQuiz"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetQuiz"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteQuiz"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateQuiz"];
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes/{id}/questions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminSetQuizQuestions"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminSetQuizStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes/{id}/free": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminSetQuizFree"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/quizzes/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReorderQuizzes"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListDiagrams"];
-        put?: never;
-        post: operations["adminCreateDiagram"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams/import/template": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The diagram import layout with example rows, as CSV or XLSX. */
-        get: operations["adminDiagramImportTemplate"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams/import": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description One row per label (diagram_ref groups rows). A dry run validates and lists the image files needed; the real run creates every diagram in one transaction, or nothing when any row has an error. */
-        post: operations["adminImportDiagrams"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetDiagram"];
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteDiagram"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateDiagram"];
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminSetDiagramStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diagrams/{id}/free": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["adminSetDiagramFree"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/settings/loyalty": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetLoyaltySettings"];
-        put: operations["adminUpdateLoyaltySettings"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/loyalty/rewards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListLoyaltyRewards"];
-        put?: never;
-        post: operations["adminCreateLoyaltyReward"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/loyalty/rewards/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteLoyaltyReward"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateLoyaltyReward"];
-        trace?: never;
-    };
-    "/api/v1/admin/loyalty/redemptions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListLoyaltyRedemptions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/loyalty/redemptions/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** @description `fulfilled` marks a custom reward handed over; `cancelled` refunds the points. */
-        post: operations["adminSetLoyaltyRedemptionStatus"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/loyalty": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetStudentLoyalty"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/loyalty/adjust": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminAdjustStudentLoyalty"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/admins": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListAdmins"];
-        put?: never;
-        post: operations["adminCreateAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/admins/{id}/deactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminDeactivateAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/admins/{id}/reactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReactivateAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/admins/{id}/reset-2fa": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminResetAdminTwoFactor"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/sessions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListStudentSessions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/sessions/{sessionId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminRevokeStudentSession"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/students/{id}/attempts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListStudentAttempts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/reports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListReports"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/reports/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetReport"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/reports/{id}/resolve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminResolveReport"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/banners": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListBanners"];
-        put?: never;
-        post: operations["adminCreateBanner"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/banners/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteBanner"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateBanner"];
-        trace?: never;
-    };
-    "/api/v1/admin/banners/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminReorderBanners"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/countdowns": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListCountdowns"];
-        put?: never;
-        post: operations["adminCreateCountdown"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/countdowns/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["adminDeleteCountdown"];
-        options?: never;
-        head?: never;
-        patch: operations["adminUpdateCountdown"];
-        trace?: never;
-    };
-    "/api/v1/admin/notifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListNotifications"];
-        put?: never;
-        post: operations["adminSendNotification"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/notifications/preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminPreviewNotification"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/audit-logs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListAuditLogs"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminSearch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/question-analytics": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminQuestionAnalytics"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/question-analytics/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminQuestionAnalyticsDetail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/question-analytics/{id}/clear-flag": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminClearQuestionFlag"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/imports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminListImports"];
-        put?: never;
-        /** @description Uploads a CSV or XLSX file; a job parses and validates every row. */
-        post: operations["adminCreateImport"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/imports/template": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description The column layout with an example row, as CSV or XLSX. */
-        get: operations["adminImportTemplate"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/imports/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["adminGetImport"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/imports/{id}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["adminConfirmImport"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/questions/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** @description Questions of one type and scope in the import layout, as CSV or XLSX. */
-        get: operations["adminExportQuestions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+  '/api/v1/config': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getConfig'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/levels': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listLevels'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/register': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['register'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/verify-email': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['verifyEmail'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/resend-otp': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['resendOtp'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/forgot-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['forgotPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/reset-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['resetPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mobile/login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['mobileLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mobile/refresh': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['mobileRefresh'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/mobile/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['mobileLogout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/web/login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['webLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/auth/web/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['webLogout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getMe'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['updateMe'];
+    trace?: never;
+  };
+  '/api/v1/me/delete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Deletes the account after the password is confirmed (spec §33): personal data, sessions, access and student decks go; learning history stays anonymous. */
+    post: operations['deleteMyAccount'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/sessions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listSessions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/sessions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['revokeSession'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/uploads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['studentCreateUpload'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/uploads/{id}/complete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['studentCompleteUpload'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/uploads/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['studentGetUpload'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/universities': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listUniversities'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/faculties': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listFaculties'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/academic-years': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listAcademicYears'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/subjects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listSubjects'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/subjects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getSubjectOutline'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/units/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getUnit'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/lessons/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getLesson'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/teachers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listTeachers'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/teachers/following': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listFollowedTeachers'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/teachers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getTeacherProfile'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/teachers/{id}/follow': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['followTeacher'];
+    post?: never;
+    delete: operations['unfollowTeacher'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/teacher-tracks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getTrack'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/access': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listMyEntitlements'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/coupons/redeem': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['redeemCoupon'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/questions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listQuestions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/question-categories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Question categories of a subject (global and its own) with published question counts for the scope, unit or lesson (v3 §3, §5). The lesson page groups its questions with it: pass `lessonId`. */
+    get: operations['listQuestionCategories'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/questions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getQuestion'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/questions/{id}/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['checkQuestionAnswer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/decks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listDecks'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/decks/plengo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description «فلاش كاردز بلينغو» (v3 §6): published general decks of the level (the student's own by default), grouped by subject, with cover (product image), card count and locked/free. */
+    get: operations['listPlengoDecks'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/decks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getDeck'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/decks/{id}/cards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getDeckCards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/srs/states': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listSrsStates'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/srs/sync': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['syncSrs'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/srs/due': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listDueCards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/diagrams': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Published diagrams of a scope: the subject (general content or a track), a unit with its lessons, or some lessons. Locked ones are listed with `locked: true` and no content. */
+    get: operations['listDiagrams'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/diagrams/practice': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Up to `count` random accessible diagrams of the scope with signed image URLs and their labels (numbers and marker positions, never answers). */
+    post: operations['startDiagramPractice'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/diagrams/{id}/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Grades the typed names (normalised like written answers) and reveals every label’s accepted answers. Counts toward the daily goal. */
+    post: operations['checkDiagram'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/loyalty': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Balance, points earned today toward the daily cap, and the current rules. */
+    get: operations['getLoyaltySummary'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/loyalty/history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description The latest 100 point changes, newest first. */
+    get: operations['listLoyaltyHistory'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/loyalty/rewards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listLoyaltyRewards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/loyalty/rewards/{id}/redeem': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Spends points. `unlock_deck` opens the deck at once (ALREADY_ENTITLED if it is already open); `custom` is recorded for the admin. INSUFFICIENT_POINTS when the balance is short. */
+    post: operations['redeemLoyaltyReward'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/loyalty/redemptions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listMyLoyaltyRedemptions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/quizzes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listQuizzes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/quizzes/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getQuiz'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listAttempts'];
+    put?: never;
+    post: operations['startAttempt'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getAttempt'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts/{id}/answers/{questionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['saveAttemptAnswer'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts/{id}/answers/{questionId}/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['checkAttemptAnswer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts/{id}/answers/{questionId}/mark-correct': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description «إجابتي صحيحة لكن بصياغة مختلفة» (v3 §5): practice attempts only, for a graded written answer. Counts it as correct and updates the score, mistakes and statistics. Idempotent. */
+    post: operations['markAttemptAnswerCorrect'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/attempts/{id}/submit': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['submitAttempt'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/mistakes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listMistakes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/mistakes/{questionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['removeMistake'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stats/overview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getStatsOverview'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stats/subjects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getSubjectStats'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stats/trend': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getStatsTrend'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stats/flashcards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getFlashcardStats'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/bookmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listBookmarks'];
+    put: operations['addBookmark'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/bookmarks/keys': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listBookmarkKeys'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/bookmarks/{itemType}/{itemId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['removeBookmark'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/progress': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getProgress'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/progress/resume': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getResume'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/my-decks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listMyDecks'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/my-decks/changes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['myDeckChanges'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/my-decks/sync': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['syncMyDecks'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/my-decks/{id}/cards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getMyDeckCards'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/reports': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listMyReports'];
+    put?: never;
+    post: operations['createReport'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/catalog': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['offlineCatalog'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/catalog/scope': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['offlineScopeCatalog'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/packs/{packKey}/manifest': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['offlineManifest'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/packs/{packKey}/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['offlineItems'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/licenses/refresh': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['refreshOfflineLicenses'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/offline/sync': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['syncOffline'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/home': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getHome'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/me/settings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getGoalSettings'];
+    put: operations['updateGoalSettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/notifications': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['listNotifications'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/notifications/{id}/read': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['markNotificationRead'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/notifications/read-all': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['markAllNotificationsRead'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/notifications/preferences': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['getNotificationPreferences'];
+    put: operations['updateNotificationPreferences'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/push-tokens': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['registerPushToken'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/push-tokens/revoke': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['revokePushToken'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/2fa/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminVerifyTotp'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/2fa/backup': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminVerifyBackupCode'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/2fa/enroll': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminStartEnrollment'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/2fa/confirm': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminConfirmEnrollment'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/auth/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminLogout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetMe'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/uploads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminCreateUpload'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/uploads/{id}/complete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminCompleteUpload'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/uploads/from-url': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Downloads an image from an https link (Google Drive and Dropbox share links are converted) and processes it like an upload. Private, loopback and link-local addresses are refused; at most 3 redirects, 15 s and 10 MB; PNG, JPEG, WebP or GIF by content. Poll GET /uploads/{id} until ready. */
+    post: operations['adminUploadFromUrl'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/uploads/fetch-url': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description The image behind a link (same rules as from-url), returned base64 and not stored: the admin composes it into a rendered card face. */
+    post: operations['adminFetchImageUrl'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/uploads/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetUpload'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/levels': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListLevels'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/levels/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateLevel'];
+    trace?: never;
+  };
+  '/api/v1/admin/universities': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListUniversities'];
+    put?: never;
+    post: operations['adminCreateUniversity'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/universities/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteUniversity'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateUniversity'];
+    trace?: never;
+  };
+  '/api/v1/admin/universities/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderUniversitys'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/faculties': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListFaculties'];
+    put?: never;
+    post: operations['adminCreateFaculty'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/faculties/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteFaculty'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateFaculty'];
+    trace?: never;
+  };
+  '/api/v1/admin/faculties/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderFacultys'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/academic-years': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListAcademicYears'];
+    put?: never;
+    post: operations['adminCreateAcademicYear'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/academic-years/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteAcademicYear'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateAcademicYear'];
+    trace?: never;
+  };
+  '/api/v1/admin/academic-years/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderAcademicYears'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/subjects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListSubjects'];
+    put?: never;
+    post: operations['adminCreateSubject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/subjects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetSubject'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteSubject'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateSubject'];
+    trace?: never;
+  };
+  '/api/v1/admin/subjects/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderSubjects'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/units': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListUnits'];
+    put?: never;
+    post: operations['adminCreateUnit'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/units/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteUnit'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateUnit'];
+    trace?: never;
+  };
+  '/api/v1/admin/units/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderUnits'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/lessons': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListLessons'];
+    put?: never;
+    post: operations['adminCreateLesson'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/lessons/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteLesson'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateLesson'];
+    trace?: never;
+  };
+  '/api/v1/admin/lessons/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderLessons'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/teachers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListTeachers'];
+    put?: never;
+    post: operations['adminCreateTeacher'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/teachers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetTeacher'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteTeacher'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateTeacher'];
+    trace?: never;
+  };
+  '/api/v1/admin/teachers/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderTeachers'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/teacher-tracks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListTracks'];
+    put?: never;
+    post: operations['adminCreateTrack'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/teacher-tracks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteTrack'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateTrack'];
+    trace?: never;
+  };
+  '/api/v1/admin/teacher-tracks/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminReorderTracks'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListStudents'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetStudent'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/delete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Deletes a student account on request (spec §33). Irreversible; audited. */
+    post: operations['adminDeleteStudent'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/entitlements': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminGrantEntitlement'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/entitlements/{id}/extend': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminExtendEntitlement'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/entitlements/{id}/revoke': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminRevokeEntitlement'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-batches': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListCouponBatches'];
+    put?: never;
+    post: operations['adminCreateCouponBatch'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-batches/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetCouponBatch'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-batches/{id}/coupons': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListBatchCoupons'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-batches/{id}/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description CSV or XLSX file with the plaintext codes (spec §9.6). Audited. */
+    get: operations['adminExportCouponBatch'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-batches/{id}/revoke': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminRevokeCouponBatch'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupons': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminSearchCoupons'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/coupon-failures': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminCouponFailureReport'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/settings/access': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetAccessSettings'];
+    put: operations['adminUpdateAccessSettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/settings/remote-config': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetRemoteConfig'];
+    put: operations['adminUpdateRemoteConfig'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/settings/learning': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetLearningSettings'];
+    put: operations['adminUpdateLearningSettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/promotions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListPromotions'];
+    put?: never;
+    post: operations['adminCreatePromotion'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/promotions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeletePromotion'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdatePromotion'];
+    trace?: never;
+  };
+  '/api/v1/admin/free-rules': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListFreeRules'];
+    put: operations['adminSaveFreeRule'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/free-rules/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminPreviewFreeRule'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/free-rules/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteFreeRule'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/question-categories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListQuestionCategories'];
+    put?: never;
+    post: operations['adminCreateQuestionCategory'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/question-categories/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteQuestionCategory'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateQuestionCategory'];
+    trace?: never;
+  };
+  '/api/v1/admin/questions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListQuestions'];
+    put?: never;
+    post: operations['adminCreateQuestion'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/questions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetQuestion'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteQuestion'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateQuestion'];
+    trace?: never;
+  };
+  '/api/v1/admin/questions/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminSetQuestionStatus'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/questions/{id}/free': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminSetQuestionFree'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/questions/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReorderQuestions'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/questions/normalize': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminNormalizePreview'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListDecks'];
+    put?: never;
+    post: operations['adminCreateDeck'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/flashcards/import/template': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description The flashcard import layout with four example rows, as CSV or XLSX (with an «تعليمات» sheet). */
+    get: operations['adminFlashcardImportTemplate'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/flashcards/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description One row per card; a face is text, an image (file name or https link) or both. A dry run validates and lists the rows; the real run takes the media ids of the faces the admin rendered and uploaded, creates the decks it needs and appends the cards in one transaction. Rows imported before (same content, same deck) are skipped. */
+    post: operations['adminImportFlashcards'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetDeck'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteDeck'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateDeck'];
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminSetDeckStatus'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}/free': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminSetDeckFree'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReorderDecks'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}/cards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListCards'];
+    put?: never;
+    post: operations['adminCreateCard'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}/cards/bulk': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Flashcard bulk upload (spec §27): image pairs already uploaded and processed. */
+    post: operations['adminBulkCreateCards'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/decks/{id}/cards/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReorderCards'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/cards/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteCard'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateCard'];
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListQuizzes'];
+    put?: never;
+    post: operations['adminCreateQuiz'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetQuiz'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteQuiz'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateQuiz'];
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes/{id}/questions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminSetQuizQuestions'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminSetQuizStatus'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes/{id}/free': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminSetQuizFree'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/quizzes/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReorderQuizzes'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListDiagrams'];
+    put?: never;
+    post: operations['adminCreateDiagram'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams/import/template': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description The diagram import layout with example rows, as CSV or XLSX. */
+    get: operations['adminDiagramImportTemplate'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description One row per label (diagram_ref groups rows). A dry run validates and lists the image files needed; the real run creates every diagram in one transaction, or nothing when any row has an error. */
+    post: operations['adminImportDiagrams'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetDiagram'];
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteDiagram'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateDiagram'];
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminSetDiagramStatus'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/diagrams/{id}/free': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['adminSetDiagramFree'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/settings/loyalty': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetLoyaltySettings'];
+    put: operations['adminUpdateLoyaltySettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/loyalty/rewards': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListLoyaltyRewards'];
+    put?: never;
+    post: operations['adminCreateLoyaltyReward'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/loyalty/rewards/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteLoyaltyReward'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateLoyaltyReward'];
+    trace?: never;
+  };
+  '/api/v1/admin/loyalty/redemptions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListLoyaltyRedemptions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/loyalty/redemptions/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description `fulfilled` marks a custom reward handed over; `cancelled` refunds the points. */
+    post: operations['adminSetLoyaltyRedemptionStatus'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/loyalty': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetStudentLoyalty'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/loyalty/adjust': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminAdjustStudentLoyalty'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/admins': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListAdmins'];
+    put?: never;
+    post: operations['adminCreateAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/admins/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminDeactivateAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/admins/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReactivateAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/admins/{id}/reset-2fa': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminResetAdminTwoFactor'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/sessions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListStudentSessions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/sessions/{sessionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminRevokeStudentSession'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/students/{id}/attempts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListStudentAttempts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reports': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListReports'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reports/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetReport'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/reports/{id}/resolve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminResolveReport'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/banners': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListBanners'];
+    put?: never;
+    post: operations['adminCreateBanner'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/banners/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteBanner'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateBanner'];
+    trace?: never;
+  };
+  '/api/v1/admin/banners/reorder': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminReorderBanners'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/countdowns': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListCountdowns'];
+    put?: never;
+    post: operations['adminCreateCountdown'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/countdowns/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['adminDeleteCountdown'];
+    options?: never;
+    head?: never;
+    patch: operations['adminUpdateCountdown'];
+    trace?: never;
+  };
+  '/api/v1/admin/notifications': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListNotifications'];
+    put?: never;
+    post: operations['adminSendNotification'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/notifications/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminPreviewNotification'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/audit-logs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListAuditLogs'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/search': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminSearch'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/question-analytics': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminQuestionAnalytics'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/question-analytics/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminQuestionAnalyticsDetail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/question-analytics/{id}/clear-flag': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminClearQuestionFlag'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/imports': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminListImports'];
+    put?: never;
+    /** @description Uploads a CSV or XLSX file; a job parses and validates every row. */
+    post: operations['adminCreateImport'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/imports/template': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description The column layout with an example row, as CSV or XLSX. */
+    get: operations['adminImportTemplate'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/imports/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['adminGetImport'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/imports/{id}/confirm': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adminConfirmImport'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/questions/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Questions of one type and scope in the import layout, as CSV or XLSX. */
+    get: operations['adminExportQuestions'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        AcademicYear: {
-            id: string;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            isActive: boolean;
-            facultyId: string;
-        };
-        AcademicYearEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AcademicYear"];
-            error: null;
-        };
-        AcademicYearList: components["schemas"]["AcademicYear"][];
-        AcademicYearListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AcademicYearList"];
-            error: null;
-        };
-        AccessScope: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId: string;
-            teacherTrackId: string | null;
-            subjectNameAr: string;
-            trackTitleAr: string | null;
-            teacherNameAr: string | null;
-            educationLevelId: string;
-        };
-        AccessSettings: {
-            allowTemporaryToPermanentUpgrade: boolean;
-            defaultFreeLessons: number;
-        };
-        AccessSettingsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AccessSettings"];
-            error: null;
-        };
-        Accuracy: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-        };
-        AdminAcceptedAnswer: {
-            id: string;
-            answerOriginal: string;
-            answerNormalized: string;
-            normalizationVersion: number;
-        };
-        AdminAccount: {
-            id: string;
-            email: string;
-            fullName: string;
-            /** @enum {string} */
-            status: "active" | "disabled";
-            twoFactorEnabled: boolean;
-            createdAt: string;
-            lastSeenAt: string | null;
-        };
-        AdminAccountEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminAccount"];
-            error: null;
-        };
-        AdminAccountList: components["schemas"]["AdminAccount"][];
-        AdminAccountListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminAccountList"];
-            error: null;
-        };
-        AdminBanner: {
-            id: string;
-            titleAr: string;
-            imageMediaId: string;
-            imageUrl: string | null;
-            action: components["schemas"]["BannerAction"];
-            actionTarget: string | null;
-            educationLevelId: string | null;
-            startsAt: string | null;
-            endsAt: string | null;
-            isActive: boolean;
-            sortOrder: number;
-            live: boolean;
-            updatedAt: string;
-        };
-        AdminBannerEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminBanner"];
-            error: null;
-        };
-        AdminBannerList: components["schemas"]["AdminBanner"][];
-        AdminBannerListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminBannerList"];
-            error: null;
-        };
-        AdminCard: {
-            id: string;
-            deckId: string;
-            sortOrder: number;
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            contentVersion: number;
-            front: components["schemas"]["CardImage"];
-            back: components["schemas"]["CardImage"] | null;
-        };
-        AdminCardEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCard"];
-            error: null;
-        };
-        AdminCardList: components["schemas"]["AdminCard"][];
-        AdminCardListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCardList"];
-            error: null;
-        };
-        AdminCountdown: {
-            id: string;
-            educationLevelId: string;
-            titleAr: string;
-            examDate: string;
-            isActive: boolean;
-            daysLeft: number;
-        };
-        AdminCountdownEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCountdown"];
-            error: null;
-        };
-        AdminCountdownList: components["schemas"]["AdminCountdown"][];
-        AdminCountdownListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCountdownList"];
-            error: null;
-        };
-        AdminCoupon: {
-            id: string;
-            batchId: string;
-            batchName: string;
-            codeLast4: string;
-            /** @enum {string} */
-            status: "active" | "redeemed" | "revoked";
-            currentUses: number;
-            maxUses: number;
-            redeemedAt: string | null;
-            redeemedByUserId: string | null;
-            redeemedByEmail: string | null;
-        };
-        AdminCouponList: components["schemas"]["AdminCoupon"][];
-        AdminCouponListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCouponList"];
-            error: null;
-        };
-        AdminCouponPage: {
-            items: components["schemas"]["AdminCouponList"];
-            nextCursor: string | null;
-        };
-        AdminCouponPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminCouponPage"];
-            error: null;
-        };
-        AdminDeck: {
-            id: string;
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            coverMediaId: string | null;
-            coverUrl: string | null;
-            isFree: boolean;
-            /** @enum {string} */
-            freeSource: "rule" | "manual_override";
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            sortOrder: number;
-            contentVersion: number;
-            cardCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminDeckEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminDeck"];
-            error: null;
-        };
-        AdminDeckList: components["schemas"]["AdminDeck"][];
-        AdminDeckListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminDeckList"];
-            error: null;
-        };
-        AdminDiagram: {
-            id: string;
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            imageMediaId: string;
-            image: components["schemas"]["CardImage"] | null;
-            isFree: boolean;
-            /** @enum {string} */
-            freeSource: "rule" | "manual_override";
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            sortOrder: number;
-            contentVersion: number;
-            labels: components["schemas"]["AdminDiagramLabel"][];
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminDiagramEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminDiagram"];
-            error: null;
-        };
-        AdminDiagramLabel: {
-            id: string;
-            number: number;
-            x: number | null;
-            y: number | null;
-            answers: string[];
-            sortOrder: number;
-        };
-        AdminDiagramPage: {
-            items: components["schemas"]["AdminDiagram"][];
-            nextCursor: string | null;
-            totalCount: number;
-        };
-        AdminDiagramPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminDiagramPage"];
-            error: null;
-        };
-        AdminEntitlement: {
-            id: string;
-            scope: components["schemas"]["AccessScope"];
-            /** @enum {string} */
-            source: "coupon" | "admin_grant" | "promotion" | "future_purchase";
-            startsAt: string;
-            expiresAt: string | null;
-            isPermanent: boolean;
-            /** @enum {string} */
-            state: "active" | "expired" | "revoked";
-            userId: string;
-            /** @enum {string} */
-            status: "active" | "revoked" | "expired" | "superseded";
-            couponId: string | null;
-            couponLast4: string | null;
-            grantedByAdminId: string | null;
-            revokedAt: string | null;
-            revokeReason: string | null;
-            createdAt: string;
-        };
-        AdminEntitlementEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminEntitlement"];
-            error: null;
-        };
-        AdminEntitlementList: components["schemas"]["AdminEntitlement"][];
-        AdminLoginRequest: {
-            email: string;
-            password: string;
-        };
-        AdminLoginResult: {
-            /** @enum {string} */
-            next: "totp" | "enroll" | "done";
-        };
-        AdminLoginResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminLoginResult"];
-            error: null;
-        };
-        AdminLoyaltyRedemption: {
-            id: string;
-            rewardId: string;
-            titleAr: string;
-            kind: components["schemas"]["LoyaltyRewardKind"];
-            costPoints: number;
-            deckId: string | null;
-            status: components["schemas"]["LoyaltyRedemptionStatus"];
-            note: string | null;
-            createdAt: string;
-            handledAt: string | null;
-            userId: string;
-            studentEmail: string | null;
-            studentName: string | null;
-            handledByAdminId: string | null;
-        };
-        AdminLoyaltyRedemptionPage: {
-            items: components["schemas"]["AdminLoyaltyRedemption"][];
-            nextCursor: string | null;
-        };
-        AdminLoyaltyRedemptionPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminLoyaltyRedemptionPage"];
-            error: null;
-        };
-        AdminLoyaltyReward: {
-            id: string;
-            titleAr: string;
-            description: string | null;
-            costPoints: number;
-            kind: components["schemas"]["LoyaltyRewardKind"];
-            deckId: string | null;
-            deckTitleAr: string | null;
-            isActive: boolean;
-            sortOrder: number;
-            redemptionCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminLoyaltyRewardEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminLoyaltyReward"];
-            error: null;
-        };
-        AdminLoyaltyRewardList: components["schemas"]["AdminLoyaltyReward"][];
-        AdminLoyaltyRewardListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminLoyaltyRewardList"];
-            error: null;
-        };
-        AdminNotification: {
-            id: string;
-            type: components["schemas"]["NotificationType"];
-            titleAr: string;
-            bodyAr: string;
-            action: components["schemas"]["BannerAction"];
-            actionTarget: string | null;
-            targetType: components["schemas"]["NotificationTargetType"];
-            target: components["schemas"]["NotificationTarget"];
-            /** @enum {string} */
-            status: "queued" | "sending" | "sent" | "failed";
-            recipientCount: number;
-            pushCount: number;
-            pushFailures: number;
-            readCount: number;
-            createdAt: string;
-            sentAt: string | null;
-        };
-        AdminNotificationEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminNotification"];
-            error: null;
-        };
-        AdminNotificationPage: {
-            items: components["schemas"]["AdminNotification"][];
-            nextCursor: string | null;
-        };
-        AdminNotificationPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminNotificationPage"];
-            error: null;
-        };
-        AdminQuestion: {
-            id: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            categoryId: string | null;
-            categoryNameAr: string | null;
-            questionText: string;
-            explanation: string | null;
-            difficulty: ("easy" | "medium" | "hard") | null;
-            isFree: boolean;
-            /** @enum {string} */
-            freeSource: "rule" | "manual_override";
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            sortOrder: number;
-            contentVersion: number;
-            options: components["schemas"]["AdminQuestionOption"][];
-            acceptedAnswers: components["schemas"]["AdminAcceptedAnswer"][];
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminQuestionCategory: {
-            id: string;
-            subjectId: string | null;
-            subjectNameAr: string | null;
-            parentId: string | null;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            questionCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminQuestionCategoryEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuestionCategory"];
-            error: null;
-        };
-        AdminQuestionCategoryList: components["schemas"]["AdminQuestionCategory"][];
-        AdminQuestionCategoryListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuestionCategoryList"];
-            error: null;
-        };
-        AdminQuestionEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuestion"];
-            error: null;
-        };
-        AdminQuestionOption: {
-            id: string;
-            text: string;
-            isCorrect: boolean;
-            sortOrder: number;
-        };
-        AdminQuestionPage: {
-            items: components["schemas"]["AdminQuestion"][];
-            nextCursor: string | null;
-            totalCount: number;
-        };
-        AdminQuestionPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuestionPage"];
-            error: null;
-        };
-        AdminQuiz: {
-            id: string;
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            /** @enum {string} */
-            allowedModes: "practice" | "exam" | "both";
-            timeLimitSeconds: number | null;
-            shuffleQuestions: boolean;
-            shuffleOptions: boolean;
-            passingScorePercent: number | null;
-            maxAttempts: number | null;
-            isMockExam: boolean;
-            allowOffline: boolean;
-            isFree: boolean;
-            /** @enum {string} */
-            freeSource: "rule" | "manual_override";
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            sortOrder: number;
-            contentVersion: number;
-            questionCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-        AdminQuizDetail: {
-            quiz: components["schemas"]["AdminQuiz"];
-            questions: components["schemas"]["AdminQuizQuestion"][];
-        };
-        AdminQuizDetailEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuizDetail"];
-            error: null;
-        };
-        AdminQuizList: components["schemas"]["AdminQuiz"][];
-        AdminQuizListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminQuizList"];
-            error: null;
-        };
-        AdminQuizQuestion: {
-            id: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            questionText: string;
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            isFree: boolean;
-            unitId: string | null;
-            lessonId: string | null;
-            deleted: boolean;
-        };
-        AdminReport: {
-            id: string;
-            itemType: components["schemas"]["ReportItemType"];
-            itemId: string;
-            reason: components["schemas"]["ReportReason"];
-            note: string | null;
-            status: components["schemas"]["ReportStatus"];
-            createdAt: string;
-            resolvedAt: string | null;
-            studentId: string;
-            studentName: string;
-            studentEmail: string;
-            resolutionNote: string | null;
-            resolvedByAdminId: string | null;
-            itemTitleAr: string | null;
-            subjectId: string | null;
-            subjectNameAr: string | null;
-            deckId: string | null;
-            openReportsOnItem: number;
-        };
-        AdminReportEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminReport"];
-            error: null;
-        };
-        AdminReportPage: {
-            items: components["schemas"]["AdminReport"][];
-            nextCursor: string | null;
-        };
-        AdminReportPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminReportPage"];
-            error: null;
-        };
-        AdminSearchHit: {
-            type: components["schemas"]["AdminSearchHitType"];
-            id: string;
-            title: string;
-            subtitle: string | null;
-            parentId: string | null;
-        };
-        /** @enum {string} */
-        AdminSearchHitType: "admin" | "student" | "teacher" | "track" | "subject" | "question" | "coupon" | "batch";
-        AdminSearchResult: {
-            items: components["schemas"]["AdminSearchHit"][];
-        };
-        AdminSearchResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminSearchResult"];
-            error: null;
-        };
-        AdminStudent: {
-            id: string;
-            email: string;
-            fullName: string | null;
-            educationLevelId: string | null;
-            emailVerified: boolean;
-            /** @enum {string} */
-            status: "active" | "disabled" | "deleted";
-            createdAt: string;
-            activeEntitlementCount: number;
-        };
-        AdminStudentDetail: {
-            student: components["schemas"]["AdminStudent"];
-            entitlements: components["schemas"]["AdminEntitlementList"];
-        };
-        AdminStudentDetailEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminStudentDetail"];
-            error: null;
-        };
-        AdminStudentList: components["schemas"]["AdminStudent"][];
-        AdminStudentLoyalty: {
-            userId: string;
-            balance: number;
-            earnedToday: number;
-            ledger: components["schemas"]["LoyaltyLedgerEntry"][];
-            redemptions: components["schemas"]["LoyaltyRedemption"][];
-            unlockedDeckIds: string[];
-        };
-        AdminStudentLoyaltyEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminStudentLoyalty"];
-            error: null;
-        };
-        AdminStudentPage: {
-            items: components["schemas"]["AdminStudentList"];
-            nextCursor: string | null;
-        };
-        AdminStudentPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminStudentPage"];
-            error: null;
-        };
-        AdminTeacher: {
-            id: string;
-            nameAr: string;
-            slug: string;
-            photoMediaId: string | null;
-            photoUrl: string | null;
-            shortDescription: string | null;
-            bio: string | null;
-            isActive: boolean;
-            sortOrder: number;
-            followerCount: number;
-            trackCount: number;
-        };
-        AdminTeacherEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminTeacher"];
-            error: null;
-        };
-        AdminTeacherList: components["schemas"]["AdminTeacher"][];
-        AdminTeacherListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminTeacherList"];
-            error: null;
-        };
-        AdminTrack: {
-            id: string;
-            teacherId: string;
-            subjectId: string;
-            subjectNameAr: string;
-            educationLevelId: string;
-            titleAr: string;
-            slug: string;
-            description: string | null;
-            coverMediaId: string | null;
-            coverUrl: string | null;
-            isActive: boolean;
-            sortOrder: number;
-        };
-        AdminTrackEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminTrack"];
-            error: null;
-        };
-        AdminTrackList: components["schemas"]["AdminTrack"][];
-        AdminTrackListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AdminTrackList"];
-            error: null;
-        };
-        Attempt: {
-            attempt: components["schemas"]["AttemptSummary"];
-            questions: components["schemas"]["AttemptQuestion"][];
-            serverTime: string;
-        };
-        AttemptEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Attempt"];
-            error: null;
-        };
-        AttemptFilters: {
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonId?: string | null;
-            lessonIds?: string[];
-            categoryIds?: string[];
-            types?: ("mcq" | "true_false" | "written")[];
-            count?: number;
-            allQuestions?: boolean;
-            questionIds?: string[];
-        };
-        AttemptOption: {
-            id: string;
-            text: string;
-            isCorrect: boolean | null;
-        };
-        AttemptQuestion: {
-            questionId: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            unitId: string | null;
-            lessonId: string | null;
-            questionText: string;
-            options: components["schemas"]["AttemptOption"][];
-            selectedOptionId: string | null;
-            writtenAnswer: string | null;
-            flagged: boolean;
-            markedCorrectByStudent: boolean;
-            answeredAt: string | null;
-            timeSpentMs: number | null;
-            result: components["schemas"]["CheckResult"] | null;
-        };
-        /** @enum {string} */
-        AttemptStatus: "in_progress" | "submitted" | "abandoned";
-        AttemptSummary: {
-            id: string;
-            clientAttemptId: string;
-            quizId: string | null;
-            /** @enum {string} */
-            source: "curated" | "random" | "mistakes";
-            /** @enum {string} */
-            mode: "practice" | "exam";
-            titleAr: string;
-            subjectId: string | null;
-            teacherTrackId: string | null;
-            filters: components["schemas"]["AttemptFilters"] | null;
-            status: components["schemas"]["AttemptStatus"];
-            startedAt: string;
-            deadlineAt: string | null;
-            submittedAt: string | null;
-            submittedLate: boolean;
-            totalCount: number;
-            answeredCount: number;
-            correctCount: number | null;
-            wrongCount: number | null;
-            skippedCount: number | null;
-            scorePercent: number | null;
-            passingScorePercent: number | null;
-            passed: boolean | null;
-            timeSpentMs: number | null;
-        };
-        AttemptSummaryPage: {
-            items: components["schemas"]["AttemptSummary"][];
-            nextCursor: string | null;
-        };
-        AttemptSummaryPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AttemptSummaryPage"];
-            error: null;
-        };
-        AuditLogEntry: {
-            id: string;
-            actorAdminId: string | null;
-            actorName: string | null;
-            actorEmail: string | null;
-            action: string;
-            resourceType: string;
-            resourceId: string | null;
-            metadata: {
-                [key: string]: unknown;
-            };
-            createdAt: string;
-        };
-        AuditLogPage: {
-            items: components["schemas"]["AuditLogEntry"][];
-            nextCursor: string | null;
-        };
-        AuditLogPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["AuditLogPage"];
-            error: null;
-        };
-        BackupCodeRequest: {
-            code: string;
-        };
-        /** @enum {string} */
-        BannerAction: "subject" | "teacher" | "teacher_track" | "quiz" | "deck" | "internal_route" | "external_url" | "none";
-        BannerReorderRequest: {
-            ids: string[];
-        };
-        Bookmark: {
-            id: string;
-            itemType: components["schemas"]["BookmarkItemType"];
-            itemId: string;
-            createdAt: string;
-            locked: boolean;
-            available: boolean;
-            titleAr: string | null;
-            subjectId: string | null;
-            subjectNameAr: string | null;
-            question: components["schemas"]["StudentQuestion"] | null;
-            deck: components["schemas"]["StudentDeck"] | null;
-            card: components["schemas"]["StudentCard"] | null;
-            userCard: components["schemas"]["UserCard"] | null;
-            group: components["schemas"]["BookmarkGroup"] | null;
-        };
-        BookmarkEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Bookmark"];
-            error: null;
-        };
-        BookmarkGroup: {
-            subjectId: string | null;
-            subjectNameAr: string | null;
-            unitId: string | null;
-            unitTitleAr: string | null;
-            lessonId: string | null;
-            lessonTitleAr: string | null;
-            deckId: string | null;
-            deckTitle: string | null;
-            ownDeck: boolean;
-        };
-        /** @enum {string} */
-        BookmarkItemType: "question" | "flashcard" | "user_card" | "deck";
-        BookmarkKey: {
-            itemType: components["schemas"]["BookmarkItemType"];
-            itemId: string;
-        };
-        BookmarkKeyList: components["schemas"]["BookmarkKey"][];
-        BookmarkKeyListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["BookmarkKeyList"];
-            error: null;
-        };
-        BookmarkList: {
-            items: components["schemas"]["Bookmark"][];
-            nextCursor: string | null;
-            urlsExpireAt: string;
-        };
-        BookmarkListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["BookmarkList"];
-            error: null;
-        };
-        BookmarkRequest: {
-            itemType: components["schemas"]["BookmarkItemType"];
-            /** Format: uuid */
-            itemId: string;
-        };
-        BulkCardsRequest: {
-            cards: {
-                /** Format: uuid */
-                frontMediaId: string;
-                backMediaId?: string | null;
-            }[];
-        };
-        CardImage: {
-            mediaId: string;
-            cacheKey: string;
-            fullUrl: string;
-            thumbUrl: string;
-            width: number | null;
-            height: number | null;
-        };
-        CatalogSubject: {
-            id: string;
-            educationLevelId: string;
-            universityId: string | null;
-            facultyId: string | null;
-            academicYearId: string | null;
-            code: string;
-            nameAr: string;
-            description: string | null;
-            coverMediaId: string | null;
-            coverUrl: string | null;
-            sortOrder: number;
-            isActive: boolean;
-            hasAccess: boolean;
-        };
-        CatalogSubjectList: components["schemas"]["CatalogSubject"][];
-        CatalogSubjectListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CatalogSubjectList"];
-            error: null;
-        };
-        CheckAnswerRequest: {
-            /** Format: uuid */
-            selectedOptionId?: string;
-            writtenAnswer?: string;
-        };
-        CheckAttemptAnswerRequest: {
-            selectedOptionId?: string | null;
-            writtenAnswer?: string | null;
-            timeSpentMs?: number | null;
-        };
-        CheckDiagramRequest: {
-            answers: {
-                number: number;
-                answer: string;
-            }[];
-        };
-        CheckResult: {
-            isCorrect: boolean;
-            correctOptionId: string | null;
-            correctAnswer: string | null;
-            explanation: string | null;
-        };
-        CheckResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CheckResult"];
-            error: null;
-        };
-        ConfirmImportRequest: {
-            /** @default false */
-            publish: boolean;
-        };
-        ContentCount: {
-            total: number;
-            free: number;
-        };
-        CouponBatch: {
-            id: string;
-            name: string;
-            distributorName: string | null;
-            notes: string | null;
-            scope: components["schemas"]["AccessScope"];
-            quantity: number;
-            generatedCount: number;
-            redeemedCount: number;
-            validFrom: string | null;
-            expiresAt: string | null;
-            accessDurationDays: number | null;
-            accessExpiresAt: string | null;
-            permanentAccess: boolean;
-            /** @enum {string} */
-            status: "active" | "revoked";
-            createdAt: string;
-            revokedAt: string | null;
-        };
-        CouponBatchEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CouponBatch"];
-            error: null;
-        };
-        CouponBatchList: components["schemas"]["CouponBatch"][];
-        CouponBatchListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CouponBatchList"];
-            error: null;
-        };
-        CouponFailureReport: {
-            since: string;
-            users: {
-                userId: string;
-                email: string | null;
-                failures: number;
-                lastAt: string;
-            }[];
-            ips: {
-                ipHash: string;
-                failures: number;
-                lastAt: string;
-            }[];
-        };
-        CouponFailureReportEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CouponFailureReport"];
-            error: null;
-        };
-        CreateAcademicYearRequest: {
-            code: string;
-            nameAr: string;
-            isActive?: boolean;
-            /** Format: uuid */
-            facultyId: string;
-        };
-        CreateAdminRequest: {
-            email: string;
-            fullName: string;
-            password: string;
-        };
-        CreateBannerRequest: {
-            titleAr: string;
-            /** Format: uuid */
-            imageMediaId: string;
-            /** @default none */
-            action: components["schemas"]["BannerAction"];
-            actionTarget?: string | null;
-            educationLevelId?: string | null;
-            startsAt?: string | null;
-            endsAt?: string | null;
-            isActive?: boolean;
-        };
-        CreateCardRequest: {
-            /** Format: uuid */
-            frontMediaId: string;
-            backMediaId?: string | null;
-        };
-        CreateCountdownRequest: {
-            /** Format: uuid */
-            educationLevelId: string;
-            titleAr: string;
-            /** Format: date */
-            examDate: string;
-            isActive?: boolean;
-        };
-        CreateCouponBatchRequest: {
-            name: string;
-            distributorName?: string | null;
-            notes?: string | null;
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            quantity: number;
-            validFrom?: string | null;
-            expiresOn?: string | null;
-            permanentAccess?: boolean;
-            accessDurationDays?: number | null;
-            accessExpiresOn?: string | null;
-        };
-        CreateDeckRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-        };
-        CreateDiagramRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr: string;
-            description?: string | null;
-            /** Format: uuid */
-            imageMediaId: string;
-            labels: components["schemas"]["DiagramLabel"][];
-            publish?: boolean;
-        };
-        CreateFacultyRequest: {
-            code: string;
-            nameAr: string;
-            isActive?: boolean;
-            /** Format: uuid */
-            universityId: string;
-        };
-        CreateImportRequest: {
-            kind: components["schemas"]["ImportKind"];
-            format: components["schemas"]["ImportFormat"];
-            fileName: string;
-            contentBase64: string;
-        };
-        CreateLessonRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            unitId?: string | null;
-            code: string;
-            titleAr: string;
-        };
-        CreateLoyaltyRewardRequest: {
-            titleAr: string;
-            description?: string | null;
-            costPoints: number;
-            kind: components["schemas"]["LoyaltyRewardKind"];
-            deckId?: string | null;
-            isActive?: boolean;
-            sortOrder?: number;
-        };
-        CreateNotificationRequest: {
-            /** @enum {string} */
-            type: "new_content" | "teacher_update" | "study_reminder" | "announcement" | "promotion";
-            titleAr: string;
-            bodyAr: string;
-            /** @default none */
-            action: components["schemas"]["BannerAction"];
-            actionTarget?: string | null;
-            targetType: components["schemas"]["NotificationTargetType"];
-            /** @default {} */
-            target: components["schemas"]["NotificationTarget"];
-        };
-        CreatePromotionRequest: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            titleAr: string;
-            /** Format: date-time */
-            startsAt: string;
-            /** Format: date-time */
-            endsAt: string;
-            isActive?: boolean;
-        };
-        CreateQuestionCategoryRequest: {
-            subjectId?: string | null;
-            parentId?: string | null;
-            code: string;
-            nameAr: string;
-            sortOrder?: number;
-        };
-        CreateQuestionRequest: {
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            /** Format: uuid */
-            subjectId: string;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonId?: string | null;
-            categoryId?: string | null;
-            questionText: string;
-            explanation?: string | null;
-            difficulty?: ("easy" | "medium" | "hard") | null;
-            options?: components["schemas"]["QuestionOption"][];
-            trueFalseAnswer?: boolean;
-            acceptedAnswers?: string[];
-            publish?: boolean;
-        };
-        CreateQuizRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr: string;
-            description?: string | null;
-            /** @enum {string} */
-            allowedModes?: "practice" | "exam" | "both";
-            timeLimitSeconds?: number | null;
-            shuffleQuestions?: boolean;
-            shuffleOptions?: boolean;
-            passingScorePercent?: number | null;
-            maxAttempts?: number | null;
-            isMockExam?: boolean;
-            allowOffline?: boolean;
-            questionIds?: string[];
-        };
-        CreateReportRequest: {
-            itemType: components["schemas"]["ReportItemType"];
-            /** Format: uuid */
-            itemId: string;
-            reason: components["schemas"]["ReportReason"];
-            note?: string | null;
-        };
-        CreateSubjectRequest: {
-            /** Format: uuid */
-            educationLevelId: string;
-            universityId?: string | null;
-            facultyId?: string | null;
-            academicYearId?: string | null;
-            code: string;
-            nameAr: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-            isActive?: boolean;
-        };
-        CreateTeacherRequest: {
-            nameAr: string;
-            slug: string;
-            shortDescription?: string | null;
-            bio?: string | null;
-            photoMediaId?: string | null;
-            isActive?: boolean;
-        };
-        CreateTrackRequest: {
-            /** Format: uuid */
-            teacherId: string;
-            /** Format: uuid */
-            subjectId: string;
-            titleAr: string;
-            slug: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-            isActive?: boolean;
-        };
-        CreateUnitRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            code: string;
-            titleAr: string;
-        };
-        CreateUniversityRequest: {
-            code: string;
-            nameAr: string;
-            isActive?: boolean;
-        };
-        CreateUploadRequest: {
-            kind: components["schemas"]["MediaKind"];
-            contentType: string;
-            size: number;
-        };
-        CreateUploadResult: {
-            /** Format: uuid */
-            id: string;
-            uploadUrl: string;
-            /** @constant */
-            method: "PUT";
-            headers: {
-                [key: string]: string;
-            };
-            /** Format: date-time */
-            expiresAt: string;
-        };
-        CreateUploadResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["CreateUploadResult"];
-            error: null;
-        };
-        DayCount: {
-            date: string;
-            count: number;
-        };
-        DeckCards: {
-            deck: components["schemas"]["StudentDeck"];
-            cards: components["schemas"]["StudentCard"][];
-            previewOnly: boolean;
-            previewLimit: number | null;
-            urlsExpireAt: string;
-        };
-        DeckCardsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DeckCards"];
-            error: null;
-        };
-        DeletedResult: {
-            deleted: boolean;
-        };
-        DeletedResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DeletedResult"];
-            error: null;
-        };
-        DiagramCheckResult: {
-            diagramId: string;
-            correctCount: number;
-            totalCount: number;
-            labels: components["schemas"]["DiagramLabelResult"][];
-        };
-        DiagramCheckResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DiagramCheckResult"];
-            error: null;
-        };
-        DiagramImportPreview: {
-            ref: string;
-            titleAr: string;
-            subjectCode: string;
-            unitCode: string | null;
-            lessonCode: string | null;
-            teacherTrackCode: string | null;
-            imageFile: string;
-            labels: {
-                number: number;
-                answers: string[];
-            }[];
-        };
-        DiagramImportRequest: {
-            format: components["schemas"]["ImportFormat"];
-            fileName: string;
-            contentBase64: string;
-            images?: {
-                [key: string]: string;
-            };
-            dryRun: boolean;
-            publish?: boolean;
-        };
-        DiagramImportResult: {
-            dryRun: boolean;
-            totalRows: number;
-            diagrams: components["schemas"]["DiagramImportPreview"][];
-            requiredImages: string[];
-            missingImages: string[];
-            errors: components["schemas"]["ImportError"][];
-            createdIds: string[];
-        };
-        DiagramImportResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DiagramImportResult"];
-            error: null;
-        };
-        DiagramLabel: {
-            number: number;
-            x?: number | null;
-            y?: number | null;
-            answers: string[];
-        };
-        DiagramLabelResult: {
-            labelId: string;
-            number: number;
-            answer: string | null;
-            isCorrect: boolean;
-            acceptedAnswers: string[];
-        };
-        DiagramPractice: {
-            diagrams: components["schemas"]["PracticeDiagram"][];
-            availableCount: number;
-            lockedCount: number;
-            urlsExpireAt: string;
-        };
-        DiagramPracticeEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DiagramPractice"];
-            error: null;
-        };
-        DiagramPracticeRequest: {
-            /** Format: uuid */
-            subjectId: string;
-            teacherTrackId?: string | null;
-            unitId?: string | null;
-            lessonIds?: string[];
-            count: number;
-        };
-        DueCard: {
-            card: components["schemas"]["StudentCard"];
-            deckTitleAr: string;
-            subjectId: string;
-            subjectNameAr: string;
-            state: components["schemas"]["SrsCardState"];
-        };
-        DueCards: {
-            cards: components["schemas"]["DueCard"][];
-            userCards: components["schemas"]["DueUserCard"][];
-            urlsExpireAt: string;
-        };
-        DueCardsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["DueCards"];
-            error: null;
-        };
-        DueUserCard: {
-            card: components["schemas"]["UserCard"];
-            deckName: string;
-            state: components["schemas"]["SrsCardState"];
-        };
-        EducationLevel: {
-            id: string;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            isCollege: boolean;
-        };
-        EducationLevelEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["EducationLevel"];
-            error: null;
-        };
-        EducationLevelList: components["schemas"]["EducationLevel"][];
-        EducationLevelListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["EducationLevelList"];
-            error: null;
-        };
-        EnrolledResult: {
-            enrolled: boolean;
-        };
-        EnrolledResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["EnrolledResult"];
-            error: null;
-        };
-        ExamCountdown: {
-            titleAr: string;
-            examDate: string;
-            daysLeft: number;
-        };
-        ExtendEntitlementRequest: {
-            makePermanent?: boolean;
-            expiresOn?: string | null;
-        };
-        Faculty: {
-            id: string;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            isActive: boolean;
-            universityId: string;
-        };
-        FacultyEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Faculty"];
-            error: null;
-        };
-        FacultyList: components["schemas"]["Faculty"][];
-        FacultyListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FacultyList"];
-            error: null;
-        };
-        FlashcardStats: {
-            dueToday: number;
-            forecast: components["schemas"]["DayCount"][];
-            reviewsPerDay: components["schemas"]["DayCount"][];
-            retentionPercent: number | null;
-            byState: {
-                new: number;
-                learning: number;
-                review: number;
-                relearning: number;
-            };
-        };
-        FlashcardStatsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FlashcardStats"];
-            error: null;
-        };
-        FollowResult: {
-            following: boolean;
-            followerCount: number;
-        };
-        FollowResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FollowResult"];
-            error: null;
-        };
-        ForgotPasswordRequest: {
-            email: string;
-        };
-        FreeRule: {
-            id: string;
-            scope: components["schemas"]["AccessScope"];
-            /** @enum {string} */
-            contentKind: "questions" | "flashcard_decks" | "quizzes" | "all" | "diagrams";
-            /** @enum {string} */
-            ruleType: "manual" | "first_n_items" | "first_n_lessons" | "first_unit" | "percentage";
-            ruleValue: number | null;
-            updatedAt: string;
-        };
-        FreeRuleEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FreeRule"];
-            error: null;
-        };
-        FreeRuleList: components["schemas"]["FreeRule"][];
-        FreeRuleListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FreeRuleList"];
-            error: null;
-        };
-        FreeRulePreview: {
-            freeCount: number;
-            paidCount: number;
-            byKind: {
-                /** @enum {string} */
-                contentKind: "questions" | "flashcard_decks" | "quizzes" | "all" | "diagrams";
-                freeCount: number;
-                paidCount: number;
-            }[];
-        };
-        FreeRulePreviewEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["FreeRulePreview"];
-            error: null;
-        };
-        FreeRuleRequest: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            /** @enum {string} */
-            contentKind: "questions" | "flashcard_decks" | "quizzes" | "all" | "diagrams";
-            /** @enum {string} */
-            ruleType: "manual" | "first_n_items" | "first_n_lessons" | "first_unit" | "percentage";
-            ruleValue?: number | null;
-        };
-        FreeSubject: {
-            subjectId: string;
-            nameAr: string;
-            freeCount: number;
-            coverUrl: string | null;
-        };
-        GoalSettings: {
-            dailyGoal: number;
-        };
-        GoalSettingsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["GoalSettings"];
-            error: null;
-        };
-        GrantEntitlementRequest: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            permanentAccess?: boolean;
-            accessDurationDays?: number | null;
-            accessExpiresOn?: string | null;
-        };
-        Home: {
-            greetingName: string;
-            unreadNotifications: number;
-            countdown: components["schemas"]["ExamCountdown"] | null;
-            banners: components["schemas"]["HomeBanner"][];
-            today: components["schemas"]["Today"];
-            resume: components["schemas"]["ResumeItem"][];
-            myAccess: components["schemas"]["MyEntitlement"][];
-            freeSubjects: components["schemas"]["FreeSubject"][];
-            followedTeachers: components["schemas"]["Teacher"][];
-            activeMistakes: number;
-        };
-        HomeBanner: {
-            id: string;
-            titleAr: string;
-            imageUrl: string;
-            width: number | null;
-            height: number | null;
-            action: components["schemas"]["BannerAction"];
-            actionTarget: string | null;
-        };
-        HomeEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Home"];
-            error: null;
-        };
-        ImportError: {
-            rowNumber: number;
-            field: string | null;
-            message: string;
-        };
-        /** @enum {string} */
-        ImportFormat: "csv" | "xlsx";
-        ImportJob: {
-            id: string;
-            kind: components["schemas"]["ImportKind"];
-            format: components["schemas"]["ImportFormat"];
-            fileName: string;
-            status: components["schemas"]["ImportStatus"];
-            totalRows: number;
-            validRows: number;
-            errorCount: number;
-            failureReason: string | null;
-            errors: components["schemas"]["ImportError"][];
-            preview: components["schemas"]["ImportPreviewRow"][];
-            summary: {
-                created: number;
-                published: boolean;
-                scopes: number;
-            } | null;
-            createdAt: string;
-            completedAt: string | null;
-        };
-        ImportJobEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ImportJob"];
-            error: null;
-        };
-        ImportJobList: {
-            id: string;
-            kind: components["schemas"]["ImportKind"];
-            format: components["schemas"]["ImportFormat"];
-            fileName: string;
-            status: components["schemas"]["ImportStatus"];
-            totalRows: number;
-            validRows: number;
-            errorCount: number;
-            failureReason: string | null;
-            summary: {
-                created: number;
-                published: boolean;
-                scopes: number;
-            } | null;
-            createdAt: string;
-            completedAt: string | null;
-        }[];
-        ImportJobListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ImportJobList"];
-            error: null;
-        };
-        /** @enum {string} */
-        ImportKind: "mcq" | "true_false" | "written";
-        ImportPreviewRow: {
-            rowNumber: number;
-            questionText: string;
-            subjectCode: string;
-            unitCode: string | null;
-            lessonCode: string | null;
-            teacherTrackCode: string | null;
-            answers: string[];
-            isFree: boolean | null;
-        };
-        /** @enum {string} */
-        ImportStatus: "parsing" | "ready" | "failed" | "importing" | "completed";
-        LearningSettings: {
-            mistakeMasteryStreak: number;
-        };
-        LearningSettingsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LearningSettings"];
-            error: null;
-        };
-        LeaseScope: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-        };
-        Lesson: {
-            id: string;
-            subjectId: string;
-            unitId: string | null;
-            code: string;
-            titleAr: string;
-            sortOrder: number;
-        };
-        LessonAccuracy: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            lessonId: string;
-            lessonNameAr: string;
-        };
-        LessonEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Lesson"];
-            error: null;
-        };
-        LessonList: components["schemas"]["Lesson"][];
-        LessonListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LessonList"];
-            error: null;
-        };
-        LessonProgress: {
-            questionsAttempted: number;
-            questionsCorrect: number;
-            questionsTotal: number;
-            quizzesCompleted: number;
-            quizzesTotal: number;
-            flashcardsStudied: number;
-            flashcardsTotal: number;
-            completionPercent: number;
-            lessonId: string;
-        };
-        LoyaltyAdjustRequest: {
-            delta: number;
-            note: string;
-        };
-        LoyaltyLedgerEntry: {
-            id: string;
-            delta: number;
-            reason: components["schemas"]["LoyaltyReason"];
-            refId: string | null;
-            day: string;
-            note: string | null;
-            createdAt: string;
-        };
-        LoyaltyLedgerPage: {
-            items: components["schemas"]["LoyaltyLedgerEntry"][];
-        };
-        LoyaltyLedgerPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltyLedgerPage"];
-            error: null;
-        };
-        /** @enum {string} */
-        LoyaltyReason: "review" | "correct_answer" | "redemption" | "refund" | "admin_adjust";
-        LoyaltyRedeemResult: {
-            redemption: components["schemas"]["LoyaltyRedemption"];
-            balance: number;
-        };
-        LoyaltyRedeemResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltyRedeemResult"];
-            error: null;
-        };
-        LoyaltyRedemption: {
-            id: string;
-            rewardId: string;
-            titleAr: string;
-            kind: components["schemas"]["LoyaltyRewardKind"];
-            costPoints: number;
-            deckId: string | null;
-            status: components["schemas"]["LoyaltyRedemptionStatus"];
-            note: string | null;
-            createdAt: string;
-            handledAt: string | null;
-        };
-        LoyaltyRedemptionEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltyRedemption"];
-            error: null;
-        };
-        LoyaltyRedemptionList: components["schemas"]["LoyaltyRedemption"][];
-        LoyaltyRedemptionListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltyRedemptionList"];
-            error: null;
-        };
-        /** @enum {string} */
-        LoyaltyRedemptionStatus: "pending" | "fulfilled" | "cancelled";
-        LoyaltyReward: {
-            id: string;
-            titleAr: string;
-            description: string | null;
-            costPoints: number;
-            kind: components["schemas"]["LoyaltyRewardKind"];
-            deckId: string | null;
-            deckTitleAr: string | null;
-            deckSubjectId: string | null;
-            alreadyOwned: boolean;
-            affordable: boolean;
-            sortOrder: number;
-        };
-        /** @enum {string} */
-        LoyaltyRewardKind: "unlock_deck" | "custom";
-        LoyaltyRewardList: {
-            balance: number;
-            items: components["schemas"]["LoyaltyReward"][];
-        };
-        LoyaltyRewardListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltyRewardList"];
-            error: null;
-        };
-        LoyaltySettings: {
-            enabled: boolean;
-            pointsPerReview: number;
-            dailyCap: number;
-            pointsPerCorrectQuestion: number;
-        };
-        LoyaltySettingsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltySettings"];
-            error: null;
-        };
-        LoyaltySummary: {
-            enabled: boolean;
-            balance: number;
-            earnedToday: number;
-            dailyCap: number;
-            remainingToday: number | null;
-            day: string;
-            rules: components["schemas"]["LoyaltySettings"];
-        };
-        LoyaltySummaryEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["LoyaltySummary"];
-            error: null;
-        };
-        MarkAnswerCorrectResult: {
-            questionId: string;
-            result: components["schemas"]["CheckResult"];
-            attempt: components["schemas"]["AttemptSummary"];
-        };
-        MarkAnswerCorrectResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["MarkAnswerCorrectResult"];
-            error: null;
-        };
-        Me: {
-            id: string;
-            email: string;
-            emailVerified: boolean;
-            /** @enum {string} */
-            role: "student" | "admin";
-            fullName: string;
-            educationLevelId: string | null;
-            universityId: string | null;
-            facultyId: string | null;
-            academicYearId: string | null;
-            avatarUrl: string | null;
-        };
-        MediaFile: {
-            /** Format: uuid */
-            id: string;
-            kind: components["schemas"]["MediaKind"];
-            /** @enum {string} */
-            status: "pending" | "ready" | "failed";
-            width: number | null;
-            height: number | null;
-            version: number;
-        };
-        MediaFileEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["MediaFile"];
-            error: null;
-        };
-        /** @enum {string} */
-        MediaKind: "flashcard" | "banner" | "teacher" | "cover" | "user-card" | "avatar";
-        MeEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Me"];
-            error: null;
-        };
-        MissedQuestion: {
-            questionId: string;
-            questionText: string;
-            subjectNameAr: string;
-            wrongCount: number;
-        };
-        Mistake: {
-            questionId: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            questionText: string;
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            unitNameAr: string | null;
-            lessonId: string | null;
-            lessonNameAr: string | null;
-            /** @enum {string} */
-            status: "active" | "mastered" | "removed";
-            wrongCount: number;
-            correctStreak: number;
-            firstWrongAt: string;
-            lastWrongAt: string;
-        };
-        /** @enum {string} */
-        MistakeFilterStatus: "active" | "mastered";
-        /** @enum {string} */
-        MistakeFilterType: "mcq" | "true_false" | "written";
-        MistakeList: {
-            items: components["schemas"]["Mistake"][];
-            activeCount: number;
-            masteredCount: number;
-            masteryStreak: number;
-            nextCursor: string | null;
-        };
-        MistakeListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["MistakeList"];
-            error: null;
-        };
-        MobileLoginRequest: {
-            email: string;
-            password: string;
-            /** @enum {string} */
-            platform: "android" | "ios";
-            appVersion?: string;
-        };
-        MobileLogoutRequest: {
-            refreshToken: string;
-        };
-        MobileRefreshRequest: {
-            refreshToken: string;
-        };
-        MyEntitlement: {
-            id: string;
-            scope: components["schemas"]["AccessScope"];
-            /** @enum {string} */
-            source: "coupon" | "admin_grant" | "promotion" | "future_purchase";
-            startsAt: string;
-            expiresAt: string | null;
-            isPermanent: boolean;
-            /** @enum {string} */
-            state: "active" | "expired" | "revoked";
-        };
-        MyEntitlementList: components["schemas"]["MyEntitlement"][];
-        MyEntitlementListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["MyEntitlementList"];
-            error: null;
-        };
-        NormalizePreview: {
-            normalizationVersion: number;
-            items: {
-                original: string;
-                normalized: string;
-            }[];
-        };
-        NormalizePreviewEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["NormalizePreview"];
-            error: null;
-        };
-        NormalizePreviewRequest: {
-            answers: string[];
-        };
-        NotificationPage: {
-            items: components["schemas"]["StudentNotification"][];
-            nextCursor: string | null;
-            unreadCount: number;
-        };
-        NotificationPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["NotificationPage"];
-            error: null;
-        };
-        NotificationPreferences: {
-            learning: boolean;
-            promotions: boolean;
-            reminderTime: string;
-            reviewReminder: boolean;
-        };
-        NotificationPreferencesEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["NotificationPreferences"];
-            error: null;
-        };
-        NotificationPreview: {
-            recipients: number;
-            pushConsented: number;
-        };
-        NotificationPreviewEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["NotificationPreview"];
-            error: null;
-        };
-        NotificationPreviewRequest: {
-            /** @enum {string} */
-            type: "new_content" | "teacher_update" | "study_reminder" | "announcement" | "promotion";
-            targetType: components["schemas"]["NotificationTargetType"];
-            /** @default {} */
-            target: components["schemas"]["NotificationTarget"];
-        };
-        NotificationTarget: {
-            /** Format: uuid */
-            educationLevelId?: string;
-            /** Format: uuid */
-            subjectId?: string;
-            /** Format: uuid */
-            teacherTrackId?: string;
-            /** Format: uuid */
-            teacherId?: string;
-            userIds?: string[];
-        };
-        /** @enum {string} */
-        NotificationTargetType: "all" | "level" | "subject_entitlement" | "track_entitlement" | "teacher_followers" | "students";
-        /** @enum {string} */
-        NotificationType: "new_content" | "teacher_update" | "due_reminder" | "study_reminder" | "announcement" | "promotion" | "report_resolved";
-        OfflineAcceptedAnswer: {
-            original: string;
-            normalized: string;
-            normalizationVersion: number;
-        };
-        OfflineAnswer: {
-            /** Format: uuid */
-            questionId: string;
-            selectedOptionId?: string | null;
-            writtenAnswer?: string | null;
-            flagged?: boolean;
-            timeSpentMs?: number | null;
-            localIsCorrect?: boolean | null;
-        };
-        OfflineAttempt: {
-            /** Format: uuid */
-            clientAttemptId: string;
-            /** @enum {string} */
-            source: "curated" | "random" | "mistakes";
-            /** @enum {string} */
-            mode: "practice" | "exam";
-            quizId?: string | null;
-            subjectId?: string | null;
-            teacherTrackId?: string | null;
-            questionIds: string[];
-            /** Format: date-time */
-            startedAt: string;
-            /** Format: date-time */
-            submittedAt: string;
-            timeSpentMs?: number | null;
-            answers: components["schemas"]["OfflineAnswer"][];
-        };
-        OfflineCard: {
-            id: string;
-            deckId: string;
-            sortOrder: number;
-            front: components["schemas"]["OfflineImage"];
-            back: components["schemas"]["OfflineImage"] | null;
-        };
-        OfflineCatalog: {
-            scopes: components["schemas"]["OfflineScopeSummary"][];
-        };
-        OfflineCatalogEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineCatalog"];
-            error: null;
-        };
-        OfflineDeck: {
-            id: string;
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            isFree: boolean;
-            sortOrder: number;
-            cardIds: string[];
-        };
-        OfflineImage: {
-            mediaId: string;
-            version: number;
-            url: string;
-            width: number | null;
-            height: number | null;
-            sizeBytes: number;
-        };
-        OfflineItem: {
-            type: components["schemas"]["OfflineItemType"];
-            id: string;
-            version: number;
-            question: components["schemas"]["OfflineQuestion"] | null;
-            deck: components["schemas"]["OfflineDeck"] | null;
-            card: components["schemas"]["OfflineCard"] | null;
-            quiz: components["schemas"]["OfflineQuiz"] | null;
-        };
-        OfflineItemsPage: {
-            items: components["schemas"]["OfflineItem"][];
-            nextCursor: string | null;
-            urlsExpireAt: string;
-        };
-        OfflineItemsPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineItemsPage"];
-            error: null;
-        };
-        /** @enum {string} */
-        OfflineItemType: "question" | "deck" | "card" | "quiz";
-        OfflineLease: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId: string | null;
-            teacherTrackId: string | null;
-            /** @enum {string} */
-            status: "active" | "none";
-            expiresAt: string | null;
-        };
-        OfflineLeases: {
-            serverTime: string;
-            leases: components["schemas"]["OfflineLease"][];
-        };
-        OfflineLeasesEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineLeases"];
-            error: null;
-        };
-        OfflineManifest: {
-            packKey: string;
-            version: string;
-            premium: boolean;
-            normalizationVersion: number;
-            items: components["schemas"]["OfflineManifestItem"][];
-        };
-        OfflineManifestEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineManifest"];
-            error: null;
-        };
-        OfflineManifestItem: {
-            type: components["schemas"]["OfflineItemType"];
-            id: string;
-            version: number;
-        };
-        OfflineOption: {
-            id: string;
-            text: string;
-            isCorrect: boolean;
-        };
-        OfflinePack: {
-            packKey: string;
-            kind: components["schemas"]["OfflinePackKind"];
-            unitId: string | null;
-            deckId: string | null;
-            titleAr: string;
-            itemCount: number;
-            sizeBytes: number;
-            version: string;
-            premium: boolean;
-        };
-        /** @enum {string} */
-        OfflinePackKind: "questions" | "decks" | "quizzes" | "deck";
-        OfflineQuestion: {
-            id: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            categoryId: string | null;
-            sortOrder: number;
-            difficulty: ("easy" | "medium" | "hard") | null;
-            isFree: boolean;
-            questionText: string;
-            explanation: string | null;
-            options: components["schemas"]["OfflineOption"][];
-            acceptedAnswers: components["schemas"]["OfflineAcceptedAnswer"][];
-        };
-        OfflineQuiz: {
-            id: string;
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            /** @enum {string} */
-            allowedModes: "practice" | "exam" | "both";
-            timeLimitSeconds: number | null;
-            passingScore: number | null;
-            shuffleQuestions: boolean;
-            shuffleOptions: boolean;
-            isFree: boolean;
-            questionIds: string[];
-        };
-        OfflineScope: {
-            /** @enum {string} */
-            scopeType: "subject" | "teacher_track";
-            subjectId: string | null;
-            teacherTrackId: string | null;
-        };
-        OfflineScopeCatalog: {
-            scope: components["schemas"]["OfflineScope"];
-            titleAr: string;
-            entitled: boolean;
-            packs: components["schemas"]["OfflinePack"][];
-            sizeBytes: number;
-        };
-        OfflineScopeCatalogEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineScopeCatalog"];
-            error: null;
-        };
-        OfflineScopeSummary: {
-            scope: components["schemas"]["OfflineScope"];
-            titleAr: string;
-            sizeBytes: number;
-            packCount: number;
-        };
-        OfflineSyncOutcome: {
-            clientAttemptId: string;
-            /** @enum {string} */
-            status: "accepted" | "rejected";
-            reason: string | null;
-            attemptId: string | null;
-            correctCount: number | null;
-            totalCount: number | null;
-            mismatches: number;
-        };
-        OfflineSyncRequest: {
-            attempts: components["schemas"]["OfflineAttempt"][];
-        };
-        OfflineSyncResult: {
-            results: components["schemas"]["OfflineSyncOutcome"][];
-        };
-        OfflineSyncResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["OfflineSyncResult"];
-            error: null;
-        };
-        OptionStat: {
-            optionId: string;
-            text: string;
-            isCorrect: boolean;
-            count: number;
-            percent: number;
-        };
-        PasswordConfirmRequest: {
-            password: string;
-        };
-        PlengoDeckGroup: {
-            subjectId: string;
-            subjectNameAr: string;
-            subjectCode: string;
-            subjectCoverUrl: string | null;
-            subjectSortOrder: number;
-            decks: components["schemas"]["StudentDeck"][];
-        };
-        PlengoDeckList: {
-            groups: components["schemas"]["PlengoDeckGroup"][];
-        };
-        PlengoDeckListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["PlengoDeckList"];
-            error: null;
-        };
-        PracticeDiagram: {
-            id: string;
-            subjectId: string;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            image: components["schemas"]["CardImage"];
-            labels: components["schemas"]["PracticeDiagramLabel"][];
-            contentVersion: number;
-        };
-        PracticeDiagramLabel: {
-            id: string;
-            number: number;
-            x: number | null;
-            y: number | null;
-        };
-        Promotion: {
-            id: string;
-            scope: components["schemas"]["AccessScope"];
-            titleAr: string;
-            startsAt: string;
-            endsAt: string;
-            isActive: boolean;
-            /** @enum {string} */
-            state: "scheduled" | "running" | "ended" | "disabled";
-            createdAt: string;
-        };
-        PromotionEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Promotion"];
-            error: null;
-        };
-        PromotionList: components["schemas"]["Promotion"][];
-        PromotionListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["PromotionList"];
-            error: null;
-        };
-        PushTokenRequest: {
-            token: string;
-            /** @enum {string} */
-            platform: "android" | "ios" | "web";
-            appVersion?: string;
-        };
-        QuestionAnalyticsDetail: {
-            questionId: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            questionText: string;
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            attempts: number;
-            correctPercent: number | null;
-            averageTimeMs: number | null;
-            flagged: boolean;
-            openReports: number;
-            offlineMismatches: number;
-            lastAttemptAt: string | null;
-            options: components["schemas"]["OptionStat"][];
-            flagReasons: ("low_correct" | "wrong_option_preferred")[];
-        };
-        QuestionAnalyticsDetailEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["QuestionAnalyticsDetail"];
-            error: null;
-        };
-        QuestionAnalyticsPage: {
-            items: components["schemas"]["QuestionAnalyticsRow"][];
-            nextCursor: string | null;
-        };
-        QuestionAnalyticsPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["QuestionAnalyticsPage"];
-            error: null;
-        };
-        QuestionAnalyticsRow: {
-            questionId: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            questionText: string;
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            attempts: number;
-            correctPercent: number | null;
-            averageTimeMs: number | null;
-            flagged: boolean;
-            openReports: number;
-            offlineMismatches: number;
-            lastAttemptAt: string | null;
-        };
-        /** @enum {string} */
-        QuestionAnalyticsSort: "attempts" | "correct" | "reports" | "mismatches" | "recent";
-        QuestionFreeRequest: {
-            /** @enum {string} */
-            mode: "rule" | "free" | "paid";
-        };
-        QuestionOption: {
-            /** Format: uuid */
-            id?: string;
-            text: string;
-            isCorrect: boolean;
-        };
-        QuestionReorderRequest: {
-            ids: string[];
-        };
-        QuestionStatusRequest: {
-            /** @enum {string} */
-            status: "draft" | "published" | "archived";
-        };
-        QuizQuestionsRequest: {
-            questionIds: string[];
-        };
-        ReadResult: {
-            unreadCount: number;
-        };
-        ReadResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ReadResult"];
-            error: null;
-        };
-        RedeemCouponRequest: {
-            code: string;
-        };
-        RedeemResult: {
-            entitlement: components["schemas"]["MyEntitlement"];
-            upgraded: boolean;
-        };
-        RedeemResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["RedeemResult"];
-            error: null;
-        };
-        RedemptionStatusRequest: {
-            /** @enum {string} */
-            status: "fulfilled" | "cancelled";
-            note?: string | null;
-        };
-        RefreshLeasesRequest: {
-            scopes: components["schemas"]["LeaseScope"][];
-        };
-        RegisteredResult: {
-            registered: boolean;
-        };
-        RegisteredResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["RegisteredResult"];
-            error: null;
-        };
-        RegisterRequest: {
-            fullName: string;
-            email: string;
-            password: string;
-            /** Format: uuid */
-            educationLevelId: string;
-            /** Format: uuid */
-            universityId?: string;
-            /** Format: uuid */
-            facultyId?: string;
-            /** Format: uuid */
-            academicYearId?: string;
-        };
-        RemoteConfig: {
-            minSupportedVersion: {
-                android: string;
-                ios: string;
-                web: string;
-            };
-            latestVersion: {
-                android: string;
-                ios: string;
-                web: string;
-            };
-            features: {
-                teacherFollowing: boolean;
-                randomPractice: boolean;
-                studentDecks: boolean;
-                streaks: boolean;
-                contentReports: boolean;
-            };
-            srsDefaults: {
-                newCardsPerDay: number;
-                maxReviewsPerDay: number;
-            };
-            support: {
-                email: string;
-                whatsapp: string;
-            };
-            storeUrls: {
-                android: string;
-                ios: string;
-            };
-            privacyPolicyUrl: string;
-            termsUrl: string;
-        };
-        RemoteConfigEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["RemoteConfig"];
-            error: null;
-        };
-        ReorderedResult: {
-            reordered: boolean;
-        };
-        ReorderedResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ReorderedResult"];
-            error: null;
-        };
-        ReorderRequest: {
-            ids: string[];
-        };
-        Report: {
-            id: string;
-            itemType: components["schemas"]["ReportItemType"];
-            itemId: string;
-            reason: components["schemas"]["ReportReason"];
-            note: string | null;
-            status: components["schemas"]["ReportStatus"];
-            createdAt: string;
-            resolvedAt: string | null;
-        };
-        ReportEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Report"];
-            error: null;
-        };
-        /** @enum {string} */
-        ReportItemType: "question" | "flashcard";
-        ReportList: components["schemas"]["Report"][];
-        ReportListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ReportList"];
-            error: null;
-        };
-        /** @enum {string} */
-        ReportReason: "wrong_answer" | "typo" | "unclear" | "image_problem" | "other";
-        /** @enum {string} */
-        ReportStatus: "open" | "resolved" | "dismissed";
-        ResendOtpRequest: {
-            email: string;
-        };
-        ResetPasswordRequest: {
-            email: string;
-            otp: string;
-            newPassword: string;
-        };
-        ResetResult: {
-            reset: boolean;
-        };
-        ResetResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ResetResult"];
-            error: null;
-        };
-        ResolveReportRequest: {
-            /** @enum {string} */
-            status: "resolved" | "dismissed";
-            resolutionNote?: string | null;
-            notifyStudent?: boolean;
-        };
-        ResumeItem: {
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-            unitId: string | null;
-            unitNameAr: string | null;
-            lessonId: string | null;
-            lessonNameAr: string | null;
-            /** @enum {string} */
-            activityType: "question" | "quiz" | "deck";
-            itemId: string | null;
-            itemTitleAr: string | null;
-            attemptId: string | null;
-            lastActivityAt: string;
-        };
-        ResumeList: components["schemas"]["ResumeItem"][];
-        ResumeListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ResumeList"];
-            error: null;
-        };
-        ReviewLog: {
-            /** Format: uuid */
-            id: string;
-            /** Format: uuid */
-            flashcardId?: string;
-            /** Format: uuid */
-            userCardId?: string;
-            /** @enum {string} */
-            rating: "again" | "good" | "easy";
-            stateBefore: components["schemas"]["SrsState"];
-            stateAfter: components["schemas"]["SrsState"];
-            /** Format: date-time */
-            reviewedAt: string;
-            durationMs?: number | null;
-            undone?: boolean;
-        };
-        RevokedResult: {
-            revoked: boolean;
-        };
-        RevokedResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["RevokedResult"];
-            error: null;
-        };
-        RevokeEntitlementRequest: {
-            reason?: string | null;
-        };
-        RevokePushTokenRequest: {
-            token: string;
-        };
-        SaveAnswerRequest: {
-            selectedOptionId?: string | null;
-            writtenAnswer?: string | null;
-            timeSpentMs?: number | null;
-            flagged?: boolean;
-        };
-        SavedAnswer: {
-            questionId: string;
-            selectedOptionId: string | null;
-            writtenAnswer: string | null;
-            flagged: boolean;
-            answeredAt: string | null;
-        };
-        SavedAnswerEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SavedAnswer"];
-            error: null;
-        };
-        ScopeAccess: {
-            hasAccess: boolean;
-            reason: ("entitlement" | "promotion") | null;
-            isPermanent: boolean;
-            entitlementExpiresAt: string | null;
-            promotionTitleAr: string | null;
-            promotionEndsAt: string | null;
-        };
-        ScopeProgress: {
-            questionsAttempted: number;
-            questionsCorrect: number;
-            questionsTotal: number;
-            quizzesCompleted: number;
-            quizzesTotal: number;
-            flashcardsStudied: number;
-            flashcardsTotal: number;
-            completionPercent: number;
-            subjectId: string;
-            teacherTrackId: string | null;
-            lastActivityAt: string | null;
-            units: components["schemas"]["UnitProgress"][];
-            lessons: components["schemas"]["LessonProgress"][];
-        };
-        ScopeProgressEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["ScopeProgress"];
-            error: null;
-        };
-        SentResult: {
-            sent: boolean;
-        };
-        SentResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SentResult"];
-            error: null;
-        };
-        SessionList: components["schemas"]["SessionSummary"][];
-        SessionListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SessionList"];
-            error: null;
-        };
-        /** @enum {string} */
-        SessionPlatform: "android" | "ios" | "web" | "admin";
-        SessionSummary: {
-            id: string;
-            platform: components["schemas"]["SessionPlatform"];
-            appVersion: string | null;
-            userAgent: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            lastSeenAt: string;
-            current: boolean;
-        };
-        SignedInResult: {
-            signedIn: boolean;
-        };
-        SignedInResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SignedInResult"];
-            error: null;
-        };
-        SignedOutResult: {
-            signedOut: boolean;
-        };
-        SignedOutResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SignedOutResult"];
-            error: null;
-        };
-        SrsCardState: {
-            /** @enum {string} */
-            state: "new" | "learning" | "review" | "relearning";
-            step: number;
-            /** Format: date-time */
-            dueAt: string;
-            intervalDays: number;
-            ease: number;
-            reps: number;
-            lapses: number;
-            lastReviewedAt: string | null;
-            flashcardId: string | null;
-            userCardId: string | null;
-            updatedAt: string;
-        };
-        SrsState: {
-            /** @enum {string} */
-            state: "new" | "learning" | "review" | "relearning";
-            step: number;
-            /** Format: date-time */
-            dueAt: string;
-            intervalDays: number;
-            ease: number;
-            reps: number;
-            lapses: number;
-            lastReviewedAt: string | null;
-        };
-        SrsStatesPage: {
-            items: components["schemas"]["SrsCardState"][];
-            nextCursor: string | null;
-        };
-        SrsStatesPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SrsStatesPage"];
-            error: null;
-        };
-        SrsSyncRequest: {
-            logs: components["schemas"]["ReviewLog"][];
-            states: components["schemas"]["SrsSyncState"][];
-        };
-        SrsSyncResult: {
-            acceptedLogs: number;
-            appliedStates: number;
-            pointsEarned: number;
-            states: components["schemas"]["SrsCardState"][];
-        };
-        SrsSyncResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SrsSyncResult"];
-            error: null;
-        };
-        SrsSyncState: {
-            /** @enum {string} */
-            state: "new" | "learning" | "review" | "relearning";
-            step: number;
-            /** Format: date-time */
-            dueAt: string;
-            intervalDays: number;
-            ease: number;
-            reps: number;
-            lapses: number;
-            lastReviewedAt: string | null;
-            /** Format: uuid */
-            flashcardId?: string;
-            /** Format: uuid */
-            userCardId?: string;
-        };
-        StartAttemptRequest: {
-            /** Format: uuid */
-            clientAttemptId: string;
-            /** @enum {string} */
-            source: "curated" | "random" | "mistakes";
-            /** @enum {string} */
-            mode: "practice" | "exam";
-            /** Format: uuid */
-            quizId?: string;
-            filters?: components["schemas"]["AttemptFilters"];
-        };
-        StatsOverview: {
-            totals: components["schemas"]["Accuracy"];
-            quizzesCompleted: number;
-            studyDays: number;
-            currentStreak: number;
-            averageTimeMs: number | null;
-            mistakes: {
-                active: number;
-                mastered: number;
-            };
-            subjects: components["schemas"]["SubjectAccuracy"][];
-            byType: components["schemas"]["TypeAccuracy"][];
-            weakestUnits: components["schemas"]["UnitAccuracy"][];
-            mostMissed: components["schemas"]["MissedQuestion"][];
-        };
-        StatsOverviewEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StatsOverview"];
-            error: null;
-        };
-        StatsTrend: {
-            weeks: components["schemas"]["TrendWeek"][];
-        };
-        StatsTrendEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StatsTrend"];
-            error: null;
-        };
-        StudentCard: {
-            id: string;
-            deckId: string;
-            sortOrder: number;
-            contentVersion: number;
-            front: components["schemas"]["CardImage"];
-            back: components["schemas"]["CardImage"] | null;
-        };
-        StudentDeck: {
-            id: string;
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            coverUrl: string | null;
-            cardCount: number;
-            isFree: boolean;
-            locked: boolean;
-            contentVersion: number;
-            sortOrder: number;
-        };
-        StudentDeckEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentDeck"];
-            error: null;
-        };
-        StudentDeckList: components["schemas"]["StudentDeck"][];
-        StudentDeckListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentDeckList"];
-            error: null;
-        };
-        StudentDiagram: {
-            id: string;
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            labelCount: number;
-            isFree: boolean;
-            locked: boolean;
-            sortOrder: number;
-        };
-        StudentDiagramList: {
-            items: components["schemas"]["StudentDiagram"][];
-            totalCount: number;
-            accessibleCount: number;
-            lockedCount: number;
-        };
-        StudentDiagramListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentDiagramList"];
-            error: null;
-        };
-        StudentNotification: {
-            id: string;
-            type: components["schemas"]["NotificationType"];
-            titleAr: string;
-            bodyAr: string;
-            action: components["schemas"]["BannerAction"];
-            actionTarget: string | null;
-            createdAt: string;
-            readAt: string | null;
-        };
-        StudentOption: {
-            id: string;
-            text: string;
-        };
-        StudentQuestion: {
-            id: string;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            categoryId: string | null;
-            sortOrder: number;
-            difficulty: ("easy" | "medium" | "hard") | null;
-            isFree: boolean;
-            locked: boolean;
-            questionText: string | null;
-            options: components["schemas"]["StudentOption"][] | null;
-        };
-        StudentQuestionCategory: {
-            id: string;
-            subjectId: string | null;
-            parentId: string | null;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            questionCount: number;
-            accessibleCount: number;
-        };
-        StudentQuestionCategoryList: {
-            items: components["schemas"]["StudentQuestionCategory"][];
-            uncategorized: {
-                questionCount: number;
-                accessibleCount: number;
-            };
-        };
-        StudentQuestionCategoryListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentQuestionCategoryList"];
-            error: null;
-        };
-        StudentQuestionEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentQuestion"];
-            error: null;
-        };
-        StudentQuestionPage: {
-            items: components["schemas"]["StudentQuestion"][];
-            nextCursor: string | null;
-            totalCount: number;
-            accessibleCount: number;
-        };
-        StudentQuestionPageEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentQuestionPage"];
-            error: null;
-        };
-        StudentQuiz: {
-            id: string;
-            subjectId: string;
-            teacherTrackId: string | null;
-            unitId: string | null;
-            lessonId: string | null;
-            titleAr: string;
-            description: string | null;
-            /** @enum {string} */
-            allowedModes: "practice" | "exam" | "both";
-            timeLimitSeconds: number | null;
-            passingScorePercent: number | null;
-            maxAttempts: number | null;
-            isMockExam: boolean;
-            allowOffline: boolean;
-            isFree: boolean;
-            sortOrder: number;
-            contentVersion: number;
-            totalCount: number;
-            accessibleCount: number;
-            lockedCount: number;
-            locked: boolean;
-            attemptsUsed: number;
-            bestScorePercent: number | null;
-            inProgressAttemptId: string | null;
-        };
-        StudentQuizEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentQuiz"];
-            error: null;
-        };
-        StudentQuizList: components["schemas"]["StudentQuiz"][];
-        StudentQuizListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["StudentQuizList"];
-            error: null;
-        };
-        Subject: {
-            id: string;
-            educationLevelId: string;
-            universityId: string | null;
-            facultyId: string | null;
-            academicYearId: string | null;
-            code: string;
-            nameAr: string;
-            description: string | null;
-            coverMediaId: string | null;
-            coverUrl: string | null;
-            sortOrder: number;
-            isActive: boolean;
-        };
-        SubjectAccuracy: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            subjectId: string;
-            subjectNameAr: string;
-            teacherTrackId: string | null;
-            trackTitleAr: string | null;
-        };
-        SubjectEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Subject"];
-            error: null;
-        };
-        SubjectList: components["schemas"]["Subject"][];
-        SubjectListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SubjectList"];
-            error: null;
-        };
-        SubjectOutline: {
-            subject: components["schemas"]["Subject"];
-            units: components["schemas"]["UnitWithLessons"][];
-            lessons: components["schemas"]["Lesson"][];
-            tracks: components["schemas"]["SubjectTrack"][];
-            access: components["schemas"]["ScopeAccess"];
-            questionCount: components["schemas"]["ContentCount"];
-            deckCount: components["schemas"]["ContentCount"];
-            quizCount: components["schemas"]["ContentCount"];
-        };
-        SubjectOutlineEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SubjectOutline"];
-            error: null;
-        };
-        SubjectStats: {
-            subjectId: string;
-            subjectNameAr: string;
-            totals: components["schemas"]["Accuracy"];
-            units: components["schemas"]["UnitBreakdown"][];
-            lessons: components["schemas"]["LessonAccuracy"][];
-            tracks: components["schemas"]["SubjectAccuracy"][];
-            byType: components["schemas"]["TypeAccuracy"][];
-        };
-        SubjectStatsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["SubjectStats"];
-            error: null;
-        };
-        SubjectTrack: {
-            id: string;
-            teacherId: string;
-            teacherNameAr: string;
-            teacherPhotoUrl: string | null;
-            titleAr: string;
-            description: string | null;
-            coverUrl: string | null;
-            hasAccess: boolean;
-        };
-        SubmitAnswer: {
-            /** Format: uuid */
-            questionId: string;
-            selectedOptionId?: string | null;
-            writtenAnswer?: string | null;
-            timeSpentMs?: number | null;
-            flagged?: boolean;
-        };
-        SubmitAttemptRequest: {
-            answers: components["schemas"]["SubmitAnswer"][];
-            timeSpentMs?: number;
-        };
-        SyncRejection: {
-            /** @enum {string} */
-            type: "deck" | "card";
-            id: string;
-            /** @enum {string} */
-            code: "QUOTA_EXCEEDED" | "VALIDATION_ERROR" | "CONTENT_LOCKED" | "NOT_FOUND";
-            reason: string;
-        };
-        Teacher: {
-            id: string;
-            nameAr: string;
-            slug: string;
-            photoUrl: string | null;
-            shortDescription: string | null;
-            followerCount: number;
-            isFollowing: boolean;
-        };
-        TeacherDetail: {
-            id: string;
-            nameAr: string;
-            slug: string;
-            photoUrl: string | null;
-            shortDescription: string | null;
-            followerCount: number;
-            isFollowing: boolean;
-            bio: string | null;
-        };
-        TeacherList: components["schemas"]["Teacher"][];
-        TeacherListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["TeacherList"];
-            error: null;
-        };
-        TeacherProfile: {
-            teacher: components["schemas"]["TeacherDetail"];
-            tracks: components["schemas"]["TeacherTrack"][];
-        };
-        TeacherProfileEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["TeacherProfile"];
-            error: null;
-        };
-        TeacherTrack: {
-            id: string;
-            teacherId: string;
-            teacherNameAr: string;
-            subjectId: string;
-            subjectNameAr: string;
-            educationLevelId: string;
-            titleAr: string;
-            slug: string;
-            description: string | null;
-            coverUrl: string | null;
-        };
-        Today: {
-            dueCards: number;
-            goal: number;
-            done: number;
-            goalMet: boolean;
-            streak: number;
-            week: boolean[];
-        };
-        TokenPair: {
-            accessToken: string;
-            /** Format: date-time */
-            accessTokenExpiresAt: string;
-            refreshToken: string;
-            /** Format: date-time */
-            refreshTokenExpiresAt: string;
-        };
-        TokenPairEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["TokenPair"];
-            error: null;
-        };
-        TotpCodeRequest: {
-            code: string;
-        };
-        TotpEnrollment: {
-            totpUri: string;
-            backupCodes: string[];
-        };
-        TotpEnrollmentEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["TotpEnrollment"];
-            error: null;
-        };
-        TrackDetail: {
-            track: components["schemas"]["TeacherTrack"];
-            teacher: components["schemas"]["Teacher"];
-            subject: components["schemas"]["Subject"];
-            access: components["schemas"]["ScopeAccess"];
-            questionCount: components["schemas"]["ContentCount"];
-            deckCount: components["schemas"]["ContentCount"];
-            quizCount: components["schemas"]["ContentCount"];
-        };
-        TrackDetailEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["TrackDetail"];
-            error: null;
-        };
-        TrendWeek: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            weekStart: string;
-        };
-        TypeAccuracy: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            /** @enum {string} */
-            type: "mcq" | "true_false" | "written";
-        };
-        Unit: {
-            id: string;
-            subjectId: string;
-            code: string;
-            titleAr: string;
-            sortOrder: number;
-        };
-        UnitAccuracy: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            unitId: string;
-            unitNameAr: string;
-            subjectId: string;
-            subjectNameAr: string;
-        };
-        UnitBreakdown: {
-            answered: number;
-            correct: number;
-            accuracyPercent: number | null;
-            unitId: string;
-            unitNameAr: string;
-            lessons: components["schemas"]["LessonAccuracy"][];
-        };
-        UnitEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Unit"];
-            error: null;
-        };
-        UnitList: components["schemas"]["Unit"][];
-        UnitListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UnitList"];
-            error: null;
-        };
-        UnitProgress: {
-            questionsAttempted: number;
-            questionsCorrect: number;
-            questionsTotal: number;
-            quizzesCompleted: number;
-            quizzesTotal: number;
-            flashcardsStudied: number;
-            flashcardsTotal: number;
-            completionPercent: number;
-            unitId: string;
-        };
-        UnitWithLessons: {
-            id: string;
-            subjectId: string;
-            code: string;
-            titleAr: string;
-            sortOrder: number;
-            lessons: components["schemas"]["Lesson"][];
-        };
-        UnitWithLessonsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UnitWithLessons"];
-            error: null;
-        };
-        University: {
-            id: string;
-            code: string;
-            nameAr: string;
-            sortOrder: number;
-            isActive: boolean;
-        };
-        UniversityEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["University"];
-            error: null;
-        };
-        UniversityList: components["schemas"]["University"][];
-        UniversityListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UniversityList"];
-            error: null;
-        };
-        UpdateAcademicYearRequest: {
-            code?: string;
-            nameAr?: string;
-            isActive?: boolean;
-        };
-        UpdateBannerRequest: {
-            titleAr?: string;
-            /** Format: uuid */
-            imageMediaId?: string;
-            action?: components["schemas"]["BannerAction"];
-            actionTarget?: string | null;
-            educationLevelId?: string | null;
-            startsAt?: string | null;
-            endsAt?: string | null;
-            isActive?: boolean;
-        };
-        UpdateCardRequest: {
-            /** Format: uuid */
-            frontMediaId?: string;
-            backMediaId?: string | null;
-            /** @enum {string} */
-            status?: "draft" | "published" | "archived";
-        };
-        UpdateCountdownRequest: {
-            /** Format: uuid */
-            educationLevelId?: string;
-            titleAr?: string;
-            /** Format: date */
-            examDate?: string;
-            isActive?: boolean;
-        };
-        UpdateDeckRequest: {
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr?: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-        };
-        UpdateDiagramRequest: {
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr?: string;
-            description?: string | null;
-            /** Format: uuid */
-            imageMediaId?: string;
-            labels?: components["schemas"]["DiagramLabel"][];
-        };
-        UpdateFacultyRequest: {
-            code?: string;
-            nameAr?: string;
-            isActive?: boolean;
-        };
-        UpdateLessonRequest: {
-            unitId?: string | null;
-            code?: string;
-            titleAr?: string;
-        };
-        UpdateLevelRequest: {
-            nameAr?: string;
-            sortOrder?: number;
-        };
-        UpdateLoyaltyRewardRequest: {
-            titleAr?: string;
-            description?: string | null;
-            costPoints?: number;
-            kind?: components["schemas"]["LoyaltyRewardKind"];
-            deckId?: string | null;
-            isActive?: boolean;
-            sortOrder?: number;
-        };
-        UpdateNotificationPreferences: {
-            learning?: boolean;
-            promotions?: boolean;
-            reminderTime?: string;
-            reviewReminder?: boolean;
-        };
-        UpdateProfileRequest: {
-            fullName?: string;
-            /** Format: uuid */
-            educationLevelId?: string;
-            universityId?: string | null;
-            facultyId?: string | null;
-            academicYearId?: string | null;
-            avatarMediaId?: string | null;
-        };
-        UpdatePromotionRequest: {
-            titleAr?: string;
-            /** Format: date-time */
-            startsAt?: string;
-            /** Format: date-time */
-            endsAt?: string;
-            isActive?: boolean;
-        };
-        UpdateQuestionCategoryRequest: {
-            parentId?: string | null;
-            code?: string;
-            nameAr?: string;
-            sortOrder?: number;
-        };
-        UpdateQuestionRequest: {
-            unitId?: string | null;
-            lessonId?: string | null;
-            categoryId?: string | null;
-            questionText?: string;
-            explanation?: string | null;
-            difficulty?: ("easy" | "medium" | "hard") | null;
-            options?: components["schemas"]["QuestionOption"][];
-            trueFalseAnswer?: boolean;
-            acceptedAnswers?: string[];
-        };
-        UpdateQuizRequest: {
-            unitId?: string | null;
-            lessonId?: string | null;
-            titleAr?: string;
-            description?: string | null;
-            /** @enum {string} */
-            allowedModes?: "practice" | "exam" | "both";
-            timeLimitSeconds?: number | null;
-            shuffleQuestions?: boolean;
-            shuffleOptions?: boolean;
-            passingScorePercent?: number | null;
-            maxAttempts?: number | null;
-            isMockExam?: boolean;
-            allowOffline?: boolean;
-        };
-        UpdateSubjectRequest: {
-            /** Format: uuid */
-            educationLevelId?: string;
-            universityId?: string | null;
-            facultyId?: string | null;
-            academicYearId?: string | null;
-            code?: string;
-            nameAr?: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-            isActive?: boolean;
-        };
-        UpdateTeacherRequest: {
-            nameAr?: string;
-            slug?: string;
-            shortDescription?: string | null;
-            bio?: string | null;
-            photoMediaId?: string | null;
-            isActive?: boolean;
-        };
-        UpdateTrackRequest: {
-            titleAr?: string;
-            slug?: string;
-            description?: string | null;
-            coverMediaId?: string | null;
-            isActive?: boolean;
-        };
-        UpdateUnitRequest: {
-            code?: string;
-            titleAr?: string;
-        };
-        UpdateUniversityRequest: {
-            code?: string;
-            nameAr?: string;
-            isActive?: boolean;
-        };
-        UserCard: {
-            id: string;
-            deckId: string;
-            kind: components["schemas"]["UserCardKind"];
-            officialFlashcardId: string | null;
-            locked: boolean;
-            front: components["schemas"]["UserCardFace"];
-            back: components["schemas"]["UserCardFace"];
-            sortOrder: number;
-            createdAt: string;
-            updatedAt: string;
-            deletedAt: string | null;
-        };
-        UserCardFace: {
-            text: string | null;
-            mediaId: string | null;
-            image: components["schemas"]["CardImage"] | null;
-        };
-        /** @enum {string} */
-        UserCardKind: "custom" | "official_ref";
-        UserCardWrite: {
-            /** Format: uuid */
-            id: string;
-            /** Format: uuid */
-            deckId: string;
-            kind: components["schemas"]["UserCardKind"];
-            frontText?: string | null;
-            backText?: string | null;
-            frontMediaId?: string | null;
-            backMediaId?: string | null;
-            officialFlashcardId?: string | null;
-            sortOrder: number;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-            deletedAt?: string | null;
-        };
-        UserContentChanges: {
-            decks: components["schemas"]["UserDeck"][];
-            cards: components["schemas"]["UserCard"][];
-            cursor: string;
-            hasMore: boolean;
-            urlsExpireAt: string;
-        };
-        UserContentChangesEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UserContentChanges"];
-            error: null;
-        };
-        UserContentSyncRequest: {
-            decks: components["schemas"]["UserDeckWrite"][];
-            cards: components["schemas"]["UserCardWrite"][];
-        };
-        UserContentSyncResult: {
-            appliedDecks: number;
-            appliedCards: number;
-            rejected: components["schemas"]["SyncRejection"][];
-        };
-        UserContentSyncResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UserContentSyncResult"];
-            error: null;
-        };
-        UserDeck: {
-            id: string;
-            name: string;
-            subjectId: string | null;
-            color: string | null;
-            templateKey: string | null;
-            sortOrder: number;
-            cardCount: number;
-            createdAt: string;
-            updatedAt: string;
-            deletedAt: string | null;
-        };
-        UserDeckCards: {
-            deck: components["schemas"]["UserDeck"];
-            cards: components["schemas"]["UserCard"][];
-            urlsExpireAt: string;
-        };
-        UserDeckCardsEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UserDeckCards"];
-            error: null;
-        };
-        UserDeckList: components["schemas"]["UserDeck"][];
-        UserDeckListEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["UserDeckList"];
-            error: null;
-        };
-        UserDeckWrite: {
-            /** Format: uuid */
-            id: string;
-            name: string;
-            subjectId?: string | null;
-            color?: string | null;
-            templateKey?: string | null;
-            sortOrder: number;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-            deletedAt?: string | null;
-        };
-        VerificationRequiredResult: {
-            verificationRequired: boolean;
-        };
-        VerificationRequiredResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["VerificationRequiredResult"];
-            error: null;
-        };
-        VerifiedResult: {
-            verified: boolean;
-        };
-        VerifiedResultEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["VerifiedResult"];
-            error: null;
-        };
-        VerifyEmailRequest: {
-            email: string;
-            otp: string;
-        };
-        WebLoginRequest: {
-            email: string;
-            password: string;
-        };
+  schemas: {
+    AcademicYear: {
+      id: string;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      isActive: boolean;
+      facultyId: string;
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    AcademicYearEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AcademicYear'];
+      error: null;
+    };
+    AcademicYearList: components['schemas']['AcademicYear'][];
+    AcademicYearListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AcademicYearList'];
+      error: null;
+    };
+    AccessScope: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId: string;
+      teacherTrackId: string | null;
+      subjectNameAr: string;
+      trackTitleAr: string | null;
+      teacherNameAr: string | null;
+      educationLevelId: string;
+    };
+    AccessSettings: {
+      allowTemporaryToPermanentUpgrade: boolean;
+      defaultFreeLessons: number;
+    };
+    AccessSettingsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AccessSettings'];
+      error: null;
+    };
+    Accuracy: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+    };
+    AdminAcceptedAnswer: {
+      id: string;
+      answerOriginal: string;
+      answerNormalized: string;
+      normalizationVersion: number;
+    };
+    AdminAccount: {
+      id: string;
+      email: string;
+      fullName: string;
+      /** @enum {string} */
+      status: 'active' | 'disabled';
+      twoFactorEnabled: boolean;
+      createdAt: string;
+      lastSeenAt: string | null;
+    };
+    AdminAccountEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminAccount'];
+      error: null;
+    };
+    AdminAccountList: components['schemas']['AdminAccount'][];
+    AdminAccountListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminAccountList'];
+      error: null;
+    };
+    AdminBanner: {
+      id: string;
+      titleAr: string;
+      imageMediaId: string;
+      imageUrl: string | null;
+      action: components['schemas']['BannerAction'];
+      actionTarget: string | null;
+      educationLevelId: string | null;
+      startsAt: string | null;
+      endsAt: string | null;
+      isActive: boolean;
+      sortOrder: number;
+      live: boolean;
+      updatedAt: string;
+    };
+    AdminBannerEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminBanner'];
+      error: null;
+    };
+    AdminBannerList: components['schemas']['AdminBanner'][];
+    AdminBannerListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminBannerList'];
+      error: null;
+    };
+    AdminCard: {
+      id: string;
+      deckId: string;
+      sortOrder: number;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      contentVersion: number;
+      front: components['schemas']['CardImage'];
+      back: components['schemas']['CardImage'] | null;
+    };
+    AdminCardEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCard'];
+      error: null;
+    };
+    AdminCardList: components['schemas']['AdminCard'][];
+    AdminCardListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCardList'];
+      error: null;
+    };
+    AdminCountdown: {
+      id: string;
+      educationLevelId: string;
+      titleAr: string;
+      examDate: string;
+      isActive: boolean;
+      daysLeft: number;
+    };
+    AdminCountdownEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCountdown'];
+      error: null;
+    };
+    AdminCountdownList: components['schemas']['AdminCountdown'][];
+    AdminCountdownListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCountdownList'];
+      error: null;
+    };
+    AdminCoupon: {
+      id: string;
+      batchId: string;
+      batchName: string;
+      codeLast4: string;
+      /** @enum {string} */
+      status: 'active' | 'redeemed' | 'revoked';
+      currentUses: number;
+      maxUses: number;
+      redeemedAt: string | null;
+      redeemedByUserId: string | null;
+      redeemedByEmail: string | null;
+    };
+    AdminCouponList: components['schemas']['AdminCoupon'][];
+    AdminCouponListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCouponList'];
+      error: null;
+    };
+    AdminCouponPage: {
+      items: components['schemas']['AdminCouponList'];
+      nextCursor: string | null;
+    };
+    AdminCouponPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminCouponPage'];
+      error: null;
+    };
+    AdminDeck: {
+      id: string;
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      coverMediaId: string | null;
+      coverUrl: string | null;
+      isFree: boolean;
+      /** @enum {string} */
+      freeSource: 'rule' | 'manual_override';
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      sortOrder: number;
+      contentVersion: number;
+      cardCount: number;
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminDeckEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminDeck'];
+      error: null;
+    };
+    AdminDeckList: components['schemas']['AdminDeck'][];
+    AdminDeckListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminDeckList'];
+      error: null;
+    };
+    AdminDiagram: {
+      id: string;
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      imageMediaId: string;
+      image: components['schemas']['CardImage'] | null;
+      isFree: boolean;
+      /** @enum {string} */
+      freeSource: 'rule' | 'manual_override';
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      sortOrder: number;
+      contentVersion: number;
+      labels: components['schemas']['AdminDiagramLabel'][];
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminDiagramEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminDiagram'];
+      error: null;
+    };
+    AdminDiagramLabel: {
+      id: string;
+      number: number;
+      x: number | null;
+      y: number | null;
+      answers: string[];
+      sortOrder: number;
+    };
+    AdminDiagramPage: {
+      items: components['schemas']['AdminDiagram'][];
+      nextCursor: string | null;
+      totalCount: number;
+    };
+    AdminDiagramPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminDiagramPage'];
+      error: null;
+    };
+    AdminEntitlement: {
+      id: string;
+      scope: components['schemas']['AccessScope'];
+      /** @enum {string} */
+      source: 'coupon' | 'admin_grant' | 'promotion' | 'future_purchase';
+      startsAt: string;
+      expiresAt: string | null;
+      isPermanent: boolean;
+      /** @enum {string} */
+      state: 'active' | 'expired' | 'revoked';
+      userId: string;
+      /** @enum {string} */
+      status: 'active' | 'revoked' | 'expired' | 'superseded';
+      couponId: string | null;
+      couponLast4: string | null;
+      grantedByAdminId: string | null;
+      revokedAt: string | null;
+      revokeReason: string | null;
+      createdAt: string;
+    };
+    AdminEntitlementEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminEntitlement'];
+      error: null;
+    };
+    AdminEntitlementList: components['schemas']['AdminEntitlement'][];
+    AdminLoginRequest: {
+      email: string;
+      password: string;
+    };
+    AdminLoginResult: {
+      /** @enum {string} */
+      next: 'totp' | 'enroll' | 'done';
+    };
+    AdminLoginResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminLoginResult'];
+      error: null;
+    };
+    AdminLoyaltyRedemption: {
+      id: string;
+      rewardId: string;
+      titleAr: string;
+      kind: components['schemas']['LoyaltyRewardKind'];
+      costPoints: number;
+      deckId: string | null;
+      status: components['schemas']['LoyaltyRedemptionStatus'];
+      note: string | null;
+      createdAt: string;
+      handledAt: string | null;
+      userId: string;
+      studentEmail: string | null;
+      studentName: string | null;
+      handledByAdminId: string | null;
+    };
+    AdminLoyaltyRedemptionPage: {
+      items: components['schemas']['AdminLoyaltyRedemption'][];
+      nextCursor: string | null;
+    };
+    AdminLoyaltyRedemptionPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminLoyaltyRedemptionPage'];
+      error: null;
+    };
+    AdminLoyaltyReward: {
+      id: string;
+      titleAr: string;
+      description: string | null;
+      costPoints: number;
+      kind: components['schemas']['LoyaltyRewardKind'];
+      deckId: string | null;
+      deckTitleAr: string | null;
+      isActive: boolean;
+      sortOrder: number;
+      redemptionCount: number;
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminLoyaltyRewardEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminLoyaltyReward'];
+      error: null;
+    };
+    AdminLoyaltyRewardList: components['schemas']['AdminLoyaltyReward'][];
+    AdminLoyaltyRewardListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminLoyaltyRewardList'];
+      error: null;
+    };
+    AdminNotification: {
+      id: string;
+      type: components['schemas']['NotificationType'];
+      titleAr: string;
+      bodyAr: string;
+      action: components['schemas']['BannerAction'];
+      actionTarget: string | null;
+      targetType: components['schemas']['NotificationTargetType'];
+      target: components['schemas']['NotificationTarget'];
+      /** @enum {string} */
+      status: 'queued' | 'sending' | 'sent' | 'failed';
+      recipientCount: number;
+      pushCount: number;
+      pushFailures: number;
+      readCount: number;
+      createdAt: string;
+      sentAt: string | null;
+    };
+    AdminNotificationEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminNotification'];
+      error: null;
+    };
+    AdminNotificationPage: {
+      items: components['schemas']['AdminNotification'][];
+      nextCursor: string | null;
+    };
+    AdminNotificationPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminNotificationPage'];
+      error: null;
+    };
+    AdminQuestion: {
+      id: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      categoryId: string | null;
+      categoryNameAr: string | null;
+      questionText: string;
+      explanation: string | null;
+      difficulty: ('easy' | 'medium' | 'hard') | null;
+      isFree: boolean;
+      /** @enum {string} */
+      freeSource: 'rule' | 'manual_override';
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      sortOrder: number;
+      contentVersion: number;
+      options: components['schemas']['AdminQuestionOption'][];
+      acceptedAnswers: components['schemas']['AdminAcceptedAnswer'][];
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminQuestionCategory: {
+      id: string;
+      subjectId: string | null;
+      subjectNameAr: string | null;
+      parentId: string | null;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      questionCount: number;
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminQuestionCategoryEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuestionCategory'];
+      error: null;
+    };
+    AdminQuestionCategoryList: components['schemas']['AdminQuestionCategory'][];
+    AdminQuestionCategoryListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuestionCategoryList'];
+      error: null;
+    };
+    AdminQuestionEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuestion'];
+      error: null;
+    };
+    AdminQuestionOption: {
+      id: string;
+      text: string;
+      isCorrect: boolean;
+      sortOrder: number;
+    };
+    AdminQuestionPage: {
+      items: components['schemas']['AdminQuestion'][];
+      nextCursor: string | null;
+      totalCount: number;
+    };
+    AdminQuestionPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuestionPage'];
+      error: null;
+    };
+    AdminQuiz: {
+      id: string;
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      /** @enum {string} */
+      allowedModes: 'practice' | 'exam' | 'both';
+      timeLimitSeconds: number | null;
+      shuffleQuestions: boolean;
+      shuffleOptions: boolean;
+      passingScorePercent: number | null;
+      maxAttempts: number | null;
+      isMockExam: boolean;
+      allowOffline: boolean;
+      isFree: boolean;
+      /** @enum {string} */
+      freeSource: 'rule' | 'manual_override';
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      sortOrder: number;
+      contentVersion: number;
+      questionCount: number;
+      createdAt: string;
+      updatedAt: string;
+    };
+    AdminQuizDetail: {
+      quiz: components['schemas']['AdminQuiz'];
+      questions: components['schemas']['AdminQuizQuestion'][];
+    };
+    AdminQuizDetailEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuizDetail'];
+      error: null;
+    };
+    AdminQuizList: components['schemas']['AdminQuiz'][];
+    AdminQuizListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminQuizList'];
+      error: null;
+    };
+    AdminQuizQuestion: {
+      id: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      questionText: string;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      isFree: boolean;
+      unitId: string | null;
+      lessonId: string | null;
+      deleted: boolean;
+    };
+    AdminReport: {
+      id: string;
+      itemType: components['schemas']['ReportItemType'];
+      itemId: string;
+      reason: components['schemas']['ReportReason'];
+      note: string | null;
+      status: components['schemas']['ReportStatus'];
+      createdAt: string;
+      resolvedAt: string | null;
+      studentId: string;
+      studentName: string;
+      studentEmail: string;
+      resolutionNote: string | null;
+      resolvedByAdminId: string | null;
+      itemTitleAr: string | null;
+      subjectId: string | null;
+      subjectNameAr: string | null;
+      deckId: string | null;
+      openReportsOnItem: number;
+    };
+    AdminReportEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminReport'];
+      error: null;
+    };
+    AdminReportPage: {
+      items: components['schemas']['AdminReport'][];
+      nextCursor: string | null;
+    };
+    AdminReportPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminReportPage'];
+      error: null;
+    };
+    AdminSearchHit: {
+      type: components['schemas']['AdminSearchHitType'];
+      id: string;
+      title: string;
+      subtitle: string | null;
+      parentId: string | null;
+    };
+    /** @enum {string} */
+    AdminSearchHitType:
+      'admin' | 'student' | 'teacher' | 'track' | 'subject' | 'question' | 'coupon' | 'batch';
+    AdminSearchResult: {
+      items: components['schemas']['AdminSearchHit'][];
+    };
+    AdminSearchResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminSearchResult'];
+      error: null;
+    };
+    AdminStudent: {
+      id: string;
+      email: string;
+      fullName: string | null;
+      educationLevelId: string | null;
+      emailVerified: boolean;
+      /** @enum {string} */
+      status: 'active' | 'disabled' | 'deleted';
+      createdAt: string;
+      activeEntitlementCount: number;
+    };
+    AdminStudentDetail: {
+      student: components['schemas']['AdminStudent'];
+      entitlements: components['schemas']['AdminEntitlementList'];
+    };
+    AdminStudentDetailEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminStudentDetail'];
+      error: null;
+    };
+    AdminStudentList: components['schemas']['AdminStudent'][];
+    AdminStudentLoyalty: {
+      userId: string;
+      balance: number;
+      earnedToday: number;
+      ledger: components['schemas']['LoyaltyLedgerEntry'][];
+      redemptions: components['schemas']['LoyaltyRedemption'][];
+      unlockedDeckIds: string[];
+    };
+    AdminStudentLoyaltyEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminStudentLoyalty'];
+      error: null;
+    };
+    AdminStudentPage: {
+      items: components['schemas']['AdminStudentList'];
+      nextCursor: string | null;
+    };
+    AdminStudentPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminStudentPage'];
+      error: null;
+    };
+    AdminTeacher: {
+      id: string;
+      nameAr: string;
+      slug: string;
+      photoMediaId: string | null;
+      photoUrl: string | null;
+      shortDescription: string | null;
+      bio: string | null;
+      isActive: boolean;
+      sortOrder: number;
+      followerCount: number;
+      trackCount: number;
+    };
+    AdminTeacherEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminTeacher'];
+      error: null;
+    };
+    AdminTeacherList: components['schemas']['AdminTeacher'][];
+    AdminTeacherListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminTeacherList'];
+      error: null;
+    };
+    AdminTrack: {
+      id: string;
+      teacherId: string;
+      subjectId: string;
+      subjectNameAr: string;
+      educationLevelId: string;
+      titleAr: string;
+      slug: string;
+      description: string | null;
+      coverMediaId: string | null;
+      coverUrl: string | null;
+      isActive: boolean;
+      sortOrder: number;
+    };
+    AdminTrackEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminTrack'];
+      error: null;
+    };
+    AdminTrackList: components['schemas']['AdminTrack'][];
+    AdminTrackListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AdminTrackList'];
+      error: null;
+    };
+    Attempt: {
+      attempt: components['schemas']['AttemptSummary'];
+      questions: components['schemas']['AttemptQuestion'][];
+      serverTime: string;
+    };
+    AttemptEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Attempt'];
+      error: null;
+    };
+    AttemptFilters: {
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonId?: string | null;
+      lessonIds?: string[];
+      categoryIds?: string[];
+      types?: ('mcq' | 'true_false' | 'written')[];
+      count?: number;
+      allQuestions?: boolean;
+      questionIds?: string[];
+    };
+    AttemptOption: {
+      id: string;
+      text: string;
+      isCorrect: boolean | null;
+    };
+    AttemptQuestion: {
+      questionId: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      unitId: string | null;
+      lessonId: string | null;
+      questionText: string;
+      options: components['schemas']['AttemptOption'][];
+      selectedOptionId: string | null;
+      writtenAnswer: string | null;
+      flagged: boolean;
+      markedCorrectByStudent: boolean;
+      answeredAt: string | null;
+      timeSpentMs: number | null;
+      result: components['schemas']['CheckResult'] | null;
+    };
+    /** @enum {string} */
+    AttemptStatus: 'in_progress' | 'submitted' | 'abandoned';
+    AttemptSummary: {
+      id: string;
+      clientAttemptId: string;
+      quizId: string | null;
+      /** @enum {string} */
+      source: 'curated' | 'random' | 'mistakes';
+      /** @enum {string} */
+      mode: 'practice' | 'exam';
+      titleAr: string;
+      subjectId: string | null;
+      teacherTrackId: string | null;
+      filters: components['schemas']['AttemptFilters'] | null;
+      status: components['schemas']['AttemptStatus'];
+      startedAt: string;
+      deadlineAt: string | null;
+      submittedAt: string | null;
+      submittedLate: boolean;
+      totalCount: number;
+      answeredCount: number;
+      correctCount: number | null;
+      wrongCount: number | null;
+      skippedCount: number | null;
+      scorePercent: number | null;
+      passingScorePercent: number | null;
+      passed: boolean | null;
+      timeSpentMs: number | null;
+    };
+    AttemptSummaryPage: {
+      items: components['schemas']['AttemptSummary'][];
+      nextCursor: string | null;
+    };
+    AttemptSummaryPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AttemptSummaryPage'];
+      error: null;
+    };
+    AuditLogEntry: {
+      id: string;
+      actorAdminId: string | null;
+      actorName: string | null;
+      actorEmail: string | null;
+      action: string;
+      resourceType: string;
+      resourceId: string | null;
+      metadata: {
+        [key: string]: unknown;
+      };
+      createdAt: string;
+    };
+    AuditLogPage: {
+      items: components['schemas']['AuditLogEntry'][];
+      nextCursor: string | null;
+    };
+    AuditLogPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['AuditLogPage'];
+      error: null;
+    };
+    BackupCodeRequest: {
+      code: string;
+    };
+    /** @enum {string} */
+    BannerAction:
+      'subject' | 'teacher' | 'teacher_track' | 'quiz' | 'deck' | 'internal_route' | 'external_url' | 'none';
+    BannerReorderRequest: {
+      ids: string[];
+    };
+    Bookmark: {
+      id: string;
+      itemType: components['schemas']['BookmarkItemType'];
+      itemId: string;
+      createdAt: string;
+      locked: boolean;
+      available: boolean;
+      titleAr: string | null;
+      subjectId: string | null;
+      subjectNameAr: string | null;
+      question: components['schemas']['StudentQuestion'] | null;
+      deck: components['schemas']['StudentDeck'] | null;
+      card: components['schemas']['StudentCard'] | null;
+      userCard: components['schemas']['UserCard'] | null;
+      group: components['schemas']['BookmarkGroup'] | null;
+    };
+    BookmarkEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Bookmark'];
+      error: null;
+    };
+    BookmarkGroup: {
+      subjectId: string | null;
+      subjectNameAr: string | null;
+      unitId: string | null;
+      unitTitleAr: string | null;
+      lessonId: string | null;
+      lessonTitleAr: string | null;
+      deckId: string | null;
+      deckTitle: string | null;
+      ownDeck: boolean;
+    };
+    /** @enum {string} */
+    BookmarkItemType: 'question' | 'flashcard' | 'user_card' | 'deck';
+    BookmarkKey: {
+      itemType: components['schemas']['BookmarkItemType'];
+      itemId: string;
+    };
+    BookmarkKeyList: components['schemas']['BookmarkKey'][];
+    BookmarkKeyListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['BookmarkKeyList'];
+      error: null;
+    };
+    BookmarkList: {
+      items: components['schemas']['Bookmark'][];
+      nextCursor: string | null;
+      urlsExpireAt: string;
+    };
+    BookmarkListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['BookmarkList'];
+      error: null;
+    };
+    BookmarkRequest: {
+      itemType: components['schemas']['BookmarkItemType'];
+      /** Format: uuid */
+      itemId: string;
+    };
+    BulkCardsRequest: {
+      cards: {
+        /** Format: uuid */
+        frontMediaId: string;
+        backMediaId?: string | null;
+      }[];
+    };
+    CardImage: {
+      mediaId: string;
+      cacheKey: string;
+      fullUrl: string;
+      thumbUrl: string;
+      width: number | null;
+      height: number | null;
+    };
+    CatalogSubject: {
+      id: string;
+      educationLevelId: string;
+      universityId: string | null;
+      facultyId: string | null;
+      academicYearId: string | null;
+      code: string;
+      nameAr: string;
+      description: string | null;
+      coverMediaId: string | null;
+      coverUrl: string | null;
+      sortOrder: number;
+      isActive: boolean;
+      hasAccess: boolean;
+    };
+    CatalogSubjectList: components['schemas']['CatalogSubject'][];
+    CatalogSubjectListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CatalogSubjectList'];
+      error: null;
+    };
+    CheckAnswerRequest: {
+      /** Format: uuid */
+      selectedOptionId?: string;
+      writtenAnswer?: string;
+    };
+    CheckAttemptAnswerRequest: {
+      selectedOptionId?: string | null;
+      writtenAnswer?: string | null;
+      timeSpentMs?: number | null;
+    };
+    CheckDiagramRequest: {
+      answers: {
+        number: number;
+        answer: string;
+      }[];
+    };
+    CheckResult: {
+      isCorrect: boolean;
+      correctOptionId: string | null;
+      correctAnswer: string | null;
+      explanation: string | null;
+    };
+    CheckResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CheckResult'];
+      error: null;
+    };
+    ConfirmImportRequest: {
+      /** @default false */
+      publish: boolean;
+    };
+    ContentCount: {
+      total: number;
+      free: number;
+    };
+    CouponBatch: {
+      id: string;
+      name: string;
+      distributorName: string | null;
+      notes: string | null;
+      scope: components['schemas']['AccessScope'];
+      quantity: number;
+      generatedCount: number;
+      redeemedCount: number;
+      validFrom: string | null;
+      expiresAt: string | null;
+      accessDurationDays: number | null;
+      accessExpiresAt: string | null;
+      permanentAccess: boolean;
+      /** @enum {string} */
+      status: 'active' | 'revoked';
+      createdAt: string;
+      revokedAt: string | null;
+    };
+    CouponBatchEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CouponBatch'];
+      error: null;
+    };
+    CouponBatchList: components['schemas']['CouponBatch'][];
+    CouponBatchListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CouponBatchList'];
+      error: null;
+    };
+    CouponFailureReport: {
+      since: string;
+      users: {
+        userId: string;
+        email: string | null;
+        failures: number;
+        lastAt: string;
+      }[];
+      ips: {
+        ipHash: string;
+        failures: number;
+        lastAt: string;
+      }[];
+    };
+    CouponFailureReportEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CouponFailureReport'];
+      error: null;
+    };
+    CreateAcademicYearRequest: {
+      code: string;
+      nameAr: string;
+      isActive?: boolean;
+      /** Format: uuid */
+      facultyId: string;
+    };
+    CreateAdminRequest: {
+      email: string;
+      fullName: string;
+      password: string;
+    };
+    CreateBannerRequest: {
+      titleAr: string;
+      /** Format: uuid */
+      imageMediaId: string;
+      /** @default none */
+      action: components['schemas']['BannerAction'];
+      actionTarget?: string | null;
+      educationLevelId?: string | null;
+      startsAt?: string | null;
+      endsAt?: string | null;
+      isActive?: boolean;
+    };
+    CreateCardRequest: {
+      /** Format: uuid */
+      frontMediaId: string;
+      backMediaId?: string | null;
+    };
+    CreateCountdownRequest: {
+      /** Format: uuid */
+      educationLevelId: string;
+      titleAr: string;
+      /** Format: date */
+      examDate: string;
+      isActive?: boolean;
+    };
+    CreateCouponBatchRequest: {
+      name: string;
+      distributorName?: string | null;
+      notes?: string | null;
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      quantity: number;
+      validFrom?: string | null;
+      expiresOn?: string | null;
+      permanentAccess?: boolean;
+      accessDurationDays?: number | null;
+      accessExpiresOn?: string | null;
+    };
+    CreateDeckRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+    };
+    CreateDiagramRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr: string;
+      description?: string | null;
+      /** Format: uuid */
+      imageMediaId: string;
+      labels: components['schemas']['DiagramLabel'][];
+      publish?: boolean;
+    };
+    CreateFacultyRequest: {
+      code: string;
+      nameAr: string;
+      isActive?: boolean;
+      /** Format: uuid */
+      universityId: string;
+    };
+    CreateImportRequest: {
+      kind: components['schemas']['ImportKind'];
+      format: components['schemas']['ImportFormat'];
+      fileName: string;
+      contentBase64: string;
+    };
+    CreateLessonRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      unitId?: string | null;
+      code: string;
+      titleAr: string;
+    };
+    CreateLoyaltyRewardRequest: {
+      titleAr: string;
+      description?: string | null;
+      costPoints: number;
+      kind: components['schemas']['LoyaltyRewardKind'];
+      deckId?: string | null;
+      isActive?: boolean;
+      sortOrder?: number;
+    };
+    CreateNotificationRequest: {
+      /** @enum {string} */
+      type: 'new_content' | 'teacher_update' | 'study_reminder' | 'announcement' | 'promotion';
+      titleAr: string;
+      bodyAr: string;
+      /** @default none */
+      action: components['schemas']['BannerAction'];
+      actionTarget?: string | null;
+      targetType: components['schemas']['NotificationTargetType'];
+      /** @default {} */
+      target: components['schemas']['NotificationTarget'];
+    };
+    CreatePromotionRequest: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      titleAr: string;
+      /** Format: date-time */
+      startsAt: string;
+      /** Format: date-time */
+      endsAt: string;
+      isActive?: boolean;
+    };
+    CreateQuestionCategoryRequest: {
+      subjectId?: string | null;
+      parentId?: string | null;
+      code: string;
+      nameAr: string;
+      sortOrder?: number;
+    };
+    CreateQuestionRequest: {
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      /** Format: uuid */
+      subjectId: string;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonId?: string | null;
+      categoryId?: string | null;
+      questionText: string;
+      explanation?: string | null;
+      difficulty?: ('easy' | 'medium' | 'hard') | null;
+      options?: components['schemas']['QuestionOption'][];
+      trueFalseAnswer?: boolean;
+      acceptedAnswers?: string[];
+      publish?: boolean;
+    };
+    CreateQuizRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr: string;
+      description?: string | null;
+      /** @enum {string} */
+      allowedModes?: 'practice' | 'exam' | 'both';
+      timeLimitSeconds?: number | null;
+      shuffleQuestions?: boolean;
+      shuffleOptions?: boolean;
+      passingScorePercent?: number | null;
+      maxAttempts?: number | null;
+      isMockExam?: boolean;
+      allowOffline?: boolean;
+      questionIds?: string[];
+    };
+    CreateReportRequest: {
+      itemType: components['schemas']['ReportItemType'];
+      /** Format: uuid */
+      itemId: string;
+      reason: components['schemas']['ReportReason'];
+      note?: string | null;
+    };
+    CreateSubjectRequest: {
+      /** Format: uuid */
+      educationLevelId: string;
+      universityId?: string | null;
+      facultyId?: string | null;
+      academicYearId?: string | null;
+      code: string;
+      nameAr: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+      isActive?: boolean;
+    };
+    CreateTeacherRequest: {
+      nameAr: string;
+      slug: string;
+      shortDescription?: string | null;
+      bio?: string | null;
+      photoMediaId?: string | null;
+      isActive?: boolean;
+    };
+    CreateTrackRequest: {
+      /** Format: uuid */
+      teacherId: string;
+      /** Format: uuid */
+      subjectId: string;
+      titleAr: string;
+      slug: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+      isActive?: boolean;
+    };
+    CreateUnitRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      code: string;
+      titleAr: string;
+    };
+    CreateUniversityRequest: {
+      code: string;
+      nameAr: string;
+      isActive?: boolean;
+    };
+    CreateUploadRequest: {
+      kind: components['schemas']['MediaKind'];
+      contentType: string;
+      size: number;
+    };
+    CreateUploadResult: {
+      /** Format: uuid */
+      id: string;
+      uploadUrl: string;
+      /** @constant */
+      method: 'PUT';
+      headers: {
+        [key: string]: string;
+      };
+      /** Format: date-time */
+      expiresAt: string;
+    };
+    CreateUploadResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['CreateUploadResult'];
+      error: null;
+    };
+    DayCount: {
+      date: string;
+      count: number;
+    };
+    DeckCards: {
+      deck: components['schemas']['StudentDeck'];
+      cards: components['schemas']['StudentCard'][];
+      previewOnly: boolean;
+      previewLimit: number | null;
+      urlsExpireAt: string;
+    };
+    DeckCardsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DeckCards'];
+      error: null;
+    };
+    DeletedResult: {
+      deleted: boolean;
+    };
+    DeletedResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DeletedResult'];
+      error: null;
+    };
+    DiagramCheckResult: {
+      diagramId: string;
+      correctCount: number;
+      totalCount: number;
+      labels: components['schemas']['DiagramLabelResult'][];
+    };
+    DiagramCheckResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DiagramCheckResult'];
+      error: null;
+    };
+    DiagramImportPreview: {
+      ref: string;
+      titleAr: string;
+      subjectCode: string;
+      unitCode: string | null;
+      lessonCode: string | null;
+      teacherTrackCode: string | null;
+      imageFile: string;
+      labels: {
+        number: number;
+        answers: string[];
+      }[];
+    };
+    DiagramImportRequest: {
+      format: components['schemas']['ImportFormat'];
+      fileName: string;
+      contentBase64: string;
+      images?: {
+        [key: string]: string;
+      };
+      dryRun: boolean;
+      publish?: boolean;
+    };
+    DiagramImportResult: {
+      dryRun: boolean;
+      totalRows: number;
+      diagrams: components['schemas']['DiagramImportPreview'][];
+      requiredImages: string[];
+      missingImages: string[];
+      errors: components['schemas']['ImportError'][];
+      createdIds: string[];
+    };
+    DiagramImportResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DiagramImportResult'];
+      error: null;
+    };
+    DiagramLabel: {
+      number: number;
+      x?: number | null;
+      y?: number | null;
+      answers: string[];
+    };
+    DiagramLabelResult: {
+      labelId: string;
+      number: number;
+      answer: string | null;
+      isCorrect: boolean;
+      acceptedAnswers: string[];
+    };
+    DiagramPractice: {
+      diagrams: components['schemas']['PracticeDiagram'][];
+      availableCount: number;
+      lockedCount: number;
+      urlsExpireAt: string;
+    };
+    DiagramPracticeEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DiagramPractice'];
+      error: null;
+    };
+    DiagramPracticeRequest: {
+      /** Format: uuid */
+      subjectId: string;
+      teacherTrackId?: string | null;
+      unitId?: string | null;
+      lessonIds?: string[];
+      count: number;
+    };
+    DueCard: {
+      card: components['schemas']['StudentCard'];
+      deckTitleAr: string;
+      subjectId: string;
+      subjectNameAr: string;
+      state: components['schemas']['SrsCardState'];
+    };
+    DueCards: {
+      cards: components['schemas']['DueCard'][];
+      userCards: components['schemas']['DueUserCard'][];
+      urlsExpireAt: string;
+    };
+    DueCardsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['DueCards'];
+      error: null;
+    };
+    DueUserCard: {
+      card: components['schemas']['UserCard'];
+      deckName: string;
+      state: components['schemas']['SrsCardState'];
+    };
+    EducationLevel: {
+      id: string;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      isCollege: boolean;
+    };
+    EducationLevelEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['EducationLevel'];
+      error: null;
+    };
+    EducationLevelList: components['schemas']['EducationLevel'][];
+    EducationLevelListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['EducationLevelList'];
+      error: null;
+    };
+    EnrolledResult: {
+      enrolled: boolean;
+    };
+    EnrolledResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['EnrolledResult'];
+      error: null;
+    };
+    ExamCountdown: {
+      titleAr: string;
+      examDate: string;
+      daysLeft: number;
+    };
+    ExtendEntitlementRequest: {
+      makePermanent?: boolean;
+      expiresOn?: string | null;
+    };
+    Faculty: {
+      id: string;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      isActive: boolean;
+      universityId: string;
+    };
+    FacultyEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Faculty'];
+      error: null;
+    };
+    FacultyList: components['schemas']['Faculty'][];
+    FacultyListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FacultyList'];
+      error: null;
+    };
+    FetchedImage: {
+      /** @enum {string} */
+      contentType: 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif';
+      contentBase64: string;
+      size: number;
+    };
+    FetchedImageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FetchedImage'];
+      error: null;
+    };
+    FlashcardImportCard: {
+      rowNumber: number;
+      /** Format: uuid */
+      frontMediaId: string;
+      backMediaId: string | null;
+    };
+    FlashcardImportDeck: {
+      ref: string;
+      titleAr: string;
+      subjectCode: string | null;
+      unitCode: string | null;
+      lessonCode: string | null;
+      teacherTrackCode: string | null;
+      existingDeckId: string | null;
+      rowCount: number;
+    };
+    FlashcardImportFace: {
+      text: string | null;
+      image: string | null;
+      imageSource: ('file' | 'url') | null;
+      imageUrl: string | null;
+    };
+    FlashcardImportRequest: {
+      format: components['schemas']['ImportFormat'];
+      fileName: string;
+      contentBase64: string;
+      /** Format: uuid */
+      deckId?: string;
+      dryRun: boolean;
+      publish?: boolean;
+      cards?: components['schemas']['FlashcardImportCard'][];
+    };
+    FlashcardImportResult: {
+      dryRun: boolean;
+      totalRows: number;
+      decks: components['schemas']['FlashcardImportDeck'][];
+      rows: components['schemas']['FlashcardImportRow'][];
+      requiredImages: string[];
+      errors: components['schemas']['ImportError'][];
+      createdDeckIds: string[];
+      createdCardIds: string[];
+      skippedRows: number[];
+    };
+    FlashcardImportResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FlashcardImportResult'];
+      error: null;
+    };
+    FlashcardImportRow: {
+      rowNumber: number;
+      deckRef: string;
+      position: number;
+      front: components['schemas']['FlashcardImportFace'];
+      back: components['schemas']['FlashcardImportFace'] | null;
+      alreadyImported: boolean;
+    };
+    FlashcardStats: {
+      dueToday: number;
+      forecast: components['schemas']['DayCount'][];
+      reviewsPerDay: components['schemas']['DayCount'][];
+      retentionPercent: number | null;
+      byState: {
+        new: number;
+        learning: number;
+        review: number;
+        relearning: number;
+      };
+    };
+    FlashcardStatsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FlashcardStats'];
+      error: null;
+    };
+    FollowResult: {
+      following: boolean;
+      followerCount: number;
+    };
+    FollowResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FollowResult'];
+      error: null;
+    };
+    ForgotPasswordRequest: {
+      email: string;
+    };
+    FreeRule: {
+      id: string;
+      scope: components['schemas']['AccessScope'];
+      /** @enum {string} */
+      contentKind: 'questions' | 'flashcard_decks' | 'quizzes' | 'all' | 'diagrams';
+      /** @enum {string} */
+      ruleType: 'manual' | 'first_n_items' | 'first_n_lessons' | 'first_unit' | 'percentage';
+      ruleValue: number | null;
+      updatedAt: string;
+    };
+    FreeRuleEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FreeRule'];
+      error: null;
+    };
+    FreeRuleList: components['schemas']['FreeRule'][];
+    FreeRuleListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FreeRuleList'];
+      error: null;
+    };
+    FreeRulePreview: {
+      freeCount: number;
+      paidCount: number;
+      byKind: {
+        /** @enum {string} */
+        contentKind: 'questions' | 'flashcard_decks' | 'quizzes' | 'all' | 'diagrams';
+        freeCount: number;
+        paidCount: number;
+      }[];
+    };
+    FreeRulePreviewEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['FreeRulePreview'];
+      error: null;
+    };
+    FreeRuleRequest: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      /** @enum {string} */
+      contentKind: 'questions' | 'flashcard_decks' | 'quizzes' | 'all' | 'diagrams';
+      /** @enum {string} */
+      ruleType: 'manual' | 'first_n_items' | 'first_n_lessons' | 'first_unit' | 'percentage';
+      ruleValue?: number | null;
+    };
+    FreeSubject: {
+      subjectId: string;
+      nameAr: string;
+      freeCount: number;
+      coverUrl: string | null;
+    };
+    GoalSettings: {
+      dailyGoal: number;
+    };
+    GoalSettingsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['GoalSettings'];
+      error: null;
+    };
+    GrantEntitlementRequest: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      permanentAccess?: boolean;
+      accessDurationDays?: number | null;
+      accessExpiresOn?: string | null;
+    };
+    Home: {
+      greetingName: string;
+      unreadNotifications: number;
+      countdown: components['schemas']['ExamCountdown'] | null;
+      banners: components['schemas']['HomeBanner'][];
+      today: components['schemas']['Today'];
+      resume: components['schemas']['ResumeItem'][];
+      myAccess: components['schemas']['MyEntitlement'][];
+      freeSubjects: components['schemas']['FreeSubject'][];
+      followedTeachers: components['schemas']['Teacher'][];
+      activeMistakes: number;
+    };
+    HomeBanner: {
+      id: string;
+      titleAr: string;
+      imageUrl: string;
+      width: number | null;
+      height: number | null;
+      action: components['schemas']['BannerAction'];
+      actionTarget: string | null;
+    };
+    HomeEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Home'];
+      error: null;
+    };
+    ImageFetchRequest: {
+      url: string;
+    };
+    ImageFromUrlRequest: {
+      url: string;
+      /** @default flashcard */
+      kind: components['schemas']['MediaKind'];
+    };
+    ImportError: {
+      rowNumber: number;
+      field: string | null;
+      message: string;
+    };
+    /** @enum {string} */
+    ImportFormat: 'csv' | 'xlsx';
+    ImportJob: {
+      id: string;
+      kind: components['schemas']['ImportKind'];
+      format: components['schemas']['ImportFormat'];
+      fileName: string;
+      status: components['schemas']['ImportStatus'];
+      totalRows: number;
+      validRows: number;
+      errorCount: number;
+      failureReason: string | null;
+      errors: components['schemas']['ImportError'][];
+      preview: components['schemas']['ImportPreviewRow'][];
+      summary: {
+        created: number;
+        published: boolean;
+        scopes: number;
+      } | null;
+      createdAt: string;
+      completedAt: string | null;
+    };
+    ImportJobEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ImportJob'];
+      error: null;
+    };
+    ImportJobList: {
+      id: string;
+      kind: components['schemas']['ImportKind'];
+      format: components['schemas']['ImportFormat'];
+      fileName: string;
+      status: components['schemas']['ImportStatus'];
+      totalRows: number;
+      validRows: number;
+      errorCount: number;
+      failureReason: string | null;
+      summary: {
+        created: number;
+        published: boolean;
+        scopes: number;
+      } | null;
+      createdAt: string;
+      completedAt: string | null;
+    }[];
+    ImportJobListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ImportJobList'];
+      error: null;
+    };
+    /** @enum {string} */
+    ImportKind: 'mcq' | 'true_false' | 'written';
+    ImportPreviewRow: {
+      rowNumber: number;
+      questionText: string;
+      subjectCode: string;
+      unitCode: string | null;
+      lessonCode: string | null;
+      teacherTrackCode: string | null;
+      answers: string[];
+      isFree: boolean | null;
+    };
+    /** @enum {string} */
+    ImportStatus: 'parsing' | 'ready' | 'failed' | 'importing' | 'completed';
+    LearningSettings: {
+      mistakeMasteryStreak: number;
+    };
+    LearningSettingsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LearningSettings'];
+      error: null;
+    };
+    LeaseScope: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+    };
+    Lesson: {
+      id: string;
+      subjectId: string;
+      unitId: string | null;
+      code: string;
+      titleAr: string;
+      sortOrder: number;
+    };
+    LessonAccuracy: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      lessonId: string;
+      lessonNameAr: string;
+    };
+    LessonEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Lesson'];
+      error: null;
+    };
+    LessonList: components['schemas']['Lesson'][];
+    LessonListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LessonList'];
+      error: null;
+    };
+    LessonProgress: {
+      questionsAttempted: number;
+      questionsCorrect: number;
+      questionsTotal: number;
+      quizzesCompleted: number;
+      quizzesTotal: number;
+      flashcardsStudied: number;
+      flashcardsTotal: number;
+      completionPercent: number;
+      lessonId: string;
+    };
+    LoyaltyAdjustRequest: {
+      delta: number;
+      note: string;
+    };
+    LoyaltyLedgerEntry: {
+      id: string;
+      delta: number;
+      reason: components['schemas']['LoyaltyReason'];
+      refId: string | null;
+      day: string;
+      note: string | null;
+      createdAt: string;
+    };
+    LoyaltyLedgerPage: {
+      items: components['schemas']['LoyaltyLedgerEntry'][];
+    };
+    LoyaltyLedgerPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltyLedgerPage'];
+      error: null;
+    };
+    /** @enum {string} */
+    LoyaltyReason: 'review' | 'correct_answer' | 'redemption' | 'refund' | 'admin_adjust';
+    LoyaltyRedeemResult: {
+      redemption: components['schemas']['LoyaltyRedemption'];
+      balance: number;
+    };
+    LoyaltyRedeemResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltyRedeemResult'];
+      error: null;
+    };
+    LoyaltyRedemption: {
+      id: string;
+      rewardId: string;
+      titleAr: string;
+      kind: components['schemas']['LoyaltyRewardKind'];
+      costPoints: number;
+      deckId: string | null;
+      status: components['schemas']['LoyaltyRedemptionStatus'];
+      note: string | null;
+      createdAt: string;
+      handledAt: string | null;
+    };
+    LoyaltyRedemptionEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltyRedemption'];
+      error: null;
+    };
+    LoyaltyRedemptionList: components['schemas']['LoyaltyRedemption'][];
+    LoyaltyRedemptionListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltyRedemptionList'];
+      error: null;
+    };
+    /** @enum {string} */
+    LoyaltyRedemptionStatus: 'pending' | 'fulfilled' | 'cancelled';
+    LoyaltyReward: {
+      id: string;
+      titleAr: string;
+      description: string | null;
+      costPoints: number;
+      kind: components['schemas']['LoyaltyRewardKind'];
+      deckId: string | null;
+      deckTitleAr: string | null;
+      deckSubjectId: string | null;
+      alreadyOwned: boolean;
+      affordable: boolean;
+      sortOrder: number;
+    };
+    /** @enum {string} */
+    LoyaltyRewardKind: 'unlock_deck' | 'custom';
+    LoyaltyRewardList: {
+      balance: number;
+      items: components['schemas']['LoyaltyReward'][];
+    };
+    LoyaltyRewardListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltyRewardList'];
+      error: null;
+    };
+    LoyaltySettings: {
+      enabled: boolean;
+      pointsPerReview: number;
+      dailyCap: number;
+      pointsPerCorrectQuestion: number;
+    };
+    LoyaltySettingsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltySettings'];
+      error: null;
+    };
+    LoyaltySummary: {
+      enabled: boolean;
+      balance: number;
+      earnedToday: number;
+      dailyCap: number;
+      remainingToday: number | null;
+      day: string;
+      rules: components['schemas']['LoyaltySettings'];
+    };
+    LoyaltySummaryEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['LoyaltySummary'];
+      error: null;
+    };
+    MarkAnswerCorrectResult: {
+      questionId: string;
+      result: components['schemas']['CheckResult'];
+      attempt: components['schemas']['AttemptSummary'];
+    };
+    MarkAnswerCorrectResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['MarkAnswerCorrectResult'];
+      error: null;
+    };
+    Me: {
+      id: string;
+      email: string;
+      emailVerified: boolean;
+      /** @enum {string} */
+      role: 'student' | 'admin';
+      fullName: string;
+      educationLevelId: string | null;
+      universityId: string | null;
+      facultyId: string | null;
+      academicYearId: string | null;
+      avatarUrl: string | null;
+    };
+    MediaFile: {
+      /** Format: uuid */
+      id: string;
+      kind: components['schemas']['MediaKind'];
+      /** @enum {string} */
+      status: 'pending' | 'ready' | 'failed';
+      width: number | null;
+      height: number | null;
+      version: number;
+    };
+    MediaFileEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['MediaFile'];
+      error: null;
+    };
+    /** @enum {string} */
+    MediaKind: 'flashcard' | 'banner' | 'teacher' | 'cover' | 'user-card' | 'avatar';
+    MeEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Me'];
+      error: null;
+    };
+    MissedQuestion: {
+      questionId: string;
+      questionText: string;
+      subjectNameAr: string;
+      wrongCount: number;
+    };
+    Mistake: {
+      questionId: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      questionText: string;
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      unitNameAr: string | null;
+      lessonId: string | null;
+      lessonNameAr: string | null;
+      /** @enum {string} */
+      status: 'active' | 'mastered' | 'removed';
+      wrongCount: number;
+      correctStreak: number;
+      firstWrongAt: string;
+      lastWrongAt: string;
+    };
+    /** @enum {string} */
+    MistakeFilterStatus: 'active' | 'mastered';
+    /** @enum {string} */
+    MistakeFilterType: 'mcq' | 'true_false' | 'written';
+    MistakeList: {
+      items: components['schemas']['Mistake'][];
+      activeCount: number;
+      masteredCount: number;
+      masteryStreak: number;
+      nextCursor: string | null;
+    };
+    MistakeListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['MistakeList'];
+      error: null;
+    };
+    MobileLoginRequest: {
+      email: string;
+      password: string;
+      /** @enum {string} */
+      platform: 'android' | 'ios';
+      appVersion?: string;
+    };
+    MobileLogoutRequest: {
+      refreshToken: string;
+    };
+    MobileRefreshRequest: {
+      refreshToken: string;
+    };
+    MyEntitlement: {
+      id: string;
+      scope: components['schemas']['AccessScope'];
+      /** @enum {string} */
+      source: 'coupon' | 'admin_grant' | 'promotion' | 'future_purchase';
+      startsAt: string;
+      expiresAt: string | null;
+      isPermanent: boolean;
+      /** @enum {string} */
+      state: 'active' | 'expired' | 'revoked';
+    };
+    MyEntitlementList: components['schemas']['MyEntitlement'][];
+    MyEntitlementListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['MyEntitlementList'];
+      error: null;
+    };
+    NormalizePreview: {
+      normalizationVersion: number;
+      items: {
+        original: string;
+        normalized: string;
+      }[];
+    };
+    NormalizePreviewEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['NormalizePreview'];
+      error: null;
+    };
+    NormalizePreviewRequest: {
+      answers: string[];
+    };
+    NotificationPage: {
+      items: components['schemas']['StudentNotification'][];
+      nextCursor: string | null;
+      unreadCount: number;
+    };
+    NotificationPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['NotificationPage'];
+      error: null;
+    };
+    NotificationPreferences: {
+      learning: boolean;
+      promotions: boolean;
+      reminderTime: string;
+      reviewReminder: boolean;
+    };
+    NotificationPreferencesEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['NotificationPreferences'];
+      error: null;
+    };
+    NotificationPreview: {
+      recipients: number;
+      pushConsented: number;
+    };
+    NotificationPreviewEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['NotificationPreview'];
+      error: null;
+    };
+    NotificationPreviewRequest: {
+      /** @enum {string} */
+      type: 'new_content' | 'teacher_update' | 'study_reminder' | 'announcement' | 'promotion';
+      targetType: components['schemas']['NotificationTargetType'];
+      /** @default {} */
+      target: components['schemas']['NotificationTarget'];
+    };
+    NotificationTarget: {
+      /** Format: uuid */
+      educationLevelId?: string;
+      /** Format: uuid */
+      subjectId?: string;
+      /** Format: uuid */
+      teacherTrackId?: string;
+      /** Format: uuid */
+      teacherId?: string;
+      userIds?: string[];
+    };
+    /** @enum {string} */
+    NotificationTargetType:
+      'all' | 'level' | 'subject_entitlement' | 'track_entitlement' | 'teacher_followers' | 'students';
+    /** @enum {string} */
+    NotificationType:
+      | 'new_content'
+      | 'teacher_update'
+      | 'due_reminder'
+      | 'study_reminder'
+      | 'announcement'
+      | 'promotion'
+      | 'report_resolved';
+    OfflineAcceptedAnswer: {
+      original: string;
+      normalized: string;
+      normalizationVersion: number;
+    };
+    OfflineAnswer: {
+      /** Format: uuid */
+      questionId: string;
+      selectedOptionId?: string | null;
+      writtenAnswer?: string | null;
+      flagged?: boolean;
+      timeSpentMs?: number | null;
+      localIsCorrect?: boolean | null;
+    };
+    OfflineAttempt: {
+      /** Format: uuid */
+      clientAttemptId: string;
+      /** @enum {string} */
+      source: 'curated' | 'random' | 'mistakes';
+      /** @enum {string} */
+      mode: 'practice' | 'exam';
+      quizId?: string | null;
+      subjectId?: string | null;
+      teacherTrackId?: string | null;
+      questionIds: string[];
+      /** Format: date-time */
+      startedAt: string;
+      /** Format: date-time */
+      submittedAt: string;
+      timeSpentMs?: number | null;
+      answers: components['schemas']['OfflineAnswer'][];
+    };
+    OfflineCard: {
+      id: string;
+      deckId: string;
+      sortOrder: number;
+      front: components['schemas']['OfflineImage'];
+      back: components['schemas']['OfflineImage'] | null;
+    };
+    OfflineCatalog: {
+      scopes: components['schemas']['OfflineScopeSummary'][];
+    };
+    OfflineCatalogEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineCatalog'];
+      error: null;
+    };
+    OfflineDeck: {
+      id: string;
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      isFree: boolean;
+      sortOrder: number;
+      cardIds: string[];
+    };
+    OfflineImage: {
+      mediaId: string;
+      version: number;
+      url: string;
+      width: number | null;
+      height: number | null;
+      sizeBytes: number;
+    };
+    OfflineItem: {
+      type: components['schemas']['OfflineItemType'];
+      id: string;
+      version: number;
+      question: components['schemas']['OfflineQuestion'] | null;
+      deck: components['schemas']['OfflineDeck'] | null;
+      card: components['schemas']['OfflineCard'] | null;
+      quiz: components['schemas']['OfflineQuiz'] | null;
+    };
+    OfflineItemsPage: {
+      items: components['schemas']['OfflineItem'][];
+      nextCursor: string | null;
+      urlsExpireAt: string;
+    };
+    OfflineItemsPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineItemsPage'];
+      error: null;
+    };
+    /** @enum {string} */
+    OfflineItemType: 'question' | 'deck' | 'card' | 'quiz';
+    OfflineLease: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId: string | null;
+      teacherTrackId: string | null;
+      /** @enum {string} */
+      status: 'active' | 'none';
+      expiresAt: string | null;
+    };
+    OfflineLeases: {
+      serverTime: string;
+      leases: components['schemas']['OfflineLease'][];
+    };
+    OfflineLeasesEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineLeases'];
+      error: null;
+    };
+    OfflineManifest: {
+      packKey: string;
+      version: string;
+      premium: boolean;
+      normalizationVersion: number;
+      items: components['schemas']['OfflineManifestItem'][];
+    };
+    OfflineManifestEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineManifest'];
+      error: null;
+    };
+    OfflineManifestItem: {
+      type: components['schemas']['OfflineItemType'];
+      id: string;
+      version: number;
+    };
+    OfflineOption: {
+      id: string;
+      text: string;
+      isCorrect: boolean;
+    };
+    OfflinePack: {
+      packKey: string;
+      kind: components['schemas']['OfflinePackKind'];
+      unitId: string | null;
+      deckId: string | null;
+      titleAr: string;
+      itemCount: number;
+      sizeBytes: number;
+      version: string;
+      premium: boolean;
+    };
+    /** @enum {string} */
+    OfflinePackKind: 'questions' | 'decks' | 'quizzes' | 'deck';
+    OfflineQuestion: {
+      id: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      categoryId: string | null;
+      sortOrder: number;
+      difficulty: ('easy' | 'medium' | 'hard') | null;
+      isFree: boolean;
+      questionText: string;
+      explanation: string | null;
+      options: components['schemas']['OfflineOption'][];
+      acceptedAnswers: components['schemas']['OfflineAcceptedAnswer'][];
+    };
+    OfflineQuiz: {
+      id: string;
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      /** @enum {string} */
+      allowedModes: 'practice' | 'exam' | 'both';
+      timeLimitSeconds: number | null;
+      passingScore: number | null;
+      shuffleQuestions: boolean;
+      shuffleOptions: boolean;
+      isFree: boolean;
+      questionIds: string[];
+    };
+    OfflineScope: {
+      /** @enum {string} */
+      scopeType: 'subject' | 'teacher_track';
+      subjectId: string | null;
+      teacherTrackId: string | null;
+    };
+    OfflineScopeCatalog: {
+      scope: components['schemas']['OfflineScope'];
+      titleAr: string;
+      entitled: boolean;
+      packs: components['schemas']['OfflinePack'][];
+      sizeBytes: number;
+    };
+    OfflineScopeCatalogEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineScopeCatalog'];
+      error: null;
+    };
+    OfflineScopeSummary: {
+      scope: components['schemas']['OfflineScope'];
+      titleAr: string;
+      sizeBytes: number;
+      packCount: number;
+    };
+    OfflineSyncOutcome: {
+      clientAttemptId: string;
+      /** @enum {string} */
+      status: 'accepted' | 'rejected';
+      reason: string | null;
+      attemptId: string | null;
+      correctCount: number | null;
+      totalCount: number | null;
+      mismatches: number;
+    };
+    OfflineSyncRequest: {
+      attempts: components['schemas']['OfflineAttempt'][];
+    };
+    OfflineSyncResult: {
+      results: components['schemas']['OfflineSyncOutcome'][];
+    };
+    OfflineSyncResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['OfflineSyncResult'];
+      error: null;
+    };
+    OptionStat: {
+      optionId: string;
+      text: string;
+      isCorrect: boolean;
+      count: number;
+      percent: number;
+    };
+    PasswordConfirmRequest: {
+      password: string;
+    };
+    PlengoDeckGroup: {
+      subjectId: string;
+      subjectNameAr: string;
+      subjectCode: string;
+      subjectCoverUrl: string | null;
+      subjectSortOrder: number;
+      decks: components['schemas']['StudentDeck'][];
+    };
+    PlengoDeckList: {
+      groups: components['schemas']['PlengoDeckGroup'][];
+    };
+    PlengoDeckListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['PlengoDeckList'];
+      error: null;
+    };
+    PracticeDiagram: {
+      id: string;
+      subjectId: string;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      image: components['schemas']['CardImage'];
+      labels: components['schemas']['PracticeDiagramLabel'][];
+      contentVersion: number;
+    };
+    PracticeDiagramLabel: {
+      id: string;
+      number: number;
+      x: number | null;
+      y: number | null;
+    };
+    Promotion: {
+      id: string;
+      scope: components['schemas']['AccessScope'];
+      titleAr: string;
+      startsAt: string;
+      endsAt: string;
+      isActive: boolean;
+      /** @enum {string} */
+      state: 'scheduled' | 'running' | 'ended' | 'disabled';
+      createdAt: string;
+    };
+    PromotionEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Promotion'];
+      error: null;
+    };
+    PromotionList: components['schemas']['Promotion'][];
+    PromotionListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['PromotionList'];
+      error: null;
+    };
+    PushTokenRequest: {
+      token: string;
+      /** @enum {string} */
+      platform: 'android' | 'ios' | 'web';
+      appVersion?: string;
+    };
+    QuestionAnalyticsDetail: {
+      questionId: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      questionText: string;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      attempts: number;
+      correctPercent: number | null;
+      averageTimeMs: number | null;
+      flagged: boolean;
+      openReports: number;
+      offlineMismatches: number;
+      lastAttemptAt: string | null;
+      options: components['schemas']['OptionStat'][];
+      flagReasons: ('low_correct' | 'wrong_option_preferred')[];
+    };
+    QuestionAnalyticsDetailEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['QuestionAnalyticsDetail'];
+      error: null;
+    };
+    QuestionAnalyticsPage: {
+      items: components['schemas']['QuestionAnalyticsRow'][];
+      nextCursor: string | null;
+    };
+    QuestionAnalyticsPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['QuestionAnalyticsPage'];
+      error: null;
+    };
+    QuestionAnalyticsRow: {
+      questionId: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      questionText: string;
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      attempts: number;
+      correctPercent: number | null;
+      averageTimeMs: number | null;
+      flagged: boolean;
+      openReports: number;
+      offlineMismatches: number;
+      lastAttemptAt: string | null;
+    };
+    /** @enum {string} */
+    QuestionAnalyticsSort: 'attempts' | 'correct' | 'reports' | 'mismatches' | 'recent';
+    QuestionFreeRequest: {
+      /** @enum {string} */
+      mode: 'rule' | 'free' | 'paid';
+    };
+    QuestionOption: {
+      /** Format: uuid */
+      id?: string;
+      text: string;
+      isCorrect: boolean;
+    };
+    QuestionReorderRequest: {
+      ids: string[];
+    };
+    QuestionStatusRequest: {
+      /** @enum {string} */
+      status: 'draft' | 'published' | 'archived';
+    };
+    QuizQuestionsRequest: {
+      questionIds: string[];
+    };
+    ReadResult: {
+      unreadCount: number;
+    };
+    ReadResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ReadResult'];
+      error: null;
+    };
+    RedeemCouponRequest: {
+      code: string;
+    };
+    RedeemResult: {
+      entitlement: components['schemas']['MyEntitlement'];
+      upgraded: boolean;
+    };
+    RedeemResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['RedeemResult'];
+      error: null;
+    };
+    RedemptionStatusRequest: {
+      /** @enum {string} */
+      status: 'fulfilled' | 'cancelled';
+      note?: string | null;
+    };
+    RefreshLeasesRequest: {
+      scopes: components['schemas']['LeaseScope'][];
+    };
+    RegisteredResult: {
+      registered: boolean;
+    };
+    RegisteredResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['RegisteredResult'];
+      error: null;
+    };
+    RegisterRequest: {
+      fullName: string;
+      email: string;
+      password: string;
+      /** Format: uuid */
+      educationLevelId: string;
+      /** Format: uuid */
+      universityId?: string;
+      /** Format: uuid */
+      facultyId?: string;
+      /** Format: uuid */
+      academicYearId?: string;
+    };
+    RemoteConfig: {
+      minSupportedVersion: {
+        android: string;
+        ios: string;
+        web: string;
+      };
+      latestVersion: {
+        android: string;
+        ios: string;
+        web: string;
+      };
+      features: {
+        teacherFollowing: boolean;
+        randomPractice: boolean;
+        studentDecks: boolean;
+        streaks: boolean;
+        contentReports: boolean;
+      };
+      srsDefaults: {
+        newCardsPerDay: number;
+        maxReviewsPerDay: number;
+      };
+      support: {
+        email: string;
+        whatsapp: string;
+      };
+      storeUrls: {
+        android: string;
+        ios: string;
+      };
+      privacyPolicyUrl: string;
+      termsUrl: string;
+    };
+    RemoteConfigEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['RemoteConfig'];
+      error: null;
+    };
+    ReorderedResult: {
+      reordered: boolean;
+    };
+    ReorderedResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ReorderedResult'];
+      error: null;
+    };
+    ReorderRequest: {
+      ids: string[];
+    };
+    Report: {
+      id: string;
+      itemType: components['schemas']['ReportItemType'];
+      itemId: string;
+      reason: components['schemas']['ReportReason'];
+      note: string | null;
+      status: components['schemas']['ReportStatus'];
+      createdAt: string;
+      resolvedAt: string | null;
+    };
+    ReportEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Report'];
+      error: null;
+    };
+    /** @enum {string} */
+    ReportItemType: 'question' | 'flashcard';
+    ReportList: components['schemas']['Report'][];
+    ReportListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ReportList'];
+      error: null;
+    };
+    /** @enum {string} */
+    ReportReason: 'wrong_answer' | 'typo' | 'unclear' | 'image_problem' | 'other';
+    /** @enum {string} */
+    ReportStatus: 'open' | 'resolved' | 'dismissed';
+    ResendOtpRequest: {
+      email: string;
+    };
+    ResetPasswordRequest: {
+      email: string;
+      otp: string;
+      newPassword: string;
+    };
+    ResetResult: {
+      reset: boolean;
+    };
+    ResetResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ResetResult'];
+      error: null;
+    };
+    ResolveReportRequest: {
+      /** @enum {string} */
+      status: 'resolved' | 'dismissed';
+      resolutionNote?: string | null;
+      notifyStudent?: boolean;
+    };
+    ResumeItem: {
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+      unitId: string | null;
+      unitNameAr: string | null;
+      lessonId: string | null;
+      lessonNameAr: string | null;
+      /** @enum {string} */
+      activityType: 'question' | 'quiz' | 'deck';
+      itemId: string | null;
+      itemTitleAr: string | null;
+      attemptId: string | null;
+      lastActivityAt: string;
+    };
+    ResumeList: components['schemas']['ResumeItem'][];
+    ResumeListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ResumeList'];
+      error: null;
+    };
+    ReviewLog: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      flashcardId?: string;
+      /** Format: uuid */
+      userCardId?: string;
+      /** @enum {string} */
+      rating: 'again' | 'good' | 'easy';
+      stateBefore: components['schemas']['SrsState'];
+      stateAfter: components['schemas']['SrsState'];
+      /** Format: date-time */
+      reviewedAt: string;
+      durationMs?: number | null;
+      undone?: boolean;
+    };
+    RevokedResult: {
+      revoked: boolean;
+    };
+    RevokedResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['RevokedResult'];
+      error: null;
+    };
+    RevokeEntitlementRequest: {
+      reason?: string | null;
+    };
+    RevokePushTokenRequest: {
+      token: string;
+    };
+    SaveAnswerRequest: {
+      selectedOptionId?: string | null;
+      writtenAnswer?: string | null;
+      timeSpentMs?: number | null;
+      flagged?: boolean;
+    };
+    SavedAnswer: {
+      questionId: string;
+      selectedOptionId: string | null;
+      writtenAnswer: string | null;
+      flagged: boolean;
+      answeredAt: string | null;
+    };
+    SavedAnswerEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SavedAnswer'];
+      error: null;
+    };
+    ScopeAccess: {
+      hasAccess: boolean;
+      reason: ('entitlement' | 'promotion') | null;
+      isPermanent: boolean;
+      entitlementExpiresAt: string | null;
+      promotionTitleAr: string | null;
+      promotionEndsAt: string | null;
+    };
+    ScopeProgress: {
+      questionsAttempted: number;
+      questionsCorrect: number;
+      questionsTotal: number;
+      quizzesCompleted: number;
+      quizzesTotal: number;
+      flashcardsStudied: number;
+      flashcardsTotal: number;
+      completionPercent: number;
+      subjectId: string;
+      teacherTrackId: string | null;
+      lastActivityAt: string | null;
+      units: components['schemas']['UnitProgress'][];
+      lessons: components['schemas']['LessonProgress'][];
+    };
+    ScopeProgressEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['ScopeProgress'];
+      error: null;
+    };
+    SentResult: {
+      sent: boolean;
+    };
+    SentResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SentResult'];
+      error: null;
+    };
+    SessionList: components['schemas']['SessionSummary'][];
+    SessionListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SessionList'];
+      error: null;
+    };
+    /** @enum {string} */
+    SessionPlatform: 'android' | 'ios' | 'web' | 'admin';
+    SessionSummary: {
+      id: string;
+      platform: components['schemas']['SessionPlatform'];
+      appVersion: string | null;
+      userAgent: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      lastSeenAt: string;
+      current: boolean;
+    };
+    SignedInResult: {
+      signedIn: boolean;
+    };
+    SignedInResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SignedInResult'];
+      error: null;
+    };
+    SignedOutResult: {
+      signedOut: boolean;
+    };
+    SignedOutResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SignedOutResult'];
+      error: null;
+    };
+    SrsCardState: {
+      /** @enum {string} */
+      state: 'new' | 'learning' | 'review' | 'relearning';
+      step: number;
+      /** Format: date-time */
+      dueAt: string;
+      intervalDays: number;
+      ease: number;
+      reps: number;
+      lapses: number;
+      lastReviewedAt: string | null;
+      flashcardId: string | null;
+      userCardId: string | null;
+      updatedAt: string;
+    };
+    SrsState: {
+      /** @enum {string} */
+      state: 'new' | 'learning' | 'review' | 'relearning';
+      step: number;
+      /** Format: date-time */
+      dueAt: string;
+      intervalDays: number;
+      ease: number;
+      reps: number;
+      lapses: number;
+      lastReviewedAt: string | null;
+    };
+    SrsStatesPage: {
+      items: components['schemas']['SrsCardState'][];
+      nextCursor: string | null;
+    };
+    SrsStatesPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SrsStatesPage'];
+      error: null;
+    };
+    SrsSyncRequest: {
+      logs: components['schemas']['ReviewLog'][];
+      states: components['schemas']['SrsSyncState'][];
+    };
+    SrsSyncResult: {
+      acceptedLogs: number;
+      appliedStates: number;
+      pointsEarned: number;
+      states: components['schemas']['SrsCardState'][];
+    };
+    SrsSyncResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SrsSyncResult'];
+      error: null;
+    };
+    SrsSyncState: {
+      /** @enum {string} */
+      state: 'new' | 'learning' | 'review' | 'relearning';
+      step: number;
+      /** Format: date-time */
+      dueAt: string;
+      intervalDays: number;
+      ease: number;
+      reps: number;
+      lapses: number;
+      lastReviewedAt: string | null;
+      /** Format: uuid */
+      flashcardId?: string;
+      /** Format: uuid */
+      userCardId?: string;
+    };
+    StartAttemptRequest: {
+      /** Format: uuid */
+      clientAttemptId: string;
+      /** @enum {string} */
+      source: 'curated' | 'random' | 'mistakes';
+      /** @enum {string} */
+      mode: 'practice' | 'exam';
+      /** Format: uuid */
+      quizId?: string;
+      filters?: components['schemas']['AttemptFilters'];
+    };
+    StatsOverview: {
+      totals: components['schemas']['Accuracy'];
+      quizzesCompleted: number;
+      studyDays: number;
+      currentStreak: number;
+      averageTimeMs: number | null;
+      mistakes: {
+        active: number;
+        mastered: number;
+      };
+      subjects: components['schemas']['SubjectAccuracy'][];
+      byType: components['schemas']['TypeAccuracy'][];
+      weakestUnits: components['schemas']['UnitAccuracy'][];
+      mostMissed: components['schemas']['MissedQuestion'][];
+    };
+    StatsOverviewEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StatsOverview'];
+      error: null;
+    };
+    StatsTrend: {
+      weeks: components['schemas']['TrendWeek'][];
+    };
+    StatsTrendEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StatsTrend'];
+      error: null;
+    };
+    StudentCard: {
+      id: string;
+      deckId: string;
+      sortOrder: number;
+      contentVersion: number;
+      front: components['schemas']['CardImage'];
+      back: components['schemas']['CardImage'] | null;
+    };
+    StudentDeck: {
+      id: string;
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      coverUrl: string | null;
+      cardCount: number;
+      isFree: boolean;
+      locked: boolean;
+      contentVersion: number;
+      sortOrder: number;
+    };
+    StudentDeckEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentDeck'];
+      error: null;
+    };
+    StudentDeckList: components['schemas']['StudentDeck'][];
+    StudentDeckListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentDeckList'];
+      error: null;
+    };
+    StudentDiagram: {
+      id: string;
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      labelCount: number;
+      isFree: boolean;
+      locked: boolean;
+      sortOrder: number;
+    };
+    StudentDiagramList: {
+      items: components['schemas']['StudentDiagram'][];
+      totalCount: number;
+      accessibleCount: number;
+      lockedCount: number;
+    };
+    StudentDiagramListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentDiagramList'];
+      error: null;
+    };
+    StudentNotification: {
+      id: string;
+      type: components['schemas']['NotificationType'];
+      titleAr: string;
+      bodyAr: string;
+      action: components['schemas']['BannerAction'];
+      actionTarget: string | null;
+      createdAt: string;
+      readAt: string | null;
+    };
+    StudentOption: {
+      id: string;
+      text: string;
+    };
+    StudentQuestion: {
+      id: string;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      categoryId: string | null;
+      sortOrder: number;
+      difficulty: ('easy' | 'medium' | 'hard') | null;
+      isFree: boolean;
+      locked: boolean;
+      questionText: string | null;
+      options: components['schemas']['StudentOption'][] | null;
+    };
+    StudentQuestionCategory: {
+      id: string;
+      subjectId: string | null;
+      parentId: string | null;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      questionCount: number;
+      accessibleCount: number;
+    };
+    StudentQuestionCategoryList: {
+      items: components['schemas']['StudentQuestionCategory'][];
+      uncategorized: {
+        questionCount: number;
+        accessibleCount: number;
+      };
+    };
+    StudentQuestionCategoryListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentQuestionCategoryList'];
+      error: null;
+    };
+    StudentQuestionEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentQuestion'];
+      error: null;
+    };
+    StudentQuestionPage: {
+      items: components['schemas']['StudentQuestion'][];
+      nextCursor: string | null;
+      totalCount: number;
+      accessibleCount: number;
+    };
+    StudentQuestionPageEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentQuestionPage'];
+      error: null;
+    };
+    StudentQuiz: {
+      id: string;
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+      description: string | null;
+      /** @enum {string} */
+      allowedModes: 'practice' | 'exam' | 'both';
+      timeLimitSeconds: number | null;
+      passingScorePercent: number | null;
+      maxAttempts: number | null;
+      isMockExam: boolean;
+      allowOffline: boolean;
+      isFree: boolean;
+      sortOrder: number;
+      contentVersion: number;
+      totalCount: number;
+      accessibleCount: number;
+      lockedCount: number;
+      locked: boolean;
+      attemptsUsed: number;
+      bestScorePercent: number | null;
+      inProgressAttemptId: string | null;
+    };
+    StudentQuizEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentQuiz'];
+      error: null;
+    };
+    StudentQuizList: components['schemas']['StudentQuiz'][];
+    StudentQuizListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['StudentQuizList'];
+      error: null;
+    };
+    Subject: {
+      id: string;
+      educationLevelId: string;
+      universityId: string | null;
+      facultyId: string | null;
+      academicYearId: string | null;
+      code: string;
+      nameAr: string;
+      description: string | null;
+      coverMediaId: string | null;
+      coverUrl: string | null;
+      sortOrder: number;
+      isActive: boolean;
+    };
+    SubjectAccuracy: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      subjectId: string;
+      subjectNameAr: string;
+      teacherTrackId: string | null;
+      trackTitleAr: string | null;
+    };
+    SubjectEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Subject'];
+      error: null;
+    };
+    SubjectList: components['schemas']['Subject'][];
+    SubjectListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SubjectList'];
+      error: null;
+    };
+    SubjectOutline: {
+      subject: components['schemas']['Subject'];
+      units: components['schemas']['UnitWithLessons'][];
+      lessons: components['schemas']['Lesson'][];
+      tracks: components['schemas']['SubjectTrack'][];
+      access: components['schemas']['ScopeAccess'];
+      questionCount: components['schemas']['ContentCount'];
+      deckCount: components['schemas']['ContentCount'];
+      quizCount: components['schemas']['ContentCount'];
+    };
+    SubjectOutlineEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SubjectOutline'];
+      error: null;
+    };
+    SubjectStats: {
+      subjectId: string;
+      subjectNameAr: string;
+      totals: components['schemas']['Accuracy'];
+      units: components['schemas']['UnitBreakdown'][];
+      lessons: components['schemas']['LessonAccuracy'][];
+      tracks: components['schemas']['SubjectAccuracy'][];
+      byType: components['schemas']['TypeAccuracy'][];
+    };
+    SubjectStatsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['SubjectStats'];
+      error: null;
+    };
+    SubjectTrack: {
+      id: string;
+      teacherId: string;
+      teacherNameAr: string;
+      teacherPhotoUrl: string | null;
+      titleAr: string;
+      description: string | null;
+      coverUrl: string | null;
+      hasAccess: boolean;
+    };
+    SubmitAnswer: {
+      /** Format: uuid */
+      questionId: string;
+      selectedOptionId?: string | null;
+      writtenAnswer?: string | null;
+      timeSpentMs?: number | null;
+      flagged?: boolean;
+    };
+    SubmitAttemptRequest: {
+      answers: components['schemas']['SubmitAnswer'][];
+      timeSpentMs?: number;
+    };
+    SyncRejection: {
+      /** @enum {string} */
+      type: 'deck' | 'card';
+      id: string;
+      /** @enum {string} */
+      code: 'QUOTA_EXCEEDED' | 'VALIDATION_ERROR' | 'CONTENT_LOCKED' | 'NOT_FOUND';
+      reason: string;
+    };
+    Teacher: {
+      id: string;
+      nameAr: string;
+      slug: string;
+      photoUrl: string | null;
+      shortDescription: string | null;
+      followerCount: number;
+      isFollowing: boolean;
+    };
+    TeacherDetail: {
+      id: string;
+      nameAr: string;
+      slug: string;
+      photoUrl: string | null;
+      shortDescription: string | null;
+      followerCount: number;
+      isFollowing: boolean;
+      bio: string | null;
+    };
+    TeacherList: components['schemas']['Teacher'][];
+    TeacherListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['TeacherList'];
+      error: null;
+    };
+    TeacherProfile: {
+      teacher: components['schemas']['TeacherDetail'];
+      tracks: components['schemas']['TeacherTrack'][];
+    };
+    TeacherProfileEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['TeacherProfile'];
+      error: null;
+    };
+    TeacherTrack: {
+      id: string;
+      teacherId: string;
+      teacherNameAr: string;
+      subjectId: string;
+      subjectNameAr: string;
+      educationLevelId: string;
+      titleAr: string;
+      slug: string;
+      description: string | null;
+      coverUrl: string | null;
+    };
+    Today: {
+      dueCards: number;
+      goal: number;
+      done: number;
+      goalMet: boolean;
+      streak: number;
+      week: boolean[];
+    };
+    TokenPair: {
+      accessToken: string;
+      /** Format: date-time */
+      accessTokenExpiresAt: string;
+      refreshToken: string;
+      /** Format: date-time */
+      refreshTokenExpiresAt: string;
+    };
+    TokenPairEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['TokenPair'];
+      error: null;
+    };
+    TotpCodeRequest: {
+      code: string;
+    };
+    TotpEnrollment: {
+      totpUri: string;
+      backupCodes: string[];
+    };
+    TotpEnrollmentEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['TotpEnrollment'];
+      error: null;
+    };
+    TrackDetail: {
+      track: components['schemas']['TeacherTrack'];
+      teacher: components['schemas']['Teacher'];
+      subject: components['schemas']['Subject'];
+      access: components['schemas']['ScopeAccess'];
+      questionCount: components['schemas']['ContentCount'];
+      deckCount: components['schemas']['ContentCount'];
+      quizCount: components['schemas']['ContentCount'];
+    };
+    TrackDetailEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['TrackDetail'];
+      error: null;
+    };
+    TrendWeek: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      weekStart: string;
+    };
+    TypeAccuracy: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      /** @enum {string} */
+      type: 'mcq' | 'true_false' | 'written';
+    };
+    Unit: {
+      id: string;
+      subjectId: string;
+      code: string;
+      titleAr: string;
+      sortOrder: number;
+    };
+    UnitAccuracy: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      unitId: string;
+      unitNameAr: string;
+      subjectId: string;
+      subjectNameAr: string;
+    };
+    UnitBreakdown: {
+      answered: number;
+      correct: number;
+      accuracyPercent: number | null;
+      unitId: string;
+      unitNameAr: string;
+      lessons: components['schemas']['LessonAccuracy'][];
+    };
+    UnitEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['Unit'];
+      error: null;
+    };
+    UnitList: components['schemas']['Unit'][];
+    UnitListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UnitList'];
+      error: null;
+    };
+    UnitProgress: {
+      questionsAttempted: number;
+      questionsCorrect: number;
+      questionsTotal: number;
+      quizzesCompleted: number;
+      quizzesTotal: number;
+      flashcardsStudied: number;
+      flashcardsTotal: number;
+      completionPercent: number;
+      unitId: string;
+    };
+    UnitWithLessons: {
+      id: string;
+      subjectId: string;
+      code: string;
+      titleAr: string;
+      sortOrder: number;
+      lessons: components['schemas']['Lesson'][];
+    };
+    UnitWithLessonsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UnitWithLessons'];
+      error: null;
+    };
+    University: {
+      id: string;
+      code: string;
+      nameAr: string;
+      sortOrder: number;
+      isActive: boolean;
+    };
+    UniversityEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['University'];
+      error: null;
+    };
+    UniversityList: components['schemas']['University'][];
+    UniversityListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UniversityList'];
+      error: null;
+    };
+    UpdateAcademicYearRequest: {
+      code?: string;
+      nameAr?: string;
+      isActive?: boolean;
+    };
+    UpdateBannerRequest: {
+      titleAr?: string;
+      /** Format: uuid */
+      imageMediaId?: string;
+      action?: components['schemas']['BannerAction'];
+      actionTarget?: string | null;
+      educationLevelId?: string | null;
+      startsAt?: string | null;
+      endsAt?: string | null;
+      isActive?: boolean;
+    };
+    UpdateCardRequest: {
+      /** Format: uuid */
+      frontMediaId?: string;
+      backMediaId?: string | null;
+      /** @enum {string} */
+      status?: 'draft' | 'published' | 'archived';
+    };
+    UpdateCountdownRequest: {
+      /** Format: uuid */
+      educationLevelId?: string;
+      titleAr?: string;
+      /** Format: date */
+      examDate?: string;
+      isActive?: boolean;
+    };
+    UpdateDeckRequest: {
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr?: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+    };
+    UpdateDiagramRequest: {
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr?: string;
+      description?: string | null;
+      /** Format: uuid */
+      imageMediaId?: string;
+      labels?: components['schemas']['DiagramLabel'][];
+    };
+    UpdateFacultyRequest: {
+      code?: string;
+      nameAr?: string;
+      isActive?: boolean;
+    };
+    UpdateLessonRequest: {
+      unitId?: string | null;
+      code?: string;
+      titleAr?: string;
+    };
+    UpdateLevelRequest: {
+      nameAr?: string;
+      sortOrder?: number;
+    };
+    UpdateLoyaltyRewardRequest: {
+      titleAr?: string;
+      description?: string | null;
+      costPoints?: number;
+      kind?: components['schemas']['LoyaltyRewardKind'];
+      deckId?: string | null;
+      isActive?: boolean;
+      sortOrder?: number;
+    };
+    UpdateNotificationPreferences: {
+      learning?: boolean;
+      promotions?: boolean;
+      reminderTime?: string;
+      reviewReminder?: boolean;
+    };
+    UpdateProfileRequest: {
+      fullName?: string;
+      /** Format: uuid */
+      educationLevelId?: string;
+      universityId?: string | null;
+      facultyId?: string | null;
+      academicYearId?: string | null;
+      avatarMediaId?: string | null;
+    };
+    UpdatePromotionRequest: {
+      titleAr?: string;
+      /** Format: date-time */
+      startsAt?: string;
+      /** Format: date-time */
+      endsAt?: string;
+      isActive?: boolean;
+    };
+    UpdateQuestionCategoryRequest: {
+      parentId?: string | null;
+      code?: string;
+      nameAr?: string;
+      sortOrder?: number;
+    };
+    UpdateQuestionRequest: {
+      unitId?: string | null;
+      lessonId?: string | null;
+      categoryId?: string | null;
+      questionText?: string;
+      explanation?: string | null;
+      difficulty?: ('easy' | 'medium' | 'hard') | null;
+      options?: components['schemas']['QuestionOption'][];
+      trueFalseAnswer?: boolean;
+      acceptedAnswers?: string[];
+    };
+    UpdateQuizRequest: {
+      unitId?: string | null;
+      lessonId?: string | null;
+      titleAr?: string;
+      description?: string | null;
+      /** @enum {string} */
+      allowedModes?: 'practice' | 'exam' | 'both';
+      timeLimitSeconds?: number | null;
+      shuffleQuestions?: boolean;
+      shuffleOptions?: boolean;
+      passingScorePercent?: number | null;
+      maxAttempts?: number | null;
+      isMockExam?: boolean;
+      allowOffline?: boolean;
+    };
+    UpdateSubjectRequest: {
+      /** Format: uuid */
+      educationLevelId?: string;
+      universityId?: string | null;
+      facultyId?: string | null;
+      academicYearId?: string | null;
+      code?: string;
+      nameAr?: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+      isActive?: boolean;
+    };
+    UpdateTeacherRequest: {
+      nameAr?: string;
+      slug?: string;
+      shortDescription?: string | null;
+      bio?: string | null;
+      photoMediaId?: string | null;
+      isActive?: boolean;
+    };
+    UpdateTrackRequest: {
+      titleAr?: string;
+      slug?: string;
+      description?: string | null;
+      coverMediaId?: string | null;
+      isActive?: boolean;
+    };
+    UpdateUnitRequest: {
+      code?: string;
+      titleAr?: string;
+    };
+    UpdateUniversityRequest: {
+      code?: string;
+      nameAr?: string;
+      isActive?: boolean;
+    };
+    UserCard: {
+      id: string;
+      deckId: string;
+      kind: components['schemas']['UserCardKind'];
+      officialFlashcardId: string | null;
+      locked: boolean;
+      front: components['schemas']['UserCardFace'];
+      back: components['schemas']['UserCardFace'];
+      sortOrder: number;
+      createdAt: string;
+      updatedAt: string;
+      deletedAt: string | null;
+    };
+    UserCardFace: {
+      text: string | null;
+      mediaId: string | null;
+      image: components['schemas']['CardImage'] | null;
+    };
+    /** @enum {string} */
+    UserCardKind: 'custom' | 'official_ref';
+    UserCardWrite: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      deckId: string;
+      kind: components['schemas']['UserCardKind'];
+      frontText?: string | null;
+      backText?: string | null;
+      frontMediaId?: string | null;
+      backMediaId?: string | null;
+      officialFlashcardId?: string | null;
+      sortOrder: number;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      updatedAt: string;
+      deletedAt?: string | null;
+    };
+    UserContentChanges: {
+      decks: components['schemas']['UserDeck'][];
+      cards: components['schemas']['UserCard'][];
+      cursor: string;
+      hasMore: boolean;
+      urlsExpireAt: string;
+    };
+    UserContentChangesEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UserContentChanges'];
+      error: null;
+    };
+    UserContentSyncRequest: {
+      decks: components['schemas']['UserDeckWrite'][];
+      cards: components['schemas']['UserCardWrite'][];
+    };
+    UserContentSyncResult: {
+      appliedDecks: number;
+      appliedCards: number;
+      rejected: components['schemas']['SyncRejection'][];
+    };
+    UserContentSyncResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UserContentSyncResult'];
+      error: null;
+    };
+    UserDeck: {
+      id: string;
+      name: string;
+      subjectId: string | null;
+      color: string | null;
+      templateKey: string | null;
+      sortOrder: number;
+      cardCount: number;
+      createdAt: string;
+      updatedAt: string;
+      deletedAt: string | null;
+    };
+    UserDeckCards: {
+      deck: components['schemas']['UserDeck'];
+      cards: components['schemas']['UserCard'][];
+      urlsExpireAt: string;
+    };
+    UserDeckCardsEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UserDeckCards'];
+      error: null;
+    };
+    UserDeckList: components['schemas']['UserDeck'][];
+    UserDeckListEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['UserDeckList'];
+      error: null;
+    };
+    UserDeckWrite: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      subjectId?: string | null;
+      color?: string | null;
+      templateKey?: string | null;
+      sortOrder: number;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      updatedAt: string;
+      deletedAt?: string | null;
+    };
+    VerificationRequiredResult: {
+      verificationRequired: boolean;
+    };
+    VerificationRequiredResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['VerificationRequiredResult'];
+      error: null;
+    };
+    VerifiedResult: {
+      verified: boolean;
+    };
+    VerifiedResultEnvelope: {
+      /** @constant */
+      success: true;
+      data: components['schemas']['VerifiedResult'];
+      error: null;
+    };
+    VerifyEmailRequest: {
+      email: string;
+      otp: string;
+    };
+    WebLoginRequest: {
+      email: string;
+      password: string;
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    getConfig: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RemoteConfigEnvelope"];
-                };
-            };
-        };
-    };
-    listLevels: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EducationLevelListEnvelope"];
-                };
-            };
-        };
-    };
-    register: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegisterRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VerificationRequiredResultEnvelope"];
-                };
-            };
-        };
-    };
-    verifyEmail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VerifyEmailRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VerifiedResultEnvelope"];
-                };
-            };
-        };
-    };
-    resendOtp: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResendOtpRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SentResultEnvelope"];
-                };
-            };
-        };
-    };
-    forgotPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ForgotPasswordRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SentResultEnvelope"];
-                };
-            };
-        };
-    };
-    resetPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResetPasswordRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResetResultEnvelope"];
-                };
-            };
-        };
-    };
-    mobileLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MobileLoginRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenPairEnvelope"];
-                };
-            };
-        };
-    };
-    mobileRefresh: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MobileRefreshRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenPairEnvelope"];
-                };
-            };
-        };
-    };
-    mobileLogout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MobileLogoutRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedOutResultEnvelope"];
-                };
-            };
-        };
-    };
-    webLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["WebLoginRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedInResultEnvelope"];
-                };
-            };
-        };
-    };
-    webLogout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedOutResultEnvelope"];
-                };
-            };
-        };
-    };
-    getMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeEnvelope"];
-                };
-            };
-        };
-    };
-    updateMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateProfileRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeEnvelope"];
-                };
-            };
-        };
-    };
-    deleteMyAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PasswordConfirmRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    listSessions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionListEnvelope"];
-                };
-            };
-        };
-    };
-    revokeSession: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevokedResultEnvelope"];
-                };
-            };
-        };
-    };
-    studentCreateUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateUploadRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreateUploadResultEnvelope"];
-                };
-            };
-        };
-    };
-    studentCompleteUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MediaFileEnvelope"];
-                };
-            };
-        };
-    };
-    studentGetUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MediaFileEnvelope"];
-                };
-            };
-        };
-    };
-    listUniversities: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UniversityListEnvelope"];
-                };
-            };
-        };
-    };
-    listFaculties: {
-        parameters: {
-            query: {
-                universityId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FacultyListEnvelope"];
-                };
-            };
-        };
-    };
-    listAcademicYears: {
-        parameters: {
-            query: {
-                facultyId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AcademicYearListEnvelope"];
-                };
-            };
-        };
-    };
-    listSubjects: {
-        parameters: {
-            query?: {
-                levelId?: string;
-                universityId?: string;
-                facultyId?: string;
-                academicYearId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CatalogSubjectListEnvelope"];
-                };
-            };
-        };
-    };
-    getSubjectOutline: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectOutlineEnvelope"];
-                };
-            };
-        };
-    };
-    getUnit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnitWithLessonsEnvelope"];
-                };
-            };
-        };
-    };
-    getLesson: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LessonEnvelope"];
-                };
-            };
-        };
-    };
-    listTeachers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeacherListEnvelope"];
-                };
-            };
-        };
-    };
-    listFollowedTeachers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeacherListEnvelope"];
-                };
-            };
-        };
-    };
-    getTeacherProfile: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeacherProfileEnvelope"];
-                };
-            };
-        };
-    };
-    followTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FollowResultEnvelope"];
-                };
-            };
-        };
-    };
-    unfollowTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FollowResultEnvelope"];
-                };
-            };
-        };
-    };
-    getTrack: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TrackDetailEnvelope"];
-                };
-            };
-        };
-    };
-    listMyEntitlements: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyEntitlementListEnvelope"];
-                };
-            };
-        };
-    };
-    redeemCoupon: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RedeemCouponRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RedeemResultEnvelope"];
-                };
-            };
-        };
-    };
-    listQuestions: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonId?: string;
-                categoryIds?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentQuestionPageEnvelope"];
-                };
-            };
-        };
-    };
-    listQuestionCategories: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentQuestionCategoryListEnvelope"];
-                };
-            };
-        };
-    };
-    getQuestion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    checkQuestionAnswer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CheckAnswerRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CheckResultEnvelope"];
-                };
-            };
-        };
-    };
-    listDecks: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentDeckListEnvelope"];
-                };
-            };
-        };
-    };
-    listPlengoDecks: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                educationLevelId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlengoDeckListEnvelope"];
-                };
-            };
-        };
-    };
-    getDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentDeckEnvelope"];
-                };
-            };
-        };
-    };
-    getDeckCards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeckCardsEnvelope"];
-                };
-            };
-        };
-    };
-    listSrsStates: {
-        parameters: {
-            query?: {
-                since?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SrsStatesPageEnvelope"];
-                };
-            };
-        };
-    };
-    syncSrs: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SrsSyncRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SrsSyncResultEnvelope"];
-                };
-            };
-        };
-    };
-    listDueCards: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DueCardsEnvelope"];
-                };
-            };
-        };
-    };
-    listDiagrams: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonIds?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentDiagramListEnvelope"];
-                };
-            };
-        };
-    };
-    startDiagramPractice: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DiagramPracticeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DiagramPracticeEnvelope"];
-                };
-            };
-        };
-    };
-    checkDiagram: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CheckDiagramRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DiagramCheckResultEnvelope"];
-                };
-            };
-        };
-    };
-    getLoyaltySummary: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltySummaryEnvelope"];
-                };
-            };
-        };
-    };
-    listLoyaltyHistory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltyLedgerPageEnvelope"];
-                };
-            };
-        };
-    };
-    listLoyaltyRewards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltyRewardListEnvelope"];
-                };
-            };
-        };
-    };
-    redeemLoyaltyReward: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltyRedeemResultEnvelope"];
-                };
-            };
-        };
-    };
-    listMyLoyaltyRedemptions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltyRedemptionListEnvelope"];
-                };
-            };
-        };
-    };
-    listQuizzes: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentQuizListEnvelope"];
-                };
-            };
-        };
-    };
-    getQuiz: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StudentQuizEnvelope"];
-                };
-            };
-        };
-    };
-    listAttempts: {
-        parameters: {
-            query?: {
-                status?: components["schemas"]["AttemptStatus"];
-                quizId?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttemptSummaryPageEnvelope"];
-                };
-            };
-        };
-    };
-    startAttempt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StartAttemptRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttemptEnvelope"];
-                };
-            };
-        };
-    };
-    getAttempt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttemptEnvelope"];
-                };
-            };
-        };
-    };
-    saveAttemptAnswer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                questionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SaveAnswerRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SavedAnswerEnvelope"];
-                };
-            };
-        };
-    };
-    checkAttemptAnswer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                questionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CheckAttemptAnswerRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CheckResultEnvelope"];
-                };
-            };
-        };
-    };
-    markAttemptAnswerCorrect: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                questionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MarkAnswerCorrectResultEnvelope"];
-                };
-            };
-        };
-    };
-    submitAttempt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubmitAttemptRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttemptEnvelope"];
-                };
-            };
-        };
-    };
-    listMistakes: {
-        parameters: {
-            query?: {
-                status?: components["schemas"]["MistakeFilterStatus"];
-                subjectId?: string;
-                teacherTrackId?: string;
-                unitId?: string;
-                lessonId?: string;
-                type?: components["schemas"]["MistakeFilterType"];
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MistakeListEnvelope"];
-                };
-            };
-        };
-    };
-    removeMistake: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                questionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    getStatsOverview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StatsOverviewEnvelope"];
-                };
-            };
-        };
-    };
-    getSubjectStats: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectStatsEnvelope"];
-                };
-            };
-        };
-    };
-    getStatsTrend: {
-        parameters: {
-            query?: {
-                weeks?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StatsTrendEnvelope"];
-                };
-            };
-        };
-    };
-    getFlashcardStats: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FlashcardStatsEnvelope"];
-                };
-            };
-        };
-    };
-    listBookmarks: {
-        parameters: {
-            query?: {
-                itemType?: components["schemas"]["BookmarkItemType"];
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BookmarkListEnvelope"];
-                };
-            };
-        };
-    };
-    addBookmark: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BookmarkRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BookmarkEnvelope"];
-                };
-            };
-        };
-    };
-    listBookmarkKeys: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BookmarkKeyListEnvelope"];
-                };
-            };
-        };
-    };
-    removeBookmark: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                itemType: components["schemas"]["BookmarkItemType"];
-                itemId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    getProgress: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ScopeProgressEnvelope"];
-                };
-            };
-        };
-    };
-    getResume: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResumeListEnvelope"];
-                };
-            };
-        };
-    };
-    listMyDecks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserDeckListEnvelope"];
-                };
-            };
-        };
-    };
-    myDeckChanges: {
-        parameters: {
-            query?: {
-                since?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserContentChangesEnvelope"];
-                };
-            };
-        };
-    };
-    syncMyDecks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UserContentSyncRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserContentSyncResultEnvelope"];
-                };
-            };
-        };
-    };
-    getMyDeckCards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserDeckCardsEnvelope"];
-                };
-            };
-        };
-    };
-    listMyReports: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportListEnvelope"];
-                };
-            };
-        };
-    };
-    createReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateReportRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportEnvelope"];
-                };
-            };
-        };
-    };
-    offlineCatalog: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineCatalogEnvelope"];
-                };
-            };
-        };
-    };
-    offlineScopeCatalog: {
-        parameters: {
-            query: {
-                subjectId: string;
-                teacherTrackId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineScopeCatalogEnvelope"];
-                };
-            };
-        };
-    };
-    offlineManifest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                packKey: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineManifestEnvelope"];
-                };
-            };
-        };
-    };
-    offlineItems: {
-        parameters: {
-            query?: {
-                ids?: string;
-                cursor?: string;
-            };
-            header?: never;
-            path: {
-                packKey: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineItemsPageEnvelope"];
-                };
-            };
-        };
-    };
-    refreshOfflineLicenses: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RefreshLeasesRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineLeasesEnvelope"];
-                };
-            };
-        };
-    };
-    syncOffline: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OfflineSyncRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OfflineSyncResultEnvelope"];
-                };
-            };
-        };
-    };
-    getHome: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HomeEnvelope"];
-                };
-            };
-        };
-    };
-    getGoalSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GoalSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    updateGoalSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GoalSettings"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GoalSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    listNotifications: {
-        parameters: {
-            query?: {
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPageEnvelope"];
-                };
-            };
-        };
-    };
-    markNotificationRead: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadResultEnvelope"];
-                };
-            };
-        };
-    };
-    markAllNotificationsRead: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadResultEnvelope"];
-                };
-            };
-        };
-    };
-    getNotificationPreferences: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPreferencesEnvelope"];
-                };
-            };
-        };
-    };
-    updateNotificationPreferences: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateNotificationPreferences"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPreferencesEnvelope"];
-                };
-            };
-        };
-    };
-    registerPushToken: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PushTokenRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegisteredResultEnvelope"];
-                };
-            };
-        };
-    };
-    revokePushToken: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevokePushTokenRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevokedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminLoginRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoginResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminVerifyTotp: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TotpCodeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedInResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminVerifyBackupCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BackupCodeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedInResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminStartEnrollment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PasswordConfirmRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TotpEnrollmentEnvelope"];
-                };
-            };
-        };
-    };
-    adminConfirmEnrollment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TotpCodeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EnrolledResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminLogout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SignedOutResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MeEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateUploadRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreateUploadResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminCompleteUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MediaFileEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetUpload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MediaFileEnvelope"];
-                };
-            };
-        };
-    };
-    adminListLevels: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EducationLevelListEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateLevel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateLevelRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EducationLevelEnvelope"];
-                };
-            };
-        };
-    };
-    adminListUniversities: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UniversityListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateUniversity: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateUniversityRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UniversityEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteUniversity: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateUniversity: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateUniversityRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UniversityEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderUniversitys: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListFaculties: {
-        parameters: {
-            query: {
-                universityId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FacultyListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateFaculty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateFacultyRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FacultyEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteFaculty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateFaculty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateFacultyRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FacultyEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderFacultys: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListAcademicYears: {
-        parameters: {
-            query: {
-                facultyId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AcademicYearListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateAcademicYear: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAcademicYearRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AcademicYearEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteAcademicYear: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateAcademicYear: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAcademicYearRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AcademicYearEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderAcademicYears: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListSubjects: {
-        parameters: {
-            query?: {
-                levelId?: string;
-                universityId?: string;
-                facultyId?: string;
-                academicYearId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateSubject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateSubjectRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetSubject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteSubject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateSubject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateSubjectRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SubjectEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderSubjects: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListUnits: {
-        parameters: {
-            query: {
-                subjectId: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnitListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateUnit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateUnitRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnitEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteUnit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateUnit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateUnitRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnitEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderUnits: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListLessons: {
-        parameters: {
-            query: {
-                subjectId: string;
-                unitId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LessonListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateLesson: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateLessonRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LessonEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteLesson: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateLesson: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateLessonRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LessonEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderLessons: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListTeachers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeacherListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateTeacherRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeacherEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeacherEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateTeacher: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTeacherRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeacherEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderTeachers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListTracks: {
-        parameters: {
-            query?: {
-                teacherId?: string;
-                subjectId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTrackListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateTrack: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateTrackRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTrackEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteTrack: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateTrack: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTrackRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTrackEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderTracks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListStudents: {
-        parameters: {
-            query?: {
-                q?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStudentPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetStudent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStudentDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteStudent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminGrantEntitlement: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GrantEntitlementRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminEntitlementEnvelope"];
-                };
-            };
-        };
-    };
-    adminExtendEntitlement: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExtendEntitlementRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminEntitlementEnvelope"];
-                };
-            };
-        };
-    };
-    adminRevokeEntitlement: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevokeEntitlementRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminEntitlementEnvelope"];
-                };
-            };
-        };
-    };
-    adminListCouponBatches: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CouponBatchListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateCouponBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateCouponBatchRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CouponBatchEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetCouponBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CouponBatchEnvelope"];
-                };
-            };
-        };
-    };
-    adminListBatchCoupons: {
-        parameters: {
-            query?: {
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCouponPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminExportCouponBatch: {
-        parameters: {
-            query?: {
-                format?: "csv" | "xlsx";
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    adminRevokeCouponBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CouponBatchEnvelope"];
-                };
-            };
-        };
-    };
-    adminSearchCoupons: {
-        parameters: {
-            query: {
-                q: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCouponListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCouponFailureReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CouponFailureReportEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetAccessSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccessSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateAccessSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AccessSettings"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccessSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetRemoteConfig: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RemoteConfigEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateRemoteConfig: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RemoteConfig"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RemoteConfigEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetLearningSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LearningSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateLearningSettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LearningSettings"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LearningSettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminListPromotions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PromotionListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreatePromotion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreatePromotionRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PromotionEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeletePromotion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdatePromotion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdatePromotionRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PromotionEnvelope"];
-                };
-            };
-        };
-    };
-    adminListFreeRules: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FreeRuleListEnvelope"];
-                };
-            };
-        };
-    };
-    adminSaveFreeRule: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FreeRuleRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FreeRuleEnvelope"];
-                };
-            };
-        };
-    };
-    adminPreviewFreeRule: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FreeRuleRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FreeRulePreviewEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteFreeRule: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListQuestionCategories: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                globalOnly?: "true" | "false";
-                subjectOnly?: "true" | "false";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionCategoryListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateQuestionCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateQuestionCategoryRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionCategoryEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteQuestionCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateQuestionCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateQuestionCategoryRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionCategoryEnvelope"];
-                };
-            };
-        };
-    };
-    adminListQuestions: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                teacherTrackId?: string;
-                generalOnly?: "true" | "false";
-                unitId?: string;
-                lessonId?: string;
-                status?: "draft" | "published" | "archived";
-                type?: "mcq" | "true_false" | "written";
-                categoryId?: string;
-                uncategorized?: "true" | "false";
-                q?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateQuestion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateQuestionRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetQuestion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteQuestion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateQuestion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateQuestionRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetQuestionStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionStatusRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetQuestionFree: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionFreeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuestionEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderQuestions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminNormalizePreview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NormalizePreviewRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NormalizePreviewEnvelope"];
-                };
-            };
-        };
-    };
-    adminListDecks: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                teacherTrackId?: string;
-                generalOnly?: "true" | "false";
-                unitId?: string;
-                lessonId?: string;
-                status?: "draft" | "published" | "archived";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDeckRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateDeck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateDeckRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetDeckStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionStatusRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetDeckFree: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionFreeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDeckEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderDecks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListCards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCardListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateCard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateCardRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCardEnvelope"];
-                };
-            };
-        };
-    };
-    adminBulkCreateCards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BulkCardsRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCardListEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderCards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteCard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateCard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateCardRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCardEnvelope"];
-                };
-            };
-        };
-    };
-    adminListQuizzes: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                teacherTrackId?: string;
-                generalOnly?: "true" | "false";
-                unitId?: string;
-                lessonId?: string;
-                status?: "draft" | "published" | "archived";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateQuiz: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateQuizRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetQuiz: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteQuiz: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateQuiz: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateQuizRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetQuizQuestions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuizQuestionsRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetQuizStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionStatusRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetQuizFree: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionFreeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminQuizDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderQuizzes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListDiagrams: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                teacherTrackId?: string;
-                generalOnly?: "true" | "false";
-                unitId?: string;
-                lessonId?: string;
-                status?: "draft" | "published" | "archived";
-                q?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateDiagram: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDiagramRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramEnvelope"];
-                };
-            };
-        };
-    };
-    adminDiagramImportTemplate: {
-        parameters: {
-            query: {
-                format: components["schemas"]["ImportFormat"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    adminImportDiagrams: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DiagramImportRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DiagramImportResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetDiagram: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteDiagram: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateDiagram: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateDiagramRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetDiagramStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionStatusRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetDiagramFree: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["QuestionFreeRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminDiagramEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetLoyaltySettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltySettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateLoyaltySettings: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LoyaltySettings"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltySettingsEnvelope"];
-                };
-            };
-        };
-    };
-    adminListLoyaltyRewards: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoyaltyRewardListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateLoyaltyReward: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateLoyaltyRewardRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoyaltyRewardEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteLoyaltyReward: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateLoyaltyReward: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateLoyaltyRewardRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoyaltyRewardEnvelope"];
-                };
-            };
-        };
-    };
-    adminListLoyaltyRedemptions: {
-        parameters: {
-            query?: {
-                status?: components["schemas"]["LoyaltyRedemptionStatus"];
-                userId?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoyaltyRedemptionPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminSetLoyaltyRedemptionStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RedemptionStatusRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LoyaltyRedemptionEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetStudentLoyalty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStudentLoyaltyEnvelope"];
-                };
-            };
-        };
-    };
-    adminAdjustStudentLoyalty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LoyaltyAdjustRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStudentLoyaltyEnvelope"];
-                };
-            };
-        };
-    };
-    adminListAdmins: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminAccountListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAdminRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminAccountEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeactivateAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminAccountEnvelope"];
-                };
-            };
-        };
-    };
-    adminReactivateAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminAccountEnvelope"];
-                };
-            };
-        };
-    };
-    adminResetAdminTwoFactor: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminAccountEnvelope"];
-                };
-            };
-        };
-    };
-    adminListStudentSessions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionListEnvelope"];
-                };
-            };
-        };
-    };
-    adminRevokeStudentSession: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                sessionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevokedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListStudentAttempts: {
-        parameters: {
-            query?: {
-                status?: components["schemas"]["AttemptStatus"];
-                quizId?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AttemptSummaryPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminListReports: {
-        parameters: {
-            query?: {
-                status?: components["schemas"]["ReportStatus"];
-                itemType?: components["schemas"]["ReportItemType"];
-                reason?: components["schemas"]["ReportReason"];
-                itemId?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminReportPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminGetReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminReportEnvelope"];
-                };
-            };
-        };
-    };
-    adminResolveReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResolveReportRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminReportEnvelope"];
-                };
-            };
-        };
-    };
-    adminListBanners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminBannerListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateBanner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateBannerRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminBannerEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteBanner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateBanner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateBannerRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminBannerEnvelope"];
-                };
-            };
-        };
-    };
-    adminReorderBanners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BannerReorderRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReorderedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminListCountdowns: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCountdownListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateCountdown: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateCountdownRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCountdownEnvelope"];
-                };
-            };
-        };
-    };
-    adminDeleteCountdown: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeletedResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminUpdateCountdown: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateCountdownRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCountdownEnvelope"];
-                };
-            };
-        };
-    };
-    adminListNotifications: {
-        parameters: {
-            query?: {
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminNotificationPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminSendNotification: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateNotificationRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminNotificationEnvelope"];
-                };
-            };
-        };
-    };
-    adminPreviewNotification: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NotificationPreviewRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["NotificationPreviewEnvelope"];
-                };
-            };
-        };
-    };
-    adminListAuditLogs: {
-        parameters: {
-            query?: {
-                actorAdminId?: string;
-                action?: string;
-                resourceType?: string;
-                resourceId?: string;
-                from?: string;
-                to?: string;
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AuditLogPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminSearch: {
-        parameters: {
-            query: {
-                q: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSearchResultEnvelope"];
-                };
-            };
-        };
-    };
-    adminQuestionAnalytics: {
-        parameters: {
-            query?: {
-                subjectId?: string;
-                teacherTrackId?: string;
-                flagged?: "true" | "false";
-                sort?: components["schemas"]["QuestionAnalyticsSort"];
-                cursor?: string;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QuestionAnalyticsPageEnvelope"];
-                };
-            };
-        };
-    };
-    adminQuestionAnalyticsDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QuestionAnalyticsDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminClearQuestionFlag: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["QuestionAnalyticsDetailEnvelope"];
-                };
-            };
-        };
-    };
-    adminListImports: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportJobListEnvelope"];
-                };
-            };
-        };
-    };
-    adminCreateImport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateImportRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportJobEnvelope"];
-                };
-            };
-        };
-    };
-    adminImportTemplate: {
-        parameters: {
-            query: {
-                kind: components["schemas"]["ImportKind"];
-                format: components["schemas"]["ImportFormat"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    adminGetImport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportJobEnvelope"];
-                };
-            };
-        };
-    };
-    adminConfirmImport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ConfirmImportRequest"];
-            };
-        };
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportJobEnvelope"];
-                };
-            };
-        };
-    };
-    adminExportQuestions: {
-        parameters: {
-            query: {
-                kind: components["schemas"]["ImportKind"];
-                format: components["schemas"]["ImportFormat"];
-                subjectId: string;
-                teacherTrackId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Default Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
+  getConfig: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RemoteConfigEnvelope'];
+        };
+      };
+    };
+  };
+  listLevels: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EducationLevelListEnvelope'];
+        };
+      };
+    };
+  };
+  register: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegisterRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['VerificationRequiredResultEnvelope'];
+        };
+      };
+    };
+  };
+  verifyEmail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VerifyEmailRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['VerifiedResultEnvelope'];
+        };
+      };
+    };
+  };
+  resendOtp: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResendOtpRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SentResultEnvelope'];
+        };
+      };
+    };
+  };
+  forgotPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ForgotPasswordRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SentResultEnvelope'];
+        };
+      };
+    };
+  };
+  resetPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResetPasswordRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ResetResultEnvelope'];
+        };
+      };
+    };
+  };
+  mobileLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MobileLoginRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TokenPairEnvelope'];
+        };
+      };
+    };
+  };
+  mobileRefresh: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MobileRefreshRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TokenPairEnvelope'];
+        };
+      };
+    };
+  };
+  mobileLogout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MobileLogoutRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedOutResultEnvelope'];
+        };
+      };
+    };
+  };
+  webLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WebLoginRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedInResultEnvelope'];
+        };
+      };
+    };
+  };
+  webLogout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedOutResultEnvelope'];
+        };
+      };
+    };
+  };
+  getMe: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MeEnvelope'];
+        };
+      };
+    };
+  };
+  updateMe: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateProfileRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MeEnvelope'];
+        };
+      };
+    };
+  };
+  deleteMyAccount: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PasswordConfirmRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  listSessions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionListEnvelope'];
+        };
+      };
+    };
+  };
+  revokeSession: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevokedResultEnvelope'];
+        };
+      };
+    };
+  };
+  studentCreateUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateUploadRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreateUploadResultEnvelope'];
+        };
+      };
+    };
+  };
+  studentCompleteUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MediaFileEnvelope'];
+        };
+      };
+    };
+  };
+  studentGetUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MediaFileEnvelope'];
+        };
+      };
+    };
+  };
+  listUniversities: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UniversityListEnvelope'];
+        };
+      };
+    };
+  };
+  listFaculties: {
+    parameters: {
+      query: {
+        universityId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FacultyListEnvelope'];
+        };
+      };
+    };
+  };
+  listAcademicYears: {
+    parameters: {
+      query: {
+        facultyId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AcademicYearListEnvelope'];
+        };
+      };
+    };
+  };
+  listSubjects: {
+    parameters: {
+      query?: {
+        levelId?: string;
+        universityId?: string;
+        facultyId?: string;
+        academicYearId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CatalogSubjectListEnvelope'];
+        };
+      };
+    };
+  };
+  getSubjectOutline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectOutlineEnvelope'];
+        };
+      };
+    };
+  };
+  getUnit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UnitWithLessonsEnvelope'];
+        };
+      };
+    };
+  };
+  getLesson: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LessonEnvelope'];
+        };
+      };
+    };
+  };
+  listTeachers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeacherListEnvelope'];
+        };
+      };
+    };
+  };
+  listFollowedTeachers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeacherListEnvelope'];
+        };
+      };
+    };
+  };
+  getTeacherProfile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeacherProfileEnvelope'];
+        };
+      };
+    };
+  };
+  followTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FollowResultEnvelope'];
+        };
+      };
+    };
+  };
+  unfollowTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FollowResultEnvelope'];
+        };
+      };
+    };
+  };
+  getTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TrackDetailEnvelope'];
+        };
+      };
+    };
+  };
+  listMyEntitlements: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyEntitlementListEnvelope'];
+        };
+      };
+    };
+  };
+  redeemCoupon: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RedeemCouponRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RedeemResultEnvelope'];
+        };
+      };
+    };
+  };
+  listQuestions: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonId?: string;
+        categoryIds?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentQuestionPageEnvelope'];
+        };
+      };
+    };
+  };
+  listQuestionCategories: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentQuestionCategoryListEnvelope'];
+        };
+      };
+    };
+  };
+  getQuestion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  checkQuestionAnswer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckAnswerRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CheckResultEnvelope'];
+        };
+      };
+    };
+  };
+  listDecks: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentDeckListEnvelope'];
+        };
+      };
+    };
+  };
+  listPlengoDecks: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        educationLevelId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PlengoDeckListEnvelope'];
+        };
+      };
+    };
+  };
+  getDeck: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentDeckEnvelope'];
+        };
+      };
+    };
+  };
+  getDeckCards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeckCardsEnvelope'];
+        };
+      };
+    };
+  };
+  listSrsStates: {
+    parameters: {
+      query?: {
+        since?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SrsStatesPageEnvelope'];
+        };
+      };
+    };
+  };
+  syncSrs: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SrsSyncRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SrsSyncResultEnvelope'];
+        };
+      };
+    };
+  };
+  listDueCards: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DueCardsEnvelope'];
+        };
+      };
+    };
+  };
+  listDiagrams: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonIds?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentDiagramListEnvelope'];
+        };
+      };
+    };
+  };
+  startDiagramPractice: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DiagramPracticeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DiagramPracticeEnvelope'];
+        };
+      };
+    };
+  };
+  checkDiagram: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckDiagramRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DiagramCheckResultEnvelope'];
+        };
+      };
+    };
+  };
+  getLoyaltySummary: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltySummaryEnvelope'];
+        };
+      };
+    };
+  };
+  listLoyaltyHistory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltyLedgerPageEnvelope'];
+        };
+      };
+    };
+  };
+  listLoyaltyRewards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltyRewardListEnvelope'];
+        };
+      };
+    };
+  };
+  redeemLoyaltyReward: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltyRedeemResultEnvelope'];
+        };
+      };
+    };
+  };
+  listMyLoyaltyRedemptions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltyRedemptionListEnvelope'];
+        };
+      };
+    };
+  };
+  listQuizzes: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentQuizListEnvelope'];
+        };
+      };
+    };
+  };
+  getQuiz: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StudentQuizEnvelope'];
+        };
+      };
+    };
+  };
+  listAttempts: {
+    parameters: {
+      query?: {
+        status?: components['schemas']['AttemptStatus'];
+        quizId?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AttemptSummaryPageEnvelope'];
+        };
+      };
+    };
+  };
+  startAttempt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StartAttemptRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AttemptEnvelope'];
+        };
+      };
+    };
+  };
+  getAttempt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AttemptEnvelope'];
+        };
+      };
+    };
+  };
+  saveAttemptAnswer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        questionId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveAnswerRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SavedAnswerEnvelope'];
+        };
+      };
+    };
+  };
+  checkAttemptAnswer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        questionId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckAttemptAnswerRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CheckResultEnvelope'];
+        };
+      };
+    };
+  };
+  markAttemptAnswerCorrect: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        questionId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MarkAnswerCorrectResultEnvelope'];
+        };
+      };
+    };
+  };
+  submitAttempt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SubmitAttemptRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AttemptEnvelope'];
+        };
+      };
+    };
+  };
+  listMistakes: {
+    parameters: {
+      query?: {
+        status?: components['schemas']['MistakeFilterStatus'];
+        subjectId?: string;
+        teacherTrackId?: string;
+        unitId?: string;
+        lessonId?: string;
+        type?: components['schemas']['MistakeFilterType'];
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MistakeListEnvelope'];
+        };
+      };
+    };
+  };
+  removeMistake: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        questionId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  getStatsOverview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StatsOverviewEnvelope'];
+        };
+      };
+    };
+  };
+  getSubjectStats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectStatsEnvelope'];
+        };
+      };
+    };
+  };
+  getStatsTrend: {
+    parameters: {
+      query?: {
+        weeks?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StatsTrendEnvelope'];
+        };
+      };
+    };
+  };
+  getFlashcardStats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FlashcardStatsEnvelope'];
+        };
+      };
+    };
+  };
+  listBookmarks: {
+    parameters: {
+      query?: {
+        itemType?: components['schemas']['BookmarkItemType'];
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BookmarkListEnvelope'];
+        };
+      };
+    };
+  };
+  addBookmark: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BookmarkRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BookmarkEnvelope'];
+        };
+      };
+    };
+  };
+  listBookmarkKeys: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BookmarkKeyListEnvelope'];
+        };
+      };
+    };
+  };
+  removeBookmark: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        itemType: components['schemas']['BookmarkItemType'];
+        itemId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  getProgress: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ScopeProgressEnvelope'];
+        };
+      };
+    };
+  };
+  getResume: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ResumeListEnvelope'];
+        };
+      };
+    };
+  };
+  listMyDecks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UserDeckListEnvelope'];
+        };
+      };
+    };
+  };
+  myDeckChanges: {
+    parameters: {
+      query?: {
+        since?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UserContentChangesEnvelope'];
+        };
+      };
+    };
+  };
+  syncMyDecks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UserContentSyncRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UserContentSyncResultEnvelope'];
+        };
+      };
+    };
+  };
+  getMyDeckCards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UserDeckCardsEnvelope'];
+        };
+      };
+    };
+  };
+  listMyReports: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReportListEnvelope'];
+        };
+      };
+    };
+  };
+  createReport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateReportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReportEnvelope'];
+        };
+      };
+    };
+  };
+  offlineCatalog: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineCatalogEnvelope'];
+        };
+      };
+    };
+  };
+  offlineScopeCatalog: {
+    parameters: {
+      query: {
+        subjectId: string;
+        teacherTrackId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineScopeCatalogEnvelope'];
+        };
+      };
+    };
+  };
+  offlineManifest: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        packKey: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineManifestEnvelope'];
+        };
+      };
+    };
+  };
+  offlineItems: {
+    parameters: {
+      query?: {
+        ids?: string;
+        cursor?: string;
+      };
+      header?: never;
+      path: {
+        packKey: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineItemsPageEnvelope'];
+        };
+      };
+    };
+  };
+  refreshOfflineLicenses: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RefreshLeasesRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineLeasesEnvelope'];
+        };
+      };
+    };
+  };
+  syncOffline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['OfflineSyncRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OfflineSyncResultEnvelope'];
+        };
+      };
+    };
+  };
+  getHome: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HomeEnvelope'];
+        };
+      };
+    };
+  };
+  getGoalSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['GoalSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  updateGoalSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GoalSettings'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['GoalSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  listNotifications: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NotificationPageEnvelope'];
+        };
+      };
+    };
+  };
+  markNotificationRead: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReadResultEnvelope'];
+        };
+      };
+    };
+  };
+  markAllNotificationsRead: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReadResultEnvelope'];
+        };
+      };
+    };
+  };
+  getNotificationPreferences: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NotificationPreferencesEnvelope'];
+        };
+      };
+    };
+  };
+  updateNotificationPreferences: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateNotificationPreferences'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NotificationPreferencesEnvelope'];
+        };
+      };
+    };
+  };
+  registerPushToken: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PushTokenRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegisteredResultEnvelope'];
+        };
+      };
+    };
+  };
+  revokePushToken: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RevokePushTokenRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevokedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdminLoginRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoginResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminVerifyTotp: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TotpCodeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedInResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminVerifyBackupCode: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BackupCodeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedInResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminStartEnrollment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PasswordConfirmRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TotpEnrollmentEnvelope'];
+        };
+      };
+    };
+  };
+  adminConfirmEnrollment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TotpCodeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EnrolledResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminLogout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SignedOutResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetMe: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MeEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateUploadRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreateUploadResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminCompleteUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MediaFileEnvelope'];
+        };
+      };
+    };
+  };
+  adminUploadFromUrl: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImageFromUrlRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MediaFileEnvelope'];
+        };
+      };
+    };
+  };
+  adminFetchImageUrl: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImageFetchRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FetchedImageEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetUpload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MediaFileEnvelope'];
+        };
+      };
+    };
+  };
+  adminListLevels: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EducationLevelListEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateLevel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateLevelRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EducationLevelEnvelope'];
+        };
+      };
+    };
+  };
+  adminListUniversities: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UniversityListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateUniversity: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateUniversityRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UniversityEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteUniversity: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateUniversity: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateUniversityRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UniversityEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderUniversitys: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListFaculties: {
+    parameters: {
+      query: {
+        universityId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FacultyListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateFaculty: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateFacultyRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FacultyEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteFaculty: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateFaculty: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateFacultyRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FacultyEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderFacultys: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListAcademicYears: {
+    parameters: {
+      query: {
+        facultyId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AcademicYearListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateAcademicYear: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateAcademicYearRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AcademicYearEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteAcademicYear: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateAcademicYear: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateAcademicYearRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AcademicYearEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderAcademicYears: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListSubjects: {
+    parameters: {
+      query?: {
+        levelId?: string;
+        universityId?: string;
+        facultyId?: string;
+        academicYearId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateSubject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateSubjectRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetSubject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteSubject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateSubject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateSubjectRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SubjectEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderSubjects: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListUnits: {
+    parameters: {
+      query: {
+        subjectId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UnitListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateUnit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateUnitRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UnitEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteUnit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateUnit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateUnitRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UnitEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderUnits: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListLessons: {
+    parameters: {
+      query: {
+        subjectId: string;
+        unitId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LessonListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateLesson: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateLessonRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LessonEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteLesson: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateLesson: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateLessonRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LessonEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderLessons: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListTeachers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeacherListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateTeacherRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeacherEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeacherEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateTeacher: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateTeacherRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeacherEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderTeachers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListTracks: {
+    parameters: {
+      query?: {
+        teacherId?: string;
+        subjectId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTrackListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateTrackRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTrackEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateTrackRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTrackEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderTracks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListStudents: {
+    parameters: {
+      query?: {
+        q?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStudentPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetStudent: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStudentDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteStudent: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminGrantEntitlement: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GrantEntitlementRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEntitlementEnvelope'];
+        };
+      };
+    };
+  };
+  adminExtendEntitlement: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ExtendEntitlementRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEntitlementEnvelope'];
+        };
+      };
+    };
+  };
+  adminRevokeEntitlement: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RevokeEntitlementRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEntitlementEnvelope'];
+        };
+      };
+    };
+  };
+  adminListCouponBatches: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouponBatchListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateCouponBatch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateCouponBatchRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouponBatchEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetCouponBatch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouponBatchEnvelope'];
+        };
+      };
+    };
+  };
+  adminListBatchCoupons: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCouponPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminExportCouponBatch: {
+    parameters: {
+      query?: {
+        format?: 'csv' | 'xlsx';
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  adminRevokeCouponBatch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouponBatchEnvelope'];
+        };
+      };
+    };
+  };
+  adminSearchCoupons: {
+    parameters: {
+      query: {
+        q: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCouponListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCouponFailureReport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouponFailureReportEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetAccessSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AccessSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateAccessSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AccessSettings'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AccessSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetRemoteConfig: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RemoteConfigEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateRemoteConfig: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RemoteConfig'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RemoteConfigEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetLearningSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LearningSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateLearningSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LearningSettings'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LearningSettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminListPromotions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PromotionListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreatePromotion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreatePromotionRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PromotionEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeletePromotion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdatePromotion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdatePromotionRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PromotionEnvelope'];
+        };
+      };
+    };
+  };
+  adminListFreeRules: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FreeRuleListEnvelope'];
+        };
+      };
+    };
+  };
+  adminSaveFreeRule: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FreeRuleRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FreeRuleEnvelope'];
+        };
+      };
+    };
+  };
+  adminPreviewFreeRule: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FreeRuleRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FreeRulePreviewEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteFreeRule: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListQuestionCategories: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        globalOnly?: 'true' | 'false';
+        subjectOnly?: 'true' | 'false';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionCategoryListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateQuestionCategory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateQuestionCategoryRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionCategoryEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteQuestionCategory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateQuestionCategory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateQuestionCategoryRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionCategoryEnvelope'];
+        };
+      };
+    };
+  };
+  adminListQuestions: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        teacherTrackId?: string;
+        generalOnly?: 'true' | 'false';
+        unitId?: string;
+        lessonId?: string;
+        status?: 'draft' | 'published' | 'archived';
+        type?: 'mcq' | 'true_false' | 'written';
+        categoryId?: string;
+        uncategorized?: 'true' | 'false';
+        q?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateQuestion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateQuestionRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetQuestion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteQuestion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateQuestion: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateQuestionRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetQuestionStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionStatusRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetQuestionFree: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionFreeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuestionEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderQuestions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminNormalizePreview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NormalizePreviewRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NormalizePreviewEnvelope'];
+        };
+      };
+    };
+  };
+  adminListDecks: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        teacherTrackId?: string;
+        generalOnly?: 'true' | 'false';
+        unitId?: string;
+        lessonId?: string;
+        status?: 'draft' | 'published' | 'archived';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateDeck: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateDeckRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckEnvelope'];
+        };
+      };
+    };
+  };
+  adminFlashcardImportTemplate: {
+    parameters: {
+      query: {
+        format: components['schemas']['ImportFormat'];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  adminImportFlashcards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['FlashcardImportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FlashcardImportResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetDeck: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteDeck: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateDeck: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateDeckRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetDeckStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionStatusRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetDeckFree: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionFreeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDeckEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderDecks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListCards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCardListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateCard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateCardRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCardEnvelope'];
+        };
+      };
+    };
+  };
+  adminBulkCreateCards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BulkCardsRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCardListEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderCards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteCard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateCard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCardRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCardEnvelope'];
+        };
+      };
+    };
+  };
+  adminListQuizzes: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        teacherTrackId?: string;
+        generalOnly?: 'true' | 'false';
+        unitId?: string;
+        lessonId?: string;
+        status?: 'draft' | 'published' | 'archived';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateQuiz: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateQuizRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetQuiz: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteQuiz: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateQuiz: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateQuizRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetQuizQuestions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuizQuestionsRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetQuizStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionStatusRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetQuizFree: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionFreeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminQuizDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderQuizzes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListDiagrams: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        teacherTrackId?: string;
+        generalOnly?: 'true' | 'false';
+        unitId?: string;
+        lessonId?: string;
+        status?: 'draft' | 'published' | 'archived';
+        q?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateDiagram: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateDiagramRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramEnvelope'];
+        };
+      };
+    };
+  };
+  adminDiagramImportTemplate: {
+    parameters: {
+      query: {
+        format: components['schemas']['ImportFormat'];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  adminImportDiagrams: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DiagramImportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DiagramImportResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetDiagram: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteDiagram: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateDiagram: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateDiagramRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetDiagramStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionStatusRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetDiagramFree: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuestionFreeRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminDiagramEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetLoyaltySettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltySettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateLoyaltySettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoyaltySettings'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltySettingsEnvelope'];
+        };
+      };
+    };
+  };
+  adminListLoyaltyRewards: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoyaltyRewardListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateLoyaltyReward: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateLoyaltyRewardRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoyaltyRewardEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteLoyaltyReward: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateLoyaltyReward: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateLoyaltyRewardRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoyaltyRewardEnvelope'];
+        };
+      };
+    };
+  };
+  adminListLoyaltyRedemptions: {
+    parameters: {
+      query?: {
+        status?: components['schemas']['LoyaltyRedemptionStatus'];
+        userId?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoyaltyRedemptionPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminSetLoyaltyRedemptionStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RedemptionStatusRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoyaltyRedemptionEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetStudentLoyalty: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStudentLoyaltyEnvelope'];
+        };
+      };
+    };
+  };
+  adminAdjustStudentLoyalty: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoyaltyAdjustRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStudentLoyaltyEnvelope'];
+        };
+      };
+    };
+  };
+  adminListAdmins: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminAccountListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateAdminRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminAccountEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeactivateAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminAccountEnvelope'];
+        };
+      };
+    };
+  };
+  adminReactivateAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminAccountEnvelope'];
+        };
+      };
+    };
+  };
+  adminResetAdminTwoFactor: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminAccountEnvelope'];
+        };
+      };
+    };
+  };
+  adminListStudentSessions: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionListEnvelope'];
+        };
+      };
+    };
+  };
+  adminRevokeStudentSession: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        sessionId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevokedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListStudentAttempts: {
+    parameters: {
+      query?: {
+        status?: components['schemas']['AttemptStatus'];
+        quizId?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AttemptSummaryPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminListReports: {
+    parameters: {
+      query?: {
+        status?: components['schemas']['ReportStatus'];
+        itemType?: components['schemas']['ReportItemType'];
+        reason?: components['schemas']['ReportReason'];
+        itemId?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminReportPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminGetReport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminReportEnvelope'];
+        };
+      };
+    };
+  };
+  adminResolveReport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResolveReportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminReportEnvelope'];
+        };
+      };
+    };
+  };
+  adminListBanners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminBannerListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateBanner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateBannerRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminBannerEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteBanner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateBanner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateBannerRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminBannerEnvelope'];
+        };
+      };
+    };
+  };
+  adminReorderBanners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BannerReorderRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReorderedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminListCountdowns: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCountdownListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateCountdown: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateCountdownRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCountdownEnvelope'];
+        };
+      };
+    };
+  };
+  adminDeleteCountdown: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeletedResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminUpdateCountdown: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCountdownRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCountdownEnvelope'];
+        };
+      };
+    };
+  };
+  adminListNotifications: {
+    parameters: {
+      query?: {
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminNotificationPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminSendNotification: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateNotificationRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminNotificationEnvelope'];
+        };
+      };
+    };
+  };
+  adminPreviewNotification: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NotificationPreviewRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['NotificationPreviewEnvelope'];
+        };
+      };
+    };
+  };
+  adminListAuditLogs: {
+    parameters: {
+      query?: {
+        actorAdminId?: string;
+        action?: string;
+        resourceType?: string;
+        resourceId?: string;
+        from?: string;
+        to?: string;
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AuditLogPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminSearch: {
+    parameters: {
+      query: {
+        q: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSearchResultEnvelope'];
+        };
+      };
+    };
+  };
+  adminQuestionAnalytics: {
+    parameters: {
+      query?: {
+        subjectId?: string;
+        teacherTrackId?: string;
+        flagged?: 'true' | 'false';
+        sort?: components['schemas']['QuestionAnalyticsSort'];
+        cursor?: string;
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuestionAnalyticsPageEnvelope'];
+        };
+      };
+    };
+  };
+  adminQuestionAnalyticsDetail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuestionAnalyticsDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminClearQuestionFlag: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuestionAnalyticsDetailEnvelope'];
+        };
+      };
+    };
+  };
+  adminListImports: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportJobListEnvelope'];
+        };
+      };
+    };
+  };
+  adminCreateImport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateImportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportJobEnvelope'];
+        };
+      };
+    };
+  };
+  adminImportTemplate: {
+    parameters: {
+      query: {
+        kind: components['schemas']['ImportKind'];
+        format: components['schemas']['ImportFormat'];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  adminGetImport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportJobEnvelope'];
+        };
+      };
+    };
+  };
+  adminConfirmImport: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ConfirmImportRequest'];
+      };
+    };
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportJobEnvelope'];
+        };
+      };
+    };
+  };
+  adminExportQuestions: {
+    parameters: {
+      query: {
+        kind: components['schemas']['ImportKind'];
+        format: components['schemas']['ImportFormat'];
+        subjectId: string;
+        teacherTrackId?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Default Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
 }

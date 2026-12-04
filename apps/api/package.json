@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "openapi": "node --conditions=@plengo/source --import tsx src/scripts/openapi.ts",
+    "flashcard-templates": "node --conditions=@plengo/source --import tsx src/scripts/flashcard-templates.ts",
     "admin:create": "node --conditions=@plengo/source --import tsx src/scripts/create-admin.ts",
     "migrate": "node dist/scripts/migrate.js",
     "migrate:dev": "node --conditions=@plengo/source --import tsx src/scripts/migrate.ts",

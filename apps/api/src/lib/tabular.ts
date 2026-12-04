@@ -36,19 +36,33 @@ function columnName(index: number): string {
 }
 
 /** A single right-to-left worksheet with inline strings and a bold header row. */
-export function toXlsx({ header, rows }: Table, sheetName = 'Sheet1'): Buffer {
-  const sheetRows = [header, ...rows]
-    .map((r, ri) => {
-      const cells = r
-        .map((v, ci) => {
-          const style = ri === 0 ? ' s="1"' : '';
-          return `<c r="${columnName(ci)}${ri + 1}" t="inlineStr"${style}><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
-        })
-        .join('');
-      return `<row r="${ri + 1}">${cells}</row>`;
-    })
-    .join('');
+export function toXlsx(table: Table, sheetName = 'Sheet1'): Buffer {
+  return toXlsxBook([{ name: sheetName, table }]);
+}
 
+/** Right-to-left worksheets (the first one is what imports read) with bold header rows. */
+export function toXlsxBook(sheets: { name: string; table: Table }[]): Buffer {
+  const sheetXml = ({ header, rows }: Table) => {
+    const sheetRows = [header, ...rows]
+      .map((r, ri) => {
+        const cells = r
+          .map((v, ci) => {
+            const style = ri === 0 ? ' s="1"' : '';
+            return `<c r="${columnName(ci)}${ri + 1}" t="inlineStr"${style}><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+          })
+          .join('');
+        return `<row r="${ri + 1}">${cells}</row>`;
+      })
+      .join('');
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>' +
+      `<sheetData>${sheetRows}</sheetData></worksheet>`
+    );
+  };
+  const n = sheets.length;
+  const indexes = sheets.map((_, i) => i + 1);
   const files: [string, string][] = [
     [
       '[Content_Types].xml',
@@ -57,7 +71,12 @@ export function toXlsx({ header, rows }: Table, sheetName = 'Sheet1'): Buffer {
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
         '<Default Extension="xml" ContentType="application/xml"/>' +
         '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
-        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        indexes
+          .map(
+            (i) =>
+              `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`,
+          )
+          .join('') +
         '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
         '</Types>',
     ],
@@ -72,14 +91,21 @@ export function toXlsx({ header, rows }: Table, sheetName = 'Sheet1'): Buffer {
       'xl/workbook.xml',
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-        `<sheets><sheet name="${xml(sheetName.slice(0, 31))}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+        `<sheets>${sheets
+          .map((s, i) => `<sheet name="${xml(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`)
+          .join('')}</sheets></workbook>`,
     ],
     [
       'xl/_rels/workbook.xml.rels',
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        indexes
+          .map(
+            (i) =>
+              `<Relationship Id="rId${i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`,
+          )
+          .join('') +
+        `<Relationship Id="rId${n + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
         '</Relationships>',
     ],
     [
@@ -94,13 +120,7 @@ export function toXlsx({ header, rows }: Table, sheetName = 'Sheet1'): Buffer {
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
         '</styleSheet>',
     ],
-    [
-      'xl/worksheets/sheet1.xml',
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-        '<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>' +
-        `<sheetData>${sheetRows}</sheetData></worksheet>`,
-    ],
+    ...sheets.map((s, i): [string, string] => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s.table)]),
   ];
   return zip(files.map(([name, content]) => ({ name, data: Buffer.from(content, 'utf8') })));
 }
@@ -281,6 +301,13 @@ const columnIndex = (ref: string) => {
   for (const ch of ref.replace(/\d+$/, '')) n = n * 26 + (ch.charCodeAt(0) - 64);
   return n - 1;
 };
+
+/** The worksheet names of an XLSX file, in workbook order. */
+export function xlsxSheetNames(input: Buffer): string[] {
+  const workbook = unzip(input, (name) => name === 'xl/workbook.xml').get('xl/workbook.xml');
+  if (!workbook) throw new TabularError('not a workbook');
+  return [...workbook.toString('utf8').matchAll(/<sheet\b[^>]*\bname="([^"]*)"/g)].map((m) => unxml(m[1]!));
+}
 
 /** The first worksheet of an XLSX file as rows of strings (shared, inline, number and boolean cells). */
 export function readXlsx(input: Buffer): string[][] {

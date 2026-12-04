@@ -19,6 +19,7 @@ const DEFAULT_STATUS: Partial<Record<ErrorCode, number>> = {
   ALREADY_ENTITLED: 409,
   CODE_TAKEN: 409,
   RESOURCE_IN_USE: 409,
+  IMAGE_URL_FAILED: 422,
   SERVER_ERROR: 500,
 };
 

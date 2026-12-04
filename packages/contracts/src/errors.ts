@@ -25,6 +25,7 @@ export const ERROR_MESSAGES = {
   RESOURCE_IN_USE: 'لا يمكن الحذف لوجود عناصر مرتبطة به',
   NOT_AUTHORIZED: 'لا تملك صلاحية لهذا الإجراء',
   UNAUTHENTICATED: 'يرجى تسجيل الدخول',
+  IMAGE_URL_FAILED: 'تعذّر تحميل الصورة من الرابط',
   SERVER_ERROR: 'حدث خطأ، حاول لاحقاً',
 } as const;
 

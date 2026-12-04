@@ -65,6 +65,11 @@ import { createMediaProcessor, type MediaProcessor } from './services/media-proc
 import { createMobileTokenService, type MobileTokenService } from './services/mobile-token-service.js';
 import { createStructureService, type StructureService } from './services/structure-service.js';
 import { createTeacherService, type TeacherService } from './services/teacher-service.js';
+import type { FetchedImage } from './lib/safe-fetch.js';
+import {
+  createFlashcardImportService,
+  type FlashcardImportService,
+} from './services/flashcard-import-service.js';
 import { createUploadService, type UploadService } from './services/upload-service.js';
 import { createOfflineService, type OfflineService } from './services/offline-service.js';
 import { createHomeService, type HomeService } from './services/home-service.js';
@@ -108,6 +113,7 @@ export interface Container {
   questions: QuestionService;
   flashcards: FlashcardService;
   diagrams: DiagramService;
+  flashcardImport: FlashcardImportService;
   loyalty: LoyaltyService;
   srs: SrsService;
   quizzes: QuizService;
@@ -163,6 +169,7 @@ export function createContainer(
     jobs: JobQueue;
     now?: () => Date;
     push?: PushSender;
+    fetchImage?: (url: string) => Promise<FetchedImage>;
   },
 ): Container {
   const pool = overrides.pool ?? createPool(env.DATABASE_URL, env.DATABASE_POOL_MAX);
@@ -450,7 +457,13 @@ export function createContainer(
     }),
     configService,
     audit,
-    uploadService: createUploadService({ db, storage, jobs: overrides.jobs, appEnv: env.APP_ENV }),
+    uploadService: createUploadService({
+      db,
+      storage,
+      jobs: overrides.jobs,
+      appEnv: env.APP_ENV,
+      fetchImage: overrides.fetchImage,
+    }),
     media,
     structureRepo,
     structure,
@@ -464,6 +477,14 @@ export function createContainer(
     questions,
     flashcards,
     diagrams,
+    flashcardImport: createFlashcardImportService({
+      db,
+      repo: flashcardRepo,
+      imports,
+      flashcards,
+      audit,
+      now: overrides.now,
+    }),
     loyalty,
     srs,
     quizzes,

@@ -6,6 +6,7 @@ import { buildApp, createFastify, type App } from '../src/app.js';
 import { ConsoleEmailSender } from '../src/auth/email.js';
 import { createContainer, type Container } from '../src/container.js';
 import { loadEnv } from '../src/env.js';
+import type { FetchedImage } from '../src/lib/safe-fetch.js';
 import { InlineQueue } from '../src/jobs/queue.js';
 import { MemoryStorage } from '../src/storage/memory-storage.js';
 
@@ -31,7 +32,11 @@ export interface TestContext {
 }
 
 export async function createTestApp(
-  opts: { storage?: MemoryStorage; env?: Record<string, string> } = {},
+  opts: {
+    storage?: MemoryStorage;
+    env?: Record<string, string>;
+    fetchImage?: (url: string) => Promise<FetchedImage>;
+  } = {},
 ): Promise<TestContext> {
   const url = process.env.TEST_DB_URL;
   if (!url) throw new Error('TEST_DB_URL not set; global setup did not run');
@@ -59,7 +64,13 @@ export async function createTestApp(
   const storage = opts.storage ?? new MemoryStorage();
   const queue = new InlineQueue();
   const clock = new TestClock();
-  const c = createContainer(env, app.log, { email, storage, jobs: queue, now: clock.now });
+  const c = createContainer(env, app.log, {
+    email,
+    storage,
+    jobs: queue,
+    now: clock.now,
+    ...(opts.fetchImage ? { fetchImage: opts.fetchImage } : {}),
+  });
   await buildApp(app, c);
   await app.ready();
   return {

@@ -1,6 +1,7 @@
 import { and, asc, count, eq, getTableColumns, inArray, isNull, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import {
+  auditLogs,
   flashcardDecks,
   flashcards,
   lessons,
@@ -182,6 +183,77 @@ export function createFlashcardRepository(db: Db) {
             d.lessonId ? eq(flashcardDecks.lessonId, d.lessonId) : isNull(flashcardDecks.lessonId),
           ),
         ),
+
+    /** A live deck with exactly this placement and title (the flashcard import extends it). */
+    async findDeck(p: {
+      subjectId: string;
+      teacherTrackId: string | null;
+      unitId: string | null;
+      lessonId: string | null;
+      titleAr: string;
+    }) {
+      const [row] = await db
+        .select({ id: flashcardDecks.id })
+        .from(flashcardDecks)
+        .where(
+          and(
+            liveDeck,
+            eq(flashcardDecks.subjectId, p.subjectId),
+            p.teacherTrackId
+              ? eq(flashcardDecks.teacherTrackId, p.teacherTrackId)
+              : isNull(flashcardDecks.teacherTrackId),
+            p.unitId ? eq(flashcardDecks.unitId, p.unitId) : isNull(flashcardDecks.unitId),
+            p.lessonId ? eq(flashcardDecks.lessonId, p.lessonId) : isNull(flashcardDecks.lessonId),
+            eq(flashcardDecks.titleAr, p.titleAr),
+          ),
+        )
+        .orderBy(asc(flashcardDecks.sortOrder), asc(flashcardDecks.id))
+        .limit(1);
+      return row?.id ?? null;
+    },
+
+    /**
+     * Sheet rows already imported into these decks: row key → card, from the `card.imported` audit
+     * records, keeping only cards that still exist (a deleted card can be imported again).
+     */
+    async importedRows(deckIds: string[]): Promise<Map<string, Set<string>>> {
+      const out = new Map<string, Set<string>>();
+      if (!deckIds.length) return out;
+      const logs = await db
+        .select({ deckId: auditLogs.resourceId, metadata: auditLogs.metadata })
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.action, 'card.imported'),
+            eq(auditLogs.resourceType, 'flashcard_deck'),
+            inArray(auditLogs.resourceId, deckIds),
+          ),
+        );
+      const pairs = logs.flatMap((l) =>
+        Object.entries((l.metadata.rows ?? {}) as Record<string, string>).map(([key, cardId]) => ({
+          deckId: l.deckId!,
+          key,
+          cardId,
+        })),
+      );
+      const cardIds = [...new Set(pairs.map((p) => p.cardId))];
+      const live = new Set<string>();
+      for (let i = 0; i < cardIds.length; i += 1000) {
+        const chunk = cardIds.slice(i, i + 1000);
+        for (const r of await db
+          .select({ id: flashcards.id })
+          .from(flashcards)
+          .where(and(inArray(flashcards.id, chunk), liveCard)))
+          live.add(r.id);
+      }
+      for (const p of pairs) {
+        if (!live.has(p.cardId)) continue;
+        const keys = out.get(p.deckId) ?? new Set<string>();
+        keys.add(p.key);
+        out.set(p.deckId, keys);
+      }
+      return out;
+    },
 
     // ---- cards ----
 

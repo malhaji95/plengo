@@ -6905,6 +6905,365 @@
         ],
         "additionalProperties": false
       },
+      "FetchedImage": {
+        "type": "object",
+        "properties": {
+          "contentType": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/webp",
+              "image/gif"
+            ]
+          },
+          "contentBase64": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "contentType",
+          "contentBase64",
+          "size"
+        ],
+        "additionalProperties": false
+      },
+      "FetchedImageEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/FetchedImage"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportCard": {
+        "type": "object",
+        "properties": {
+          "rowNumber": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 9007199254740991
+          },
+          "frontMediaId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "backMediaId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "rowNumber",
+          "frontMediaId",
+          "backMediaId"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportDeck": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "subjectCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unitCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lessonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "teacherTrackCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "existingDeckId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rowCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "ref",
+          "titleAr",
+          "subjectCode",
+          "unitCode",
+          "lessonCode",
+          "teacherTrackCode",
+          "existingDeckId",
+          "rowCount"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportFace": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageSource": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "file",
+                  "url"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "image",
+          "imageSource",
+          "imageUrl"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportRequest": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "$ref": "#/components/schemas/ImportFormat"
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6990511
+          },
+          "deckId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "publish": {
+            "type": "boolean"
+          },
+          "cards": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlashcardImportCard"
+            }
+          }
+        },
+        "required": [
+          "format",
+          "fileName",
+          "contentBase64",
+          "dryRun"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportResult": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "totalRows": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "decks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlashcardImportDeck"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlashcardImportRow"
+            }
+          },
+          "requiredImages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportError"
+            }
+          },
+          "createdDeckIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdCardIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skippedRows": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "dryRun",
+          "totalRows",
+          "decks",
+          "rows",
+          "requiredImages",
+          "errors",
+          "createdDeckIds",
+          "createdCardIds",
+          "skippedRows"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportResultEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/FlashcardImportResult"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "FlashcardImportRow": {
+        "type": "object",
+        "properties": {
+          "rowNumber": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "deckRef": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "front": {
+            "$ref": "#/components/schemas/FlashcardImportFace"
+          },
+          "back": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FlashcardImportFace"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alreadyImported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rowNumber",
+          "deckRef",
+          "position",
+          "front",
+          "back",
+          "alreadyImported"
+        ],
+        "additionalProperties": false
+      },
       "FlashcardStats": {
         "type": "object",
         "properties": {
@@ -7569,6 +7928,37 @@
           "error"
         ],
         "additionalProperties": false
+      },
+      "ImageFetchRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "ImageFromUrlRequest": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "kind": {
+            "default": "flashcard",
+            "$ref": "#/components/schemas/MediaKind"
+          }
+        },
+        "required": [
+          "url"
+        ]
       },
       "ImportError": {
         "type": "object",
@@ -20558,6 +20948,68 @@
         }
       }
     },
+    "/api/v1/admin/uploads/from-url": {
+      "post": {
+        "operationId": "adminUploadFromUrl",
+        "tags": [
+          "admin-uploads"
+        ],
+        "description": "Downloads an image from an https link (Google Drive and Dropbox share links are converted) and processes it like an upload. Private, loopback and link-local addresses are refused; at most 3 redirects, 15 s and 10 MB; PNG, JPEG, WebP or GIF by content. Poll GET /uploads/{id} until ready.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageFromUrlRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaFileEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/uploads/fetch-url": {
+      "post": {
+        "operationId": "adminFetchImageUrl",
+        "tags": [
+          "admin-uploads"
+        ],
+        "description": "The image behind a link (same rules as from-url), returned base64 and not stored: the admin composes it into a rendered card face.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageFetchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FetchedImageEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/uploads/{id}": {
       "get": {
         "operationId": "adminGetUpload",
@@ -23594,6 +24046,61 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdminDeckEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/flashcards/import/template": {
+      "get": {
+        "operationId": "adminFlashcardImportTemplate",
+        "tags": [
+          "admin-flashcards"
+        ],
+        "description": "The flashcard import layout with four example rows, as CSV or XLSX (with an «تعليمات» sheet).",
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/components/schemas/ImportFormat"
+            },
+            "in": "query",
+            "name": "format",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/flashcards/import": {
+      "post": {
+        "operationId": "adminImportFlashcards",
+        "tags": [
+          "admin-flashcards"
+        ],
+        "description": "One row per card; a face is text, an image (file name or https link) or both. A dry run validates and lists the rows; the real run takes the media ids of the faces the admin rendered and uploaded, creates the decks it needs and appends the cards in one transaction. Rows imported before (same content, same deck) are skipped.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashcardImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlashcardImportResultEnvelope"
                 }
               }
             }

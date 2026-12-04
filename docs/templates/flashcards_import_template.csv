@@ -1,0 +1,6 @@
+﻿deck_ref,education_level_code,subject_code,unit_code,lesson_code,teacher_track_code,deck_title,order,front_text,front_image,back_text,back_image
+newton,grade-12,physics,unit-1,lesson-1,,قوانين نيوتن,1,ما نص **قانون نيوتن الثاني**؟,,"القوة المحصلة = الكتلة × التسارع
+F = m × a",
+newton,grade-12,physics,unit-1,lesson-1,,قوانين نيوتن,2,,newton.png,إسحاق نيوتن (1643–1727),
+newton,grade-12,physics,unit-1,lesson-1,,قوانين نيوتن,3,,https://example.com/cards/summary.png,,
+newton,grade-12,physics,unit-1,lesson-1,,قوانين نيوتن,4,ما اسم هذا الجهاز؟,https://drive.google.com/file/d/FILE_ID/view?usp=sharing,الأميتر: يقيس شدة التيار الكهربائي,

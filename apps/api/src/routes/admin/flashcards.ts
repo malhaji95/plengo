@@ -11,6 +11,10 @@ import {
   createCardBodySchema,
   createDeckBodySchema,
   deletedSchema,
+  flashcardImportBodySchema,
+  flashcardImportResultSchema,
+  flashcardImportTemplateQuerySchema,
+  IMPORT_MAX_BYTES,
   questionFreeBodySchema,
   questionReorderBodySchema,
   questionStatusBodySchema,
@@ -46,6 +50,41 @@ export function adminFlashcardRoutes(c: Container): FastifyPluginAsyncZod {
         },
       },
       async (request) => ok(await f.adminList(request.query)),
+    );
+    app.get(
+      '/flashcards/import/template',
+      {
+        schema: {
+          operationId: 'adminFlashcardImportTemplate',
+          description:
+            'The flashcard import layout with four example rows, as CSV or XLSX (with an «تعليمات» sheet).',
+          tags,
+          querystring: flashcardImportTemplateQuerySchema,
+        },
+      },
+      async (request, reply) => {
+        const file = c.flashcardImport.template(request.query.format);
+        return reply
+          .header('content-type', file.contentType)
+          .header('content-disposition', `attachment; filename="${file.filename}"`)
+          .header('cache-control', 'no-store')
+          .send(file.body);
+      },
+    );
+    app.post(
+      '/flashcards/import',
+      {
+        bodyLimit: Math.ceil((IMPORT_MAX_BYTES * 4) / 3) + 256 * 1024,
+        schema: {
+          operationId: 'adminImportFlashcards',
+          description:
+            'One row per card; a face is text, an image (file name or https link) or both. A dry run validates and lists the rows; the real run takes the media ids of the faces the admin rendered and uploaded, creates the decks it needs and appends the cards in one transaction. Rows imported before (same content, same deck) are skipped.',
+          tags,
+          body: flashcardImportBodySchema,
+          response: { 200: successEnvelope(flashcardImportResultSchema) },
+        },
+      },
+      async (request) => ok(await c.flashcardImport.importCards(actor(request), request.body)),
     );
     app.get(
       '/decks/:id',

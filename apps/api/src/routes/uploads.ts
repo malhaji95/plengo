@@ -4,6 +4,9 @@ import { z } from 'zod';
 import {
   createUploadBodySchema,
   createUploadResponseSchema,
+  fetchedImageSchema,
+  imageFetchBodySchema,
+  imageFromUrlBodySchema,
   mediaFileSchema,
   successEnvelope,
 } from '@plengo/contracts';
@@ -67,6 +70,47 @@ export function uploadRoutes(c: Container, audience: 'student' | 'admin'): Fasti
       },
       async (request) => ok(await c.uploadService.complete(actorOf(request), request.params.id)),
     );
+
+    if (audience === 'admin') {
+      // Image links in the flashcard import (and anywhere an admin pastes one): the API downloads them.
+      const linkLimit = {
+        rateLimit: {
+          max: 1200,
+          timeWindow: HOUR,
+          keyGenerator: (request: FastifyRequest) => request.auth?.userId ?? request.ip,
+        },
+      };
+      app.post(
+        '/uploads/from-url',
+        {
+          config: linkLimit,
+          schema: {
+            operationId: 'adminUploadFromUrl',
+            description:
+              'Downloads an image from an https link (Google Drive and Dropbox share links are converted) and processes it like an upload. Private, loopback and link-local addresses are refused; at most 3 redirects, 15 s and 10 MB; PNG, JPEG, WebP or GIF by content. Poll GET /uploads/{id} until ready.',
+            tags,
+            body: imageFromUrlBodySchema,
+            response: { 200: successEnvelope(mediaFileSchema) },
+          },
+        },
+        async (request) => ok(await c.uploadService.fromUrl(actorOf(request), request.body)),
+      );
+      app.post(
+        '/uploads/fetch-url',
+        {
+          config: linkLimit,
+          schema: {
+            operationId: 'adminFetchImageUrl',
+            description:
+              'The image behind a link (same rules as from-url), returned base64 and not stored: the admin composes it into a rendered card face.',
+            tags,
+            body: imageFetchBodySchema,
+            response: { 200: successEnvelope(fetchedImageSchema) },
+          },
+        },
+        async (request) => ok(await c.uploadService.fetchUrl(actorOf(request), request.body.url)),
+      );
+    }
 
     app.get(
       '/uploads/:id',
