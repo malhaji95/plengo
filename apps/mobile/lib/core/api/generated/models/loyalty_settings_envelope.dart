@@ -10,10 +10,14 @@ part 'loyalty_settings_envelope.g.dart';
 
 @JsonSerializable()
 class LoyaltySettingsEnvelope {
-  const LoyaltySettingsEnvelope({required this.success, required this.data, required this.error});
-
+  const LoyaltySettingsEnvelope({
+    required this.success,
+    required this.data,
+    required this.error,
+  });
+  
   factory LoyaltySettingsEnvelope.fromJson(Map<String, Object?> json) => _$LoyaltySettingsEnvelopeFromJson(json);
-
+  
   final bool success;
   final LoyaltySettings data;
   final dynamic error;

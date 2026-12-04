@@ -10,10 +10,14 @@ part 'admin_diagram_page_envelope.g.dart';
 
 @JsonSerializable()
 class AdminDiagramPageEnvelope {
-  const AdminDiagramPageEnvelope({required this.success, required this.data, required this.error});
-
+  const AdminDiagramPageEnvelope({
+    required this.success,
+    required this.data,
+    required this.error,
+  });
+  
   factory AdminDiagramPageEnvelope.fromJson(Map<String, Object?> json) => _$AdminDiagramPageEnvelopeFromJson(json);
-
+  
   final bool success;
   final AdminDiagramPage data;
   final dynamic error;

@@ -15,9 +15,9 @@ class DiagramLabelResult {
     required this.isCorrect,
     required this.acceptedAnswers,
   });
-
+  
   factory DiagramLabelResult.fromJson(Map<String, Object?> json) => _$DiagramLabelResultFromJson(json);
-
+  
   final String labelId;
   final int number;
   @JsonKey(includeIfNull: true)

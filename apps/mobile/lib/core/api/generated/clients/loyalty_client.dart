@@ -30,7 +30,9 @@ abstract class LoyaltyClient {
 
   /// Spends points. `unlock_deck` opens the deck at once (ALREADY_ENTITLED if it is already open); `custom` is recorded for the admin. INSUFFICIENT_POINTS when the balance is short.
   @POST('/api/v1/loyalty/rewards/{id}/redeem')
-  Future<LoyaltyRedeemResultEnvelope> redeemLoyaltyReward({@Path('id') required String id});
+  Future<LoyaltyRedeemResultEnvelope> redeemLoyaltyReward({
+    @Path('id') required String id,
+  });
 
   @GET('/api/v1/loyalty/redemptions')
   Future<LoyaltyRedemptionListEnvelope> listMyLoyaltyRedemptions();

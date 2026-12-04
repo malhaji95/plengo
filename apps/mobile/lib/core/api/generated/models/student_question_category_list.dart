@@ -11,11 +11,13 @@ part 'student_question_category_list.g.dart';
 
 @JsonSerializable()
 class StudentQuestionCategoryList {
-  const StudentQuestionCategoryList({required this.items, required this.uncategorized});
-
-  factory StudentQuestionCategoryList.fromJson(Map<String, Object?> json) =>
-      _$StudentQuestionCategoryListFromJson(json);
-
+  const StudentQuestionCategoryList({
+    required this.items,
+    required this.uncategorized,
+  });
+  
+  factory StudentQuestionCategoryList.fromJson(Map<String, Object?> json) => _$StudentQuestionCategoryListFromJson(json);
+  
   final List<StudentQuestionCategory> items;
   final Uncategorized uncategorized;
 

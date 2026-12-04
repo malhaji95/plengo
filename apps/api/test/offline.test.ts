@@ -336,8 +336,9 @@ describe('offline catalog and packs (§22.1, §22.3)', () => {
   it('questions packs carry the category tree (global and the subject’s own) for offline filters', async () => {
     const w = await world();
     const other = await world();
-    const globals = (await adminCall<{ id: string; code: string }[]>('GET', '/question-categories?globalOnly=true'))
-      .data;
+    const globals = (
+      await adminCall<{ id: string; code: string }[]>('GET', '/question-categories?globalOnly=true')
+    ).data;
     const explain = globals.find((c) => c.code === 'explain')!;
     const child = (
       await adminCall<{ id: string }>('POST', '/question-categories', {
@@ -370,7 +371,13 @@ describe('offline catalog and packs (§22.1, §22.3)', () => {
     type CategoryItem = {
       type: string;
       id: string;
-      category: { id: string; subjectId: string | null; parentId: string | null; code: string; nameAr: string };
+      category: {
+        id: string;
+        subjectId: string | null;
+        parentId: string | null;
+        code: string;
+        nameAr: string;
+      };
     };
     const items = (
       await call<{ items: (Item & CategoryItem)[] }>(s, 'GET', `/offline/packs/${questions.packKey}/items`)
@@ -380,18 +387,24 @@ describe('offline catalog and packs (§22.1, §22.3)', () => {
       parentId: explain.id,
       nameAr: 'علل كيميائياً',
     });
-    expect(items.find((i) => i.id === explain.id)!.category).toMatchObject({ subjectId: null, parentId: null });
-    expect((items.find((i) => i.id === w.free.id)!.question as unknown as { categoryId: string }).categoryId).toBe(
-      child.id,
-    );
+    expect(items.find((i) => i.id === explain.id)!.category).toMatchObject({
+      subjectId: null,
+      parentId: null,
+    });
+    expect(
+      (items.find((i) => i.id === w.free.id)!.question as unknown as { categoryId: string }).categoryId,
+    ).toBe(child.id);
 
     // Renaming a category is an update: a new pack version, and only that item changed.
     expect(
-      (await adminCall('PATCH', `/question-categories/${child.id}`, { nameAr: 'علل كيميائياً (معدّل)' })).status,
+      (await adminCall('PATCH', `/question-categories/${child.id}`, { nameAr: 'علل كيميائياً (معدّل)' }))
+        .status,
     ).toBe(200);
     const after = (await call<Manifest>(s, 'GET', `/offline/packs/${questions.packKey}/manifest`)).data;
     expect(after.version).not.toBe(manifest.version);
-    const changed = after.items.filter((i) => manifest.items.find((m) => m.id === i.id)?.version !== i.version);
+    const changed = after.items.filter(
+      (i) => manifest.items.find((m) => m.id === i.id)?.version !== i.version,
+    );
     expect(changed.map((i) => i.id)).toEqual([child.id]);
 
     // A pack without questions (the deck's) carries no categories.

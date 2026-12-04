@@ -8,10 +8,15 @@ part 'practice_diagram_label.g.dart';
 
 @JsonSerializable()
 class PracticeDiagramLabel {
-  const PracticeDiagramLabel({required this.id, required this.number, required this.x, required this.y});
-
+  const PracticeDiagramLabel({
+    required this.id,
+    required this.number,
+    required this.x,
+    required this.y,
+  });
+  
   factory PracticeDiagramLabel.fromJson(Map<String, Object?> json) => _$PracticeDiagramLabelFromJson(json);
-
+  
   final String id;
   final int number;
   @JsonKey(includeIfNull: true)

@@ -78,6 +78,52 @@ class LocalAttemptStore {
   Future<List<String>> mistakeIds() async => [for (final r in await db.select(db.localMistakes).get()) r.questionId];
 }
 
+/// Diagrams checked from downloaded packs (v3 §9), kept until the server has re-graded them (which
+/// counts them toward the daily goal, as offline attempts are).
+class LocalDiagramCheckStore {
+  LocalDiagramCheckStore(this.db);
+
+  final AppDatabase db;
+
+  Future<void> add({
+    required String id,
+    required String diagramId,
+    required Map<int, String> answers,
+    required int checkedAt,
+  }) => db
+      .into(db.localDiagramChecks)
+      .insert(
+        LocalDiagramChecksCompanion.insert(
+          id: id,
+          diagramId: diagramId,
+          answers: jsonEncode([
+            for (final MapEntry(key: number, value: answer) in answers.entries)
+              if (answer.trim().isNotEmpty) {'number': number, 'answer': answer.trim()},
+          ]),
+          checkedAt: checkedAt,
+        ),
+      );
+
+  Future<List<LocalDiagramCheckRow>> pending() =>
+      (db.select(db.localDiagramChecks)..orderBy([(t) => OrderingTerm.asc(t.checkedAt)])).get();
+
+  /// The upload body of a queued check.
+  OfflineDiagramCheck payload(LocalDiagramCheckRow r) => OfflineDiagramCheck(
+    clientCheckId: r.id,
+    diagramId: r.diagramId,
+    answers: [
+      for (final a in (jsonDecode(r.answers) as List).cast<Map<String, Object?>>())
+        Answers2(number: a['number']! as int, answer: a['answer']! as String),
+    ],
+    checkedAt: DateTime.fromMillisecondsSinceEpoch(r.checkedAt, isUtc: true),
+  );
+
+  Future<void> remove(Iterable<String> ids) {
+    final list = ids.toList();
+    return list.isEmpty ? Future.value() : (db.delete(db.localDiagramChecks)..where((t) => t.id.isIn(list))).go();
+  }
+}
+
 /// The attempts API with offline packs behind it (spec §22.6): quizzes held in downloaded packs run
 /// on the device (instant grading online or offline); random practice and "اختبر أخطائي" are
 /// built from pack questions when the server cannot be reached. Everything else goes to the server.
@@ -489,19 +535,31 @@ class OfflineLearningRepository extends LearningRepository {
 
 /// Uploads offline attempts (§22.6): idempotent by client id; the server re-grades and its result
 /// becomes authoritative, so the local mistakes mirror of those questions is dropped afterwards.
+/// Diagram checks made offline (v3 §9) go in the same requests and leave the queue once answered.
 class OfflineAttemptSync {
-  OfflineAttemptSync({required this.client, required this.local});
+  OfflineAttemptSync({required this.client, required this.local, this.diagramChecks});
 
   final ApiClient client;
   final LocalAttemptStore local;
+  final LocalDiagramCheckStore? diagramChecks;
 
   Future<int> push() => guardApi(() async {
     var sent = 0;
     while (true) {
       final rows = (await local.pending()).take(20).toList();
-      if (rows.isEmpty) return sent;
+      final checks = (await diagramChecks?.pending() ?? const <LocalDiagramCheckRow>[]).take(100).toList();
+      if (rows.isEmpty && checks.isEmpty) return sent;
       final attempts = [for (final r in rows) OfflineAttempt.fromJson(jsonDecode(r.payload!) as Map<String, Object?>)];
-      final result = (await client.api.offline.syncOffline(body: OfflineSyncRequest(attempts: attempts))).data;
+      final result = (await client.api.offline.syncOffline(
+        body: OfflineSyncRequest(
+          attempts: attempts,
+          diagramChecks: checks.isEmpty ? null : [for (final c in checks) diagramChecks!.payload(c)],
+        ),
+      )).data;
+      // Accepted or refused for good (locked, gone): either way the server has answered.
+      final answered = {for (final o in result.diagramChecks ?? const <OfflineDiagramCheckOutcome>[]) o.clientCheckId};
+      await diagramChecks?.remove(checks.map((c) => c.id).where(answered.contains));
+      if (rows.isEmpty && answered.isEmpty) return sent;
       for (final outcome in result.results) {
         final row = rows.firstWhere((r) => r.id == '$localAttemptPrefix${outcome.clientAttemptId}');
         await local.markSynced(row.id, outcome.attemptId);

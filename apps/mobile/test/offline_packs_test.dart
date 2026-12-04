@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -9,6 +10,7 @@ import 'package:plengo/core/api/api_client.dart';
 import 'package:plengo/core/api/api_exception.dart';
 import 'package:plengo/core/api/generated/export.dart';
 import 'package:plengo/core/auth/token_store.dart';
+import 'package:plengo/core/catalog/catalog_repository.dart';
 import 'package:plengo/core/content/question_repository.dart';
 import 'package:plengo/core/db/app_database.dart';
 import 'package:plengo/core/offline/local_learning.dart';
@@ -17,9 +19,11 @@ import 'package:plengo/core/offline/offline_repositories.dart';
 import 'package:plengo/core/offline/pack_downloader.dart';
 import 'package:plengo/core/offline/pack_files.dart';
 import 'package:plengo/core/offline/pack_store.dart';
+import 'package:plengo/features/diagrams/diagram_repository.dart';
 import 'package:plengo/features/reports/report_sheet.dart';
 
 import 'api_client_test.dart' show ok;
+import 'helpers.dart' as h;
 
 const subject = '11111111-1111-4111-8111-111111111111';
 const unit = '22222222-2222-4222-8222-222222222222';
@@ -36,6 +40,7 @@ class PackServer implements HttpClientAdapter {
   var normalizationVersion = 1;
   Map<String, Object?> Function(RequestOptions o)? leases;
   Map<String, Object?> Function(RequestOptions o)? sync;
+  Map<String, Object?>? outline;
   bool offline = false;
   final reports = <Map<String, Object?>>[];
   Duration imageDelay = Duration.zero;
@@ -80,6 +85,8 @@ class PackServer implements HttpClientAdapter {
       });
     } else if (path.endsWith('/licenses/refresh')) {
       json = leases!(o);
+    } else if (path == '/api/v1/subjects/$subject' && outline != null) {
+      json = ok(outline!);
     } else if (path.endsWith('/offline/sync')) {
       json = sync!(o);
     } else if (path == '/api/v1/reports') {
@@ -219,6 +226,61 @@ Map<String, Object?> categoryItem(
     'sortOrder': sortOrder,
   },
 };
+
+/// A diagram item (v3 §9): label 1 «النواة», label 2 «الميتوكوندريا» / «المتقدرة» (its key folded ة → ه
+/// as the server sends it), label 3 «إنزيم».
+Map<String, Object?> diagramItem(String id, {bool free = true, String? lessonId, int version = 1, int sortOrder = 0}) =>
+    {
+      'type': 'diagram',
+      'id': id,
+      'version': version,
+      'question': null,
+      'deck': null,
+      'card': null,
+      'quiz': null,
+      'category': null,
+      'diagram': {
+        'id': id,
+        'subjectId': subject,
+        'teacherTrackId': null,
+        'unitId': unit,
+        'lessonId': lessonId,
+        'titleAr': 'رسمة $id',
+        'isFree': free,
+        'sortOrder': sortOrder,
+        'image': image('$id-img', version: version),
+        'labels': [
+          {
+            'id': '$id-l2',
+            'number': 2,
+            'x': null,
+            'y': null,
+            'acceptedAnswers': [
+              {'original': 'الميتوكوندريا', 'normalized': 'الميتوكوندريا', 'normalizationVersion': 1},
+              {'original': 'المتقدرة', 'normalized': 'المتقدره', 'normalizationVersion': 1},
+            ],
+          },
+          {
+            'id': '$id-l1',
+            'number': 1,
+            'x': 0.25,
+            'y': 0.5,
+            'acceptedAnswers': [
+              {'original': 'النواة', 'normalized': 'النواه', 'normalizationVersion': 1},
+            ],
+          },
+          {
+            'id': '$id-l3',
+            'number': 3,
+            'x': null,
+            'y': null,
+            'acceptedAnswers': [
+              {'original': 'إنزيم', 'normalized': 'انزيم', 'normalizationVersion': 1},
+            ],
+          },
+        ],
+      },
+    };
 
 OfflinePack packOf(String key, {String kind = 'deck', bool premium = false, String? deckId = 'd1'}) => OfflinePack(
   packKey: key,
@@ -707,6 +769,228 @@ void main() {
         draw(const AttemptFilters(subjectId: subject, categoryIds: ['compare'], lessonIds: [l1])),
         throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
       );
+    });
+  });
+
+  group('diagrams offline (v3 §9)', () {
+    const diagramsKey = 'subject:$subject:$unit:diagrams';
+    const l1 = 'aaaaaaaa-1111-4111-8111-000000000001';
+    const l2 = 'aaaaaaaa-1111-4111-8111-000000000002';
+    late LocalDiagramCheckStore checks;
+    var ids = 0;
+    setUp(() {
+      checks = LocalDiagramCheckStore(db);
+      ids = 0;
+    });
+    OfflineDiagramRepository repo({int seed = 1}) => OfflineDiagramRepository(
+      client,
+      content: content(),
+      checks: checks,
+      clock: () => now,
+      random: Random(seed),
+      newId: () => 'cccccccc-0000-4000-8000-00000000000${ids++}',
+    );
+
+    DiagramScope scopeOf({String? unitId, String? lessonIds}) =>
+        (subjectId: subject, teacherTrackId: null, unitId: unitId, lessonIds: lessonIds);
+
+    Future<void> serveDiagrams({int normalizationVersion = 1}) async {
+      server.normalizationVersion = normalizationVersion;
+      server.items
+        ..['g1'] = diagramItem('g1', lessonId: l1)
+        ..['g2'] = diagramItem('g2', lessonId: l2, sortOrder: 1);
+      server.packs[diagramsKey] = ['g1', 'g2'];
+      server.imageDelay = const Duration(milliseconds: 5);
+      await download(diagramsKey, kind: 'diagrams');
+    }
+
+    test('a diagrams pack brings each image through the image pool; gone diagrams take theirs along', () async {
+      await serveDiagrams();
+      expect(server.calls.where((c) => c.uri.host == 'cdn.test').map((c) => c.uri.pathSegments.last), [
+        'g1-img-1',
+        'g2-img-1',
+      ]);
+      expect(server.maxImagesInFlight, 2); // fetched together, like card images
+      server.offline = true;
+      expect(utf8.decode((await content().image('g1-img'))!), 'image:g1-img-1');
+      expect((await content().diagrams(subjectId: subject)).map((d) => d.diagram.id), ['g1', 'g2']);
+
+      server.offline = false;
+      server.packs[diagramsKey] = ['g2'];
+      await download(diagramsKey, kind: 'diagrams');
+      expect(await content().image('g1-img'), isNull);
+      expect((await content().diagrams(subjectId: subject)).map((d) => d.diagram.id), ['g2']);
+    });
+
+    test('offline: counts and a session drawn at random from the downloaded diagrams', () async {
+      await serveDiagrams();
+      server.offline = true;
+      final r = repo();
+      final all = await r.list(scopeOf(unitId: unit));
+      expect((all.accessibleCount, all.lockedCount, all.totalCount), (2, 0, 2));
+      expect(all.items.map((d) => (d.id, d.labelCount, d.locked)), [('g1', 3, false), ('g2', 3, false)]);
+      expect((await r.list(scopeOf(lessonIds: l2))).items.map((d) => d.id), ['g2']);
+
+      final one = await r.start(const DiagramPracticeRequest(subjectId: subject, lessonIds: [l1, l2], count: 1));
+      expect(one.diagrams, hasLength(1));
+      expect(one.availableCount, 2);
+      // Different draws pick different diagrams: the order is random.
+      final picks = {
+        for (var seed = 0; seed < 12; seed++)
+          (await repo(
+            seed: seed,
+          ).start(const DiagramPracticeRequest(subjectId: subject, unitId: unit, count: 2))).diagrams.first.id,
+      };
+      expect(picks, {'g1', 'g2'});
+
+      final d = one.diagrams.single;
+      // The image is on the device (no URL); labels in number order with their positions.
+      expect(isLocalDiagramImage(d.image), isTrue);
+      expect(d.image.mediaId, '${d.id}-img');
+      expect(d.labels.map((l) => (l.number, l.x, l.y)), [(1, 0.25, 0.5), (2, null, null), (3, null, null)]);
+
+      // Nothing downloaded for this choice: the network error stands.
+      await expectLater(
+        r.start(const DiagramPracticeRequest(subjectId: subject, lessonIds: ['other'], count: 1)),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+    });
+
+    test('a local check normalises like the server (tashkeel, alef, ة → ه), queues it and syncs it once', () async {
+      await serveDiagrams();
+      server.offline = true;
+      final result = await repo().check('g1', {1: ' النُّواة ', 2: 'المتقدره', 3: ''});
+      expect((result.diagramId, result.correctCount, result.totalCount), ('g1', 2, 3));
+      expect(
+        [for (final l in result.labels) (l.number, l.answer, l.isCorrect)],
+        [
+          (1, 'النُّواة', true),
+          (2, 'المتقدره', true),
+          (3, null, false), // blank is wrong
+        ],
+      );
+      expect(result.labels[1].acceptedAnswers, ['الميتوكوندريا', 'المتقدرة']);
+      final alef = await repo().check('g2', {3: 'أنزيم', 2: 'الميتوكندريا'});
+      expect([for (final l in alef.labels) l.isCorrect], [false, false, true]);
+      expect(await checks.pending(), hasLength(2));
+
+      server.offline = false;
+      final sent = <Map<String, Object?>>[];
+      server.sync = (o) {
+        final body = jsonDecode(jsonEncode(o.data)) as Map<String, Object?>;
+        sent.add(body);
+        return ok({
+          'results': <Object?>[],
+          'diagramChecks': [
+            for (final c in (body['diagramChecks']! as List).cast<Map<String, Object?>>())
+              {
+                'clientCheckId': c['clientCheckId'],
+                'status': 'accepted',
+                'reason': null,
+                'correctCount': 1,
+                'totalCount': 3,
+              },
+          ],
+        });
+      };
+      final sync = OfflineAttemptSync(client: client, local: LocalAttemptStore(db), diagramChecks: checks);
+      await sync.push();
+      expect(sent, hasLength(1));
+      expect(sent.single['attempts'], isEmpty);
+      expect(sent.single['diagramChecks'], [
+        {
+          'clientCheckId': 'cccccccc-0000-4000-8000-000000000000',
+          'diagramId': 'g1',
+          'answers': [
+            {'number': 1, 'answer': 'النُّواة'},
+            {'number': 2, 'answer': 'المتقدره'},
+          ],
+          'checkedAt': DateTime.fromMillisecondsSinceEpoch(now, isUtc: true).toIso8601String(),
+        },
+        {
+          'clientCheckId': 'cccccccc-0000-4000-8000-000000000001',
+          'diagramId': 'g2',
+          'answers': [
+            {'number': 3, 'answer': 'أنزيم'},
+            {'number': 2, 'answer': 'الميتوكندريا'},
+          ],
+          'checkedAt': DateTime.fromMillisecondsSinceEpoch(now, isUtc: true).toIso8601String(),
+        },
+      ]);
+      expect(await checks.pending(), isEmpty);
+      await sync.push();
+      expect(sent, hasLength(1)); // nothing is sent twice
+    });
+
+    test('the subject outline is remembered, so the diagrams setup can list units and lessons offline', () async {
+      final outline = SubjectOutline(
+        subject: h.subject(subject, 'علم الأحياء'),
+        units: [
+          const UnitWithLessons(
+            id: unit,
+            subjectId: subject,
+            code: 'u1',
+            titleAr: 'الخلية',
+            sortOrder: 0,
+            lessons: [Lesson(id: l1, subjectId: subject, unitId: unit, code: 'l1', titleAr: 'النواة', sortOrder: 0)],
+          ),
+        ],
+        lessons: const [],
+        tracks: const [],
+        access: h.permanentAccess,
+        questionCount: h.noQuestions,
+        deckCount: h.noQuestions,
+        quizCount: h.noQuestions,
+      );
+      server.outline = jsonDecode(jsonEncode(outline)) as Map<String, Object?>;
+      final catalog = CatalogRepository(client, db: db);
+      expect((await catalog.outline(subject)).units.single.titleAr, 'الخلية');
+      server.offline = true;
+      final cached = await catalog.outline(subject);
+      expect(cached.units.single.lessons.single.id, l1);
+      // Nothing remembered (or no local database): the network error stands.
+      await expectLater(
+        CatalogRepository(client).outline(subject),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+      await db.wipe(); // logout clears it
+      await expectLater(
+        catalog.outline(subject),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+    });
+
+    test('the diagram key matches the server’s: the normaliser, then ة → ه', () {
+      expect(diagramAnswerKey('النُّواة'), 'النواه');
+      expect(diagramAnswerKey('إنزيم'), 'انزيم');
+      expect(diagramAnswerKey('  المادة   الوراثية '), 'الماده الوراثيه');
+      expect(diagramAnswerKey('مستوى'), 'مستوي');
+    });
+
+    test('premium diagrams need a lease; another normalizer version or no download checks online', () async {
+      server.items['g3'] = diagramItem('g3', free: false, lessonId: l1);
+      server.packs[diagramsKey] = ['g3'];
+      await download(diagramsKey, kind: 'diagrams', premium: true);
+      server.offline = true;
+      await expectLater(
+        repo().list(scopeOf(unitId: unit)),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+      await store.putLease('subject:$subject', now + 60000, now);
+      expect((await repo().list(scopeOf(unitId: unit))).accessibleCount, 1);
+
+      server.offline = false;
+      await serveDiagrams(normalizationVersion: 2);
+      server.offline = true;
+      await expectLater(
+        repo().check('g1', {1: 'النواة'}),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+      await expectLater(
+        repo().check('unknown', {1: 'النواة'}),
+        throwsA(isA<ApiException>().having((e) => e.code, 'code', 'NETWORK_ERROR')),
+      );
+      expect(await checks.pending(), isEmpty);
     });
   });
 

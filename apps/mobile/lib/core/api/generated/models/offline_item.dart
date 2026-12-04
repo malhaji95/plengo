@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'offline_card.dart';
 import 'offline_deck.dart';
+import 'offline_diagram.dart';
 import 'offline_item_type.dart';
 import 'offline_question.dart';
 import 'offline_question_category.dart';
@@ -24,10 +25,11 @@ class OfflineItem {
     required this.card,
     required this.quiz,
     required this.category,
+    required this.diagram,
   });
-
+  
   factory OfflineItem.fromJson(Map<String, Object?> json) => _$OfflineItemFromJson(json);
-
+  
   final OfflineItemType type;
   final String id;
   final int version;
@@ -41,6 +43,8 @@ class OfflineItem {
   final OfflineQuiz? quiz;
   @JsonKey(includeIfNull: true)
   final OfflineQuestionCategory? category;
+  @JsonKey(includeIfNull: true)
+  final OfflineDiagram? diagram;
 
   Map<String, Object?> toJson() => _$OfflineItemToJson(this);
 }

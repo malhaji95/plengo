@@ -134,6 +134,13 @@
       "when": 1795000696697,
       "tag": "0018_diagrams_loyalty",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796397271804,
+      "tag": "0019_offline_diagram_checks",
+      "breakpoints": true
     }
   ]
 }

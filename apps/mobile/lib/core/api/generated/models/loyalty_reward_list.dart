@@ -10,10 +10,13 @@ part 'loyalty_reward_list.g.dart';
 
 @JsonSerializable()
 class LoyaltyRewardList {
-  const LoyaltyRewardList({required this.balance, required this.items});
-
+  const LoyaltyRewardList({
+    required this.balance,
+    required this.items,
+  });
+  
   factory LoyaltyRewardList.fromJson(Map<String, Object?> json) => _$LoyaltyRewardListFromJson(json);
-
+  
   final int balance;
   final List<LoyaltyReward> items;
 

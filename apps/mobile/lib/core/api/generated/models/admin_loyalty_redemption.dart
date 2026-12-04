@@ -27,9 +27,9 @@ class AdminLoyaltyRedemption {
     required this.studentName,
     required this.handledByAdminId,
   });
-
+  
   factory AdminLoyaltyRedemption.fromJson(Map<String, Object?> json) => _$AdminLoyaltyRedemptionFromJson(json);
-
+  
   final String id;
   final String rewardId;
   final String titleAr;

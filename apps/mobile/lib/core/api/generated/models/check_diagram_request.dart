@@ -10,10 +10,12 @@ part 'check_diagram_request.g.dart';
 
 @JsonSerializable()
 class CheckDiagramRequest {
-  const CheckDiagramRequest({required this.answers});
-
+  const CheckDiagramRequest({
+    required this.answers,
+  });
+  
   factory CheckDiagramRequest.fromJson(Map<String, Object?> json) => _$CheckDiagramRequestFromJson(json);
-
+  
   final List<Answers> answers;
 
   Map<String, Object?> toJson() => _$CheckDiagramRequestToJson(this);

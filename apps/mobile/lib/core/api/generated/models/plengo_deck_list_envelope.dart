@@ -10,10 +10,14 @@ part 'plengo_deck_list_envelope.g.dart';
 
 @JsonSerializable()
 class PlengoDeckListEnvelope {
-  const PlengoDeckListEnvelope({required this.success, required this.data, required this.error});
-
+  const PlengoDeckListEnvelope({
+    required this.success,
+    required this.data,
+    required this.error,
+  });
+  
   factory PlengoDeckListEnvelope.fromJson(Map<String, Object?> json) => _$PlengoDeckListEnvelopeFromJson(json);
-
+  
   final bool success;
   final PlengoDeckList data;
   final dynamic error;

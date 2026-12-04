@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:plengo/app/providers.dart';
@@ -9,6 +11,7 @@ import 'package:plengo/features/access/redeem_screen.dart';
 import 'package:plengo/features/diagrams/diagram_repository.dart';
 import 'package:plengo/features/diagrams/diagram_results.dart';
 import 'package:plengo/features/diagrams/diagram_session.dart';
+import 'package:plengo/features/diagrams/diagram_widgets.dart';
 import 'package:plengo/features/diagrams/diagrams_screen.dart';
 
 import 'helpers.dart';
@@ -113,6 +116,7 @@ void main() {
     void Function(MockDiagramRepository repo)? arrange,
     String location = '${Routes.practiceDiagrams}?subjectId=bio',
     Size size = const Size(390, 844),
+    List<Override> overrides = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -135,7 +139,7 @@ void main() {
         ).thenAnswer((_) async => [catalogSubject('bio', 'علم الأحياء'), catalogSubject('chem', 'الكيمياء')]);
         when(() => c.outline('bio')).thenAnswer((_) async => outline);
       },
-      extraOverrides: [diagramRepositoryProvider.overrideWithValue(repo)],
+      extraOverrides: [diagramRepositoryProvider.overrideWithValue(repo), ...overrides],
     );
     app.container.read(routerProvider).go(location);
     await tester.pumpAndSettle();
@@ -345,6 +349,38 @@ void main() {
     await tapKey(tester, 'diagrams.start');
     expect(find.text('تحتاج إلى اتصال بالإنترنت'), findsOneWidget);
     expect(find.byType(DiagramSession), findsNothing);
+  });
+
+  testWidgets('a session drawn from a downloaded pack shows the image stored on the device (v3 §9)', (tester) async {
+    PracticeDiagram local(PracticeDiagram d) => PracticeDiagram(
+      id: d.id,
+      subjectId: d.subjectId,
+      unitId: d.unitId,
+      lessonId: d.lessonId,
+      titleAr: d.titleAr,
+      image: CardImage(mediaId: d.image.mediaId, cacheKey: '', fullUrl: '', thumbUrl: '', width: 800, height: 600),
+      labels: d.labels,
+      contentVersion: 1,
+    );
+    await open(
+      tester,
+      arrange: (r) => when(() => r.start(any())).thenAnswer(
+        (_) async => DiagramPractice(
+          diagrams: [for (final d in diagrams) local(d)],
+          availableCount: 2,
+          lockedCount: 0,
+          urlsExpireAt: '',
+        ),
+      ),
+      overrides: [
+        offlineDiagramImageProvider('md1').overrideWith((ref) async => Uint8List.fromList([1, 2, 3])),
+      ],
+    );
+    await tapKey(tester, 'diagrams.start');
+    expect(find.text('local-image:3'), findsOneWidget);
+    expect(find.text('img:md1'), findsNothing);
+    // The markers are drawn over it as online.
+    expect(find.byType(DiagramMarker), findsWidgets);
   });
 
   testWidgets('offline before the outline loads: a full error state', (tester) async {

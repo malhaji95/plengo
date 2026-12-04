@@ -19,9 +19,9 @@ class UserDeckWrite {
     this.templateKey,
     this.deletedAt,
   });
-
+  
   factory UserDeckWrite.fromJson(Map<String, Object?> json) => _$UserDeckWriteFromJson(json);
-
+  
   final String id;
   final String name;
   @JsonKey(includeIfNull: false)

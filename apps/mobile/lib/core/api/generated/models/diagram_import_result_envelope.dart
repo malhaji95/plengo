@@ -10,11 +10,14 @@ part 'diagram_import_result_envelope.g.dart';
 
 @JsonSerializable()
 class DiagramImportResultEnvelope {
-  const DiagramImportResultEnvelope({required this.success, required this.data, required this.error});
-
-  factory DiagramImportResultEnvelope.fromJson(Map<String, Object?> json) =>
-      _$DiagramImportResultEnvelopeFromJson(json);
-
+  const DiagramImportResultEnvelope({
+    required this.success,
+    required this.data,
+    required this.error,
+  });
+  
+  factory DiagramImportResultEnvelope.fromJson(Map<String, Object?> json) => _$DiagramImportResultEnvelopeFromJson(json);
+  
   final bool success;
   final DiagramImportResult data;
   final dynamic error;

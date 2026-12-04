@@ -9888,6 +9888,210 @@
         ],
         "additionalProperties": false
       },
+      "OfflineDiagram": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "teacherTrackId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unitId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lessonId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "isFree": {
+            "type": "boolean"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "image": {
+            "$ref": "#/components/schemas/OfflineImage"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfflineDiagramLabel"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "teacherTrackId",
+          "unitId",
+          "lessonId",
+          "titleAr",
+          "isFree",
+          "sortOrder",
+          "image",
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "OfflineDiagramCheck": {
+        "type": "object",
+        "properties": {
+          "clientCheckId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "diagramId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "answers": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "answer": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "number",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "clientCheckId",
+          "diagramId",
+          "answers",
+          "checkedAt"
+        ],
+        "additionalProperties": false
+      },
+      "OfflineDiagramCheckOutcome": {
+        "type": "object",
+        "properties": {
+          "clientCheckId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "rejected"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "correctCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "totalCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "clientCheckId",
+          "status",
+          "reason",
+          "correctCount",
+          "totalCount"
+        ],
+        "additionalProperties": false
+      },
+      "OfflineDiagramLabel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "acceptedAnswers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfflineAcceptedAnswer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "x",
+          "y",
+          "acceptedAnswers"
+        ],
+        "additionalProperties": false
+      },
       "OfflineImage": {
         "type": "object",
         "properties": {
@@ -10005,6 +10209,16 @@
                 "type": "null"
               }
             ]
+          },
+          "diagram": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfflineDiagram"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -10015,7 +10229,8 @@
           "deck",
           "card",
           "quiz",
-          "category"
+          "category",
+          "diagram"
         ],
         "additionalProperties": false
       },
@@ -10073,7 +10288,8 @@
           "deck",
           "card",
           "quiz",
-          "category"
+          "category",
+          "diagram"
         ]
       },
       "OfflineLease": {
@@ -10317,7 +10533,8 @@
           "questions",
           "decks",
           "quizzes",
-          "deck"
+          "deck",
+          "diagrams"
         ]
       },
       "OfflineQuestion": {
@@ -10753,6 +10970,13 @@
             "items": {
               "$ref": "#/components/schemas/OfflineAttempt"
             }
+          },
+          "diagramChecks": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfflineDiagramCheck"
+            }
           }
         },
         "required": [
@@ -10767,6 +10991,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OfflineSyncOutcome"
+            }
+          },
+          "diagramChecks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfflineDiagramCheckOutcome"
             }
           }
         },

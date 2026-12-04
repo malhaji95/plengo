@@ -18,9 +18,9 @@ class DeckCards {
     required this.previewLimit,
     required this.urlsExpireAt,
   });
-
+  
   factory DeckCards.fromJson(Map<String, Object?> json) => _$DeckCardsFromJson(json);
-
+  
   final StudentDeck deck;
   final List<StudentCard> cards;
   final bool previewOnly;

@@ -20,9 +20,9 @@ class DiagramImportPreview {
     required this.imageFile,
     required this.labels,
   });
-
+  
   factory DiagramImportPreview.fromJson(Map<String, Object?> json) => _$DiagramImportPreviewFromJson(json);
-
+  
   final String ref;
   final String titleAr;
   final String subjectCode;

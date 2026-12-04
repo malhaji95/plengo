@@ -16,9 +16,9 @@ class AdminDiagramLabel {
     required this.answers,
     required this.sortOrder,
   });
-
+  
   factory AdminDiagramLabel.fromJson(Map<String, Object?> json) => _$AdminDiagramLabelFromJson(json);
-
+  
   final String id;
   final int number;
   @JsonKey(includeIfNull: true)

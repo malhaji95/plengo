@@ -53,9 +53,14 @@ class PackStore {
 
   Future<void> putItems(String key, List<OfflineItem> items) => db.batch((b) {
     for (final i in items) {
-      final free = i.question?.isFree ?? i.deck?.isFree ?? i.quiz?.isFree ?? true;
+      final free = i.question?.isFree ?? i.deck?.isFree ?? i.quiz?.isFree ?? i.diagram?.isFree ?? true;
       final body =
-          i.question?.toJson() ?? i.deck?.toJson() ?? i.card?.toJson() ?? i.quiz?.toJson() ?? i.category?.toJson();
+          i.question?.toJson() ??
+          i.deck?.toJson() ??
+          i.card?.toJson() ??
+          i.quiz?.toJson() ??
+          i.category?.toJson() ??
+          i.diagram?.toJson();
       b.insert(
         db.offlineItems,
         OfflineItemsCompanion.insert(

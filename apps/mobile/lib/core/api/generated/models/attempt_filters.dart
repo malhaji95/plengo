@@ -22,9 +22,9 @@ class AttemptFilters {
     this.allQuestions,
     this.questionIds,
   });
-
+  
   factory AttemptFilters.fromJson(Map<String, Object?> json) => _$AttemptFiltersFromJson(json);
-
+  
   @JsonKey(includeIfNull: false)
   final String? subjectId;
   @JsonKey(includeIfNull: false)

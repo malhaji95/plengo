@@ -6,7 +6,9 @@ part of 'offline_question_category.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-OfflineQuestionCategory _$OfflineQuestionCategoryFromJson(Map<String, dynamic> json) => OfflineQuestionCategory(
+OfflineQuestionCategory _$OfflineQuestionCategoryFromJson(
+  Map<String, dynamic> json,
+) => OfflineQuestionCategory(
   id: json['id'] as String,
   subjectId: json['subjectId'] as String?,
   parentId: json['parentId'] as String?,
@@ -15,7 +17,9 @@ OfflineQuestionCategory _$OfflineQuestionCategoryFromJson(Map<String, dynamic> j
   sortOrder: (json['sortOrder'] as num).toInt(),
 );
 
-Map<String, dynamic> _$OfflineQuestionCategoryToJson(OfflineQuestionCategory instance) => <String, dynamic>{
+Map<String, dynamic> _$OfflineQuestionCategoryToJson(
+  OfflineQuestionCategory instance,
+) => <String, dynamic>{
   'id': instance.id,
   'subjectId': instance.subjectId,
   'parentId': instance.parentId,

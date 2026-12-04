@@ -16,9 +16,9 @@ class DiagramPractice {
     required this.lockedCount,
     required this.urlsExpireAt,
   });
-
+  
   factory DiagramPractice.fromJson(Map<String, Object?> json) => _$DiagramPracticeFromJson(json);
-
+  
   final List<PracticeDiagram> diagrams;
   final int availableCount;
   final int lockedCount;

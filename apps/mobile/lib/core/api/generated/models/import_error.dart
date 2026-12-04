@@ -8,10 +8,14 @@ part 'import_error.g.dart';
 
 @JsonSerializable()
 class ImportError {
-  const ImportError({required this.rowNumber, required this.field, required this.message});
-
+  const ImportError({
+    required this.rowNumber,
+    required this.field,
+    required this.message,
+  });
+  
   factory ImportError.fromJson(Map<String, Object?> json) => _$ImportErrorFromJson(json);
-
+  
   final int rowNumber;
   @JsonKey(includeIfNull: true)
   final String? field;

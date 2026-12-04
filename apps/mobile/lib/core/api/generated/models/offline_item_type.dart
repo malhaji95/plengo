@@ -15,7 +15,9 @@ enum OfflineItemType {
   @JsonValue('quiz')
   quiz('quiz'),
   @JsonValue('category')
-  category('category');
+  category('category'),
+  @JsonValue('diagram')
+  diagram('diagram');
 
   const OfflineItemType(this.json);
 
@@ -23,10 +25,8 @@ enum OfflineItemType {
   String toJson() {
     final value = json;
     if (value == null) {
-      throw StateError(
-        'Cannot convert enum value with null JSON representation to String. '
-        'This usually happens for \$unknown or @JsonValue(null) entries.',
-      );
+      throw StateError('Cannot convert enum value with null JSON representation to String. '
+          'This usually happens for \$unknown or @JsonValue(null) entries.');
     }
     return value as String;
   }

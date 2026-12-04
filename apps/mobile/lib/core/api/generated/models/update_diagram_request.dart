@@ -18,9 +18,9 @@ class UpdateDiagramRequest {
     this.imageMediaId,
     this.labels,
   });
-
+  
   factory UpdateDiagramRequest.fromJson(Map<String, Object?> json) => _$UpdateDiagramRequestFromJson(json);
-
+  
   @JsonKey(includeIfNull: false)
   final String? unitId;
   @JsonKey(includeIfNull: false)

@@ -10,10 +10,14 @@ part 'loyalty_ledger_page_envelope.g.dart';
 
 @JsonSerializable()
 class LoyaltyLedgerPageEnvelope {
-  const LoyaltyLedgerPageEnvelope({required this.success, required this.data, required this.error});
-
+  const LoyaltyLedgerPageEnvelope({
+    required this.success,
+    required this.data,
+    required this.error,
+  });
+  
   factory LoyaltyLedgerPageEnvelope.fromJson(Map<String, Object?> json) => _$LoyaltyLedgerPageEnvelopeFromJson(json);
-
+  
   final bool success;
   final LoyaltyLedgerPage data;
   final dynamic error;

@@ -14,9 +14,9 @@ class NotificationPreferences {
     required this.reminderTime,
     required this.reviewReminder,
   });
-
+  
   factory NotificationPreferences.fromJson(Map<String, Object?> json) => _$NotificationPreferencesFromJson(json);
-
+  
   final bool learning;
   final bool promotions;
   final String reminderTime;

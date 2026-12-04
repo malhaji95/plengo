@@ -16,9 +16,9 @@ class Today {
     required this.streak,
     required this.week,
   });
-
+  
   factory Today.fromJson(Map<String, Object?> json) => _$TodayFromJson(json);
-
+  
   final int dueCards;
   final int goal;
   final int done;

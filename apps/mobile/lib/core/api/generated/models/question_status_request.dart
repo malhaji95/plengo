@@ -10,10 +10,12 @@ part 'question_status_request.g.dart';
 
 @JsonSerializable()
 class QuestionStatusRequest {
-  const QuestionStatusRequest({required this.status});
-
+  const QuestionStatusRequest({
+    required this.status,
+  });
+  
   factory QuestionStatusRequest.fromJson(Map<String, Object?> json) => _$QuestionStatusRequestFromJson(json);
-
+  
   final QuestionStatusRequestStatus status;
 
   Map<String, Object?> toJson() => _$QuestionStatusRequestToJson(this);

@@ -18,9 +18,9 @@ class PlengoDeckGroup {
     required this.subjectSortOrder,
     required this.decks,
   });
-
+  
   factory PlengoDeckGroup.fromJson(Map<String, Object?> json) => _$PlengoDeckGroupFromJson(json);
-
+  
   final String subjectId;
   final String subjectNameAr;
   final String subjectCode;

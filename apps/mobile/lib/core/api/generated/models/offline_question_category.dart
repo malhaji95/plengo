@@ -16,9 +16,9 @@ class OfflineQuestionCategory {
     required this.nameAr,
     required this.sortOrder,
   });
-
+  
   factory OfflineQuestionCategory.fromJson(Map<String, Object?> json) => _$OfflineQuestionCategoryFromJson(json);
-
+  
   final String id;
   @JsonKey(includeIfNull: true)
   final String? subjectId;

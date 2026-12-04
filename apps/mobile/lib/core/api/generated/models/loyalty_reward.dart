@@ -23,9 +23,9 @@ class LoyaltyReward {
     required this.affordable,
     required this.sortOrder,
   });
-
+  
   factory LoyaltyReward.fromJson(Map<String, Object?> json) => _$LoyaltyRewardFromJson(json);
-
+  
   final String id;
   final String titleAr;
   @JsonKey(includeIfNull: true)

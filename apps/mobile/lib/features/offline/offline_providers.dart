@@ -50,8 +50,16 @@ final offlineContentProvider = Provider<OfflineContent>(
 
 final localAttemptStoreProvider = Provider<LocalAttemptStore>((ref) => LocalAttemptStore(ref.watch(databaseProvider)));
 
+final localDiagramCheckStoreProvider = Provider<LocalDiagramCheckStore>(
+  (ref) => LocalDiagramCheckStore(ref.watch(databaseProvider)),
+);
+
 final offlineAttemptSyncProvider = Provider<OfflineAttemptSync>(
-  (ref) => OfflineAttemptSync(client: ref.watch(apiClientProvider), local: ref.watch(localAttemptStoreProvider)),
+  (ref) => OfflineAttemptSync(
+    client: ref.watch(apiClientProvider),
+    local: ref.watch(localAttemptStoreProvider),
+    diagramChecks: ref.watch(localDiagramCheckStoreProvider),
+  ),
 );
 
 final packsProvider = StreamProvider<List<OfflinePackRow>>((ref) => ref.watch(packStoreProvider).watchPacks());

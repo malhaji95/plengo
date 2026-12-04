@@ -28,7 +28,9 @@ abstract class DiagramsClient {
 
   /// Up to `count` random accessible diagrams of the scope with signed image URLs and their labels (numbers and marker positions, never answers).
   @POST('/api/v1/diagrams/practice')
-  Future<DiagramPracticeEnvelope> startDiagramPractice({@Body() required DiagramPracticeRequest body});
+  Future<DiagramPracticeEnvelope> startDiagramPractice({
+    @Body() required DiagramPracticeRequest body,
+  });
 
   /// Grades the typed names (normalised like written answers) and reveals every label’s accepted answers. Counts toward the daily goal.
   @POST('/api/v1/diagrams/{id}/check')

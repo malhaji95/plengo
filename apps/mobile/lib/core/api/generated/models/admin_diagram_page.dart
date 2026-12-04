@@ -10,10 +10,14 @@ part 'admin_diagram_page.g.dart';
 
 @JsonSerializable()
 class AdminDiagramPage {
-  const AdminDiagramPage({required this.items, required this.nextCursor, required this.totalCount});
-
+  const AdminDiagramPage({
+    required this.items,
+    required this.nextCursor,
+    required this.totalCount,
+  });
+  
   factory AdminDiagramPage.fromJson(Map<String, Object?> json) => _$AdminDiagramPageFromJson(json);
-
+  
   final List<AdminDiagram> items;
   @JsonKey(includeIfNull: true)
   final String? nextCursor;

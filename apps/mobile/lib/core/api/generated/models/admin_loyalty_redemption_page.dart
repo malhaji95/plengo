@@ -10,10 +10,13 @@ part 'admin_loyalty_redemption_page.g.dart';
 
 @JsonSerializable()
 class AdminLoyaltyRedemptionPage {
-  const AdminLoyaltyRedemptionPage({required this.items, required this.nextCursor});
-
+  const AdminLoyaltyRedemptionPage({
+    required this.items,
+    required this.nextCursor,
+  });
+  
   factory AdminLoyaltyRedemptionPage.fromJson(Map<String, Object?> json) => _$AdminLoyaltyRedemptionPageFromJson(json);
-
+  
   final List<AdminLoyaltyRedemption> items;
   @JsonKey(includeIfNull: true)
   final String? nextCursor;

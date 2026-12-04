@@ -85,9 +85,12 @@ class LeaseManager {
       if (packScopeKey(p) != scopeKey) continue;
       final items = await store.itemsOf(p.packKey);
       final premium = items.values.where((i) => !i.isFree).toList();
-      for (final card in premium.where((i) => i.type == 'card')) {
-        final c = OfflineCard.fromJson(jsonDecode(card.json) as Map<String, Object?>);
-        for (final media in [c.front.mediaId, ?c.back?.mediaId]) {
+      for (final item in premium.where((i) => i.type == 'card' || i.type == 'diagram')) {
+        final json = jsonDecode(item.json) as Map<String, Object?>;
+        final mediaIds = item.type == 'card'
+            ? [OfflineCard.fromJson(json).front.mediaId, ?OfflineCard.fromJson(json).back?.mediaId]
+            : [OfflineDiagram.fromJson(json).image.mediaId];
+        for (final media in mediaIds) {
           final f = await store.file(p.packKey, media);
           if (f == null) continue;
           await store.removeFile(p.packKey, media);
@@ -114,6 +117,19 @@ class PackQuestion {
   final OfflineQuestion question;
 
   /// False for written questions from a pack built with another normalizer version (§22.6).
+  final bool canGradeLocally;
+}
+
+/// A diagram from a pack (v3 §9) with what local checks need.
+class PackDiagram {
+  const PackDiagram(this.diagram, {required this.version, required this.canGradeLocally});
+
+  final OfflineDiagram diagram;
+
+  /// The diagram's content version (the item version of the pack manifest).
+  final int version;
+
+  /// False when the pack was built with another normalizer version: checks go online (§22.6).
   final bool canGradeLocally;
 }
 
@@ -195,6 +211,43 @@ class OfflineContent {
     return categoryTreeOrder(rows);
   }
 
+  PackDiagram _diagram(OfflinePackRow p, OfflineItemRow i) => PackDiagram(
+    OfflineDiagram.fromJson(jsonDecode(i.json) as Map<String, Object?>),
+    version: i.version,
+    canGradeLocally: (p.normalizationVersion ?? ArabicNormalizer.version) == ArabicNormalizer.version,
+  );
+
+  /// Usable diagrams of one subject scope (v3 §9) in reading order: of one unit, or of any of
+  /// [lessonIds]. Only diagrams whose image is on the device are returned.
+  Future<List<PackDiagram>> diagrams({
+    required String subjectId,
+    String? teacherTrackId,
+    String? unitId,
+    Set<String>? lessonIds,
+  }) async {
+    final out = <PackDiagram>[];
+    for (final (p, i) in await _usableOf('diagram')) {
+      final pd = _diagram(p, i);
+      final d = pd.diagram;
+      if (d.subjectId != subjectId ||
+          d.teacherTrackId != teacherTrackId ||
+          (unitId != null && d.unitId != unitId) ||
+          (lessonIds != null && !lessonIds.contains(d.lessonId))) {
+        continue;
+      }
+      if (await store.anyFile(d.image.mediaId) == null) continue;
+      out.add(pd);
+    }
+    return out..sort((a, b) => a.diagram.sortOrder.compareTo(b.diagram.sortOrder));
+  }
+
+  Future<PackDiagram?> diagram(String id) async {
+    for (final (p, i) in await store.itemById(id)) {
+      if (i.type == 'diagram' && await _usable(p, i)) return _diagram(p, i);
+    }
+    return null;
+  }
+
   Future<OfflineQuiz?> quiz(String id) async {
     for (final (p, i) in await store.itemById(id)) {
       if (i.type == 'quiz' && await _usable(p, i)) {
@@ -273,6 +326,36 @@ Set<String> expandCategoryIds(Iterable<String> ids, List<OfflineQuestionCategory
     }
   }
   return out;
+}
+
+/// The diagram comparison key (v3 §9), as the server's `diagramAnswerKey`: the written-answer
+/// normaliser, then ة → ه (diagrams only).
+String diagramAnswerKey(String s) => ArabicNormalizer.normalize(s).replaceAll('ة', 'ه');
+
+/// Checks a diagram like the server (v3 §9): each label's typed name against its accepted answers'
+/// keys; a blank or missing name is wrong. Labels in number order.
+DiagramCheckResult gradeDiagramLocally(OfflineDiagram d, Map<int, String> answers) {
+  final labels = [...d.labels]..sort((a, b) => a.number.compareTo(b.number));
+  final results = [
+    for (final l in labels)
+      () {
+        final given = answers[l.number]?.trim() ?? '';
+        final key = given.isEmpty ? '' : diagramAnswerKey(given);
+        return DiagramLabelResult(
+          labelId: l.id,
+          number: l.number,
+          answer: given.isEmpty ? null : given,
+          isCorrect: key.isNotEmpty && l.acceptedAnswers.any((a) => a.normalized == key),
+          acceptedAnswers: [for (final a in l.acceptedAnswers) a.original],
+        );
+      }(),
+  ];
+  return DiagramCheckResult(
+    diagramId: d.id,
+    correctCount: results.where((r) => r.isCorrect).length,
+    totalCount: results.length,
+    labels: results,
+  );
 }
 
 /// Grades like the server (spec §14, §22.6): the correct option, or the written answer normalized

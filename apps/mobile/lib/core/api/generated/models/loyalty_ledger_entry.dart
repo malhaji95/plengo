@@ -19,9 +19,9 @@ class LoyaltyLedgerEntry {
     required this.note,
     required this.createdAt,
   });
-
+  
   factory LoyaltyLedgerEntry.fromJson(Map<String, Object?> json) => _$LoyaltyLedgerEntryFromJson(json);
-
+  
   final String id;
   final int delta;
   final LoyaltyReason reason;

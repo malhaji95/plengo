@@ -20,9 +20,9 @@ class StudentDiagram {
     required this.locked,
     required this.sortOrder,
   });
-
+  
   factory StudentDiagram.fromJson(Map<String, Object?> json) => _$StudentDiagramFromJson(json);
-
+  
   final String id;
   final String subjectId;
   @JsonKey(includeIfNull: true)

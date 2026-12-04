@@ -5425,6 +5425,45 @@ export interface components {
             sortOrder: number;
             cardIds: string[];
         };
+        OfflineDiagram: {
+            id: string;
+            subjectId: string;
+            teacherTrackId: string | null;
+            unitId: string | null;
+            lessonId: string | null;
+            titleAr: string;
+            isFree: boolean;
+            sortOrder: number;
+            image: components["schemas"]["OfflineImage"];
+            labels: components["schemas"]["OfflineDiagramLabel"][];
+        };
+        OfflineDiagramCheck: {
+            /** Format: uuid */
+            clientCheckId: string;
+            /** Format: uuid */
+            diagramId: string;
+            answers: {
+                number: number;
+                answer: string;
+            }[];
+            /** Format: date-time */
+            checkedAt: string;
+        };
+        OfflineDiagramCheckOutcome: {
+            clientCheckId: string;
+            /** @enum {string} */
+            status: "accepted" | "rejected";
+            reason: string | null;
+            correctCount: number | null;
+            totalCount: number | null;
+        };
+        OfflineDiagramLabel: {
+            id: string;
+            number: number;
+            x: number | null;
+            y: number | null;
+            acceptedAnswers: components["schemas"]["OfflineAcceptedAnswer"][];
+        };
         OfflineImage: {
             mediaId: string;
             version: number;
@@ -5442,6 +5481,7 @@ export interface components {
             card: components["schemas"]["OfflineCard"] | null;
             quiz: components["schemas"]["OfflineQuiz"] | null;
             category: components["schemas"]["OfflineQuestionCategory"] | null;
+            diagram: components["schemas"]["OfflineDiagram"] | null;
         };
         OfflineItemsPage: {
             items: components["schemas"]["OfflineItem"][];
@@ -5455,7 +5495,7 @@ export interface components {
             error: null;
         };
         /** @enum {string} */
-        OfflineItemType: "question" | "deck" | "card" | "quiz" | "category";
+        OfflineItemType: "question" | "deck" | "card" | "quiz" | "category" | "diagram";
         OfflineLease: {
             /** @enum {string} */
             scopeType: "subject" | "teacher_track";
@@ -5510,7 +5550,7 @@ export interface components {
             premium: boolean;
         };
         /** @enum {string} */
-        OfflinePackKind: "questions" | "decks" | "quizzes" | "deck";
+        OfflinePackKind: "questions" | "decks" | "quizzes" | "deck" | "diagrams";
         OfflineQuestion: {
             id: string;
             /** @enum {string} */
@@ -5590,9 +5630,11 @@ export interface components {
         };
         OfflineSyncRequest: {
             attempts: components["schemas"]["OfflineAttempt"][];
+            diagramChecks?: components["schemas"]["OfflineDiagramCheck"][];
         };
         OfflineSyncResult: {
             results: components["schemas"]["OfflineSyncOutcome"][];
+            diagramChecks?: components["schemas"]["OfflineDiagramCheckOutcome"][];
         };
         OfflineSyncResultEnvelope: {
             /** @constant */

@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/api/generated/export.dart';
 import '../../shared/ui/ui.dart';
-import '../flashcards/card_face.dart' show cardImageBuilderProvider;
+import '../flashcards/card_face.dart' show cardImageBuilderProvider, localImageBuilderProvider;
+import 'diagram_repository.dart';
 
-/// Diagram practice is online only.
+/// Offline, diagram practice works from downloaded packs only (v3 §9, spec §22); without them (or on
+/// the web) this line shows.
 const diagramsOfflineText = 'تحتاج إلى اتصال بالإنترنت';
 
 /// The Arabic text of a failed diagram call: the offline line for network errors, else the server's.
@@ -137,6 +139,15 @@ class DiagramImageView extends ConsumerWidget {
     final w = img.width, h = img.height;
     final ratio = w != null && h != null && w > 0 && h > 0 ? w / h : 4 / 3;
     final build = ref.watch(cardImageBuilderProvider);
+    final local = ref.watch(localImageBuilderProvider);
+    // A diagram drawn from a downloaded pack has its image on the device.
+    Widget image() => !isLocalDiagramImage(img)
+        ? build(context, img)
+        : switch (ref.watch(offlineDiagramImageProvider(img.mediaId))) {
+            AsyncValue(value: final bytes?) => local(context, bytes),
+            AsyncValue(isLoading: true) => const Center(child: CircularProgressIndicator()),
+            _ => const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
+          };
     return Semantics(
       image: true,
       label: 'رسمة: ${diagram.titleAr}',
@@ -159,7 +170,7 @@ class DiagramImageView extends ConsumerWidget {
                   builder: (context, box) => Stack(
                     fit: StackFit.expand,
                     children: [
-                      build(context, img),
+                      image(),
                       for (final l in diagram.labels)
                         if (l.x != null && l.y != null)
                           Positioned(
