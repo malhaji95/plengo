@@ -364,3 +364,10 @@ figcaption {
   border-radius: 1mm;
   padding: 0 1mm;
 }
+table.pairs {
+  width: 70%;
+  margin: 1.5mm 0 1mm;
+}
+code {
+  white-space: nowrap;
+}
