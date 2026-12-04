@@ -1,0 +1,366 @@
+@font-face {
+  font-family: 'Montserrat Arabic';
+  src: url('../../apps/admin/public/fonts/MontserratArabic-Regular.otf') format('opentype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Montserrat Arabic';
+  src: url('../../apps/admin/public/fonts/MontserratArabic-SemiBold.otf') format('opentype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Montserrat Arabic';
+  src: url('../../apps/admin/public/fonts/MontserratArabic-Bold.otf') format('opentype');
+  font-weight: 700;
+}
+
+:root {
+  --brand: #0a6fb5;
+  --brand-soft: #e6f1fa;
+  --ink: #1b1b1b;
+  --muted: #5d6673;
+  --line: #d9dee5;
+  --tip: #e9f7ec;
+  --tip-line: #2f9a4a;
+  --warn: #fff3e0;
+  --warn-line: #e08a00;
+  --app: #fff9d6;
+  --app-line: #d4a900;
+  --note: #eef2f7;
+}
+
+@page {
+  size: A4;
+  margin: 17mm 16mm 18mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Montserrat Arabic', sans-serif;
+    font-size: 9pt;
+    color: #7a828c;
+  }
+  @top-right {
+    content: 'دليل لوحة تحكم بلينغو';
+    font-family: 'Montserrat Arabic', sans-serif;
+    font-size: 8pt;
+    color: #9aa1aa;
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-center {
+    content: none;
+  }
+  @top-right {
+    content: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  direction: rtl;
+}
+body {
+  margin: 0;
+  font-family: 'Montserrat Arabic', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* Cover */
+.cover {
+  page: cover;
+  height: 297mm;
+  width: 210mm;
+  position: relative;
+  background: #ffd23f;
+  overflow: hidden;
+  break-after: page;
+}
+.cover .band {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 92mm;
+  background: var(--brand);
+}
+.cover .logo {
+  position: absolute;
+  top: 34mm;
+  right: 22mm;
+  width: 70mm;
+}
+.cover h1 {
+  position: absolute;
+  top: 92mm;
+  right: 22mm;
+  left: 22mm;
+  margin: 0;
+  font-size: 34pt;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.cover .sub {
+  position: absolute;
+  top: 132mm;
+  right: 22mm;
+  left: 22mm;
+  font-size: 14pt;
+  color: #3a3a3a;
+}
+.cover .meta {
+  position: absolute;
+  bottom: 30mm;
+  right: 22mm;
+  color: #fff;
+  font-size: 12pt;
+  line-height: 1.9;
+}
+.cover .dots span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Headings */
+h2 {
+  break-before: page;
+  font-size: 19pt;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0 0 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid var(--brand);
+}
+h2 .num {
+  display: inline-block;
+  min-width: 11mm;
+  margin-inline-end: 2mm;
+  padding: 0 2mm;
+  border-radius: 2mm;
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+  font-size: 15pt;
+}
+h3 {
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 6mm 0 2mm;
+  break-after: avoid;
+}
+h4 {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 4mm 0 1mm;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 2.5mm;
+}
+.lead {
+  font-size: 11.5pt;
+  color: #333;
+}
+.mk {
+  font-size: 1px;
+  color: #fff;
+}
+
+/* Inline Latin: codes, URLs, emails */
+code,
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+code {
+  font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+  font-size: 8.8pt;
+  background: var(--note);
+  border-radius: 1mm;
+  padding: 0 1mm;
+}
+.ui {
+  font-weight: 600;
+  color: #0b4f80;
+}
+
+/* Lists */
+ul,
+ol {
+  margin: 0 0 3mm;
+  padding-inline-start: 6mm;
+}
+li {
+  margin-bottom: 1mm;
+}
+ol.steps {
+  list-style: none;
+  counter-reset: step;
+  padding-inline-start: 0;
+}
+ol.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 9mm;
+  margin-bottom: 1.8mm;
+}
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  right: 0;
+  top: 0.4mm;
+  width: 6mm;
+  height: 6mm;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 6mm;
+  text-align: center;
+}
+
+/* Callouts */
+.box {
+  border-inline-start: 4px solid;
+  border-radius: 2mm;
+  padding: 2.5mm 4mm;
+  margin: 3mm 0;
+  break-inside: avoid;
+}
+.box > b:first-child {
+  display: block;
+  margin-bottom: 0.5mm;
+}
+.box p:last-child,
+.box ul:last-child {
+  margin-bottom: 0;
+}
+.tip {
+  background: var(--tip);
+  border-color: var(--tip-line);
+}
+.warn {
+  background: var(--warn);
+  border-color: var(--warn-line);
+}
+.app {
+  background: var(--app);
+  border-color: var(--app-line);
+}
+.note {
+  background: var(--note);
+  border-color: #8a99ad;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4mm;
+  font-size: 9.3pt;
+  line-height: 1.6;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 1.4mm 2.2mm;
+  text-align: start;
+  vertical-align: top;
+}
+th {
+  background: var(--brand-soft);
+  font-weight: 700;
+}
+tr {
+  break-inside: avoid;
+}
+td code {
+  white-space: nowrap;
+}
+
+/* Figures */
+figure {
+  margin: 3mm 0 5mm;
+  break-inside: avoid;
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  max-height: 200mm;
+  border: 1px solid var(--line);
+  border-radius: 2mm;
+  box-shadow: 0 1mm 3mm rgba(0, 0, 0, 0.06);
+}
+figure.half img {
+  max-width: 62%;
+}
+figcaption {
+  margin-top: 1.5mm;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+/* TOC */
+.toc h2 {
+  break-before: auto;
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  margin: 0;
+  padding: 1.1mm 0;
+  border-bottom: 1px dotted #c7cdd5;
+  font-size: 10.5pt;
+}
+.toc li .t {
+  flex: 1;
+}
+.toc li .n {
+  color: var(--brand);
+  font-weight: 700;
+  min-width: 9mm;
+}
+.toc li .pn {
+  min-width: 8mm;
+  text-align: left;
+  color: var(--muted);
+}
+.toc a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+.kbd {
+  display: inline-block;
+  border: 1px solid #b9c1cc;
+  border-bottom-width: 2px;
+  border-radius: 1mm;
+  padding: 0 1.2mm;
+  font-size: 8.5pt;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.avoid {
+  break-inside: avoid;
+}
+.sample {
+  direction: rtl;
+  unicode-bidi: isolate;
+  background: var(--note);
+  border-radius: 1mm;
+  padding: 0 1mm;
+}
