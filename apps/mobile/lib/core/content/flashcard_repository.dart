@@ -5,6 +5,10 @@ import '../srs/scheduler.dart';
 import '../srs/srs_key.dart';
 import '../srs/srs_store.dart';
 
+/// What one push sent: how many logs went up, and the loyalty points the server granted for them
+/// (0 when loyalty is off or today's cap is reached).
+typedef SrsPushResult = ({int logs, int pointsEarned});
+
 /// Which decks to list: a subject's general content, or one track, optionally one unit/lesson.
 typedef DeckQuery = ({String subjectId, String? teacherTrackId, String? unitId, String? lessonId});
 
@@ -74,7 +78,7 @@ class FlashcardRepository {
   /// Push pending logs with the current states of their cards; adopt what the server now holds.
   /// [ready] decides whether a card's logs can go now: a student card the server does not know
   /// yet waits for the decks sync; one that no longer exists anywhere is dropped (returns null).
-  Future<int> push(SrsStore store, {Future<bool?> Function(String key)? ready}) => guardApi(() async {
+  Future<SrsPushResult> push(SrsStore store, {Future<bool?> Function(String key)? ready}) => guardApi(() async {
     final pending = await store.pendingLogs();
     final logs = <LocalReviewLog>[];
     final dropped = <String>[];
@@ -88,7 +92,7 @@ class FlashcardRepository {
       }
     }
     if (dropped.isNotEmpty) await store.markSynced(dropped);
-    if (logs.isEmpty) return 0;
+    if (logs.isEmpty) return (logs: 0, pointsEarned: 0);
     final ids = {for (final l in logs) l.flashcardId};
     final states = await store.statesFor(ids);
     final result = (await client.api.srs.syncSrs(
@@ -120,6 +124,6 @@ class FlashcardRepository {
     )).data;
     await store.markSynced(logs.map((l) => l.id));
     await store.mergeServer(_states(result.states));
-    return logs.length;
+    return (logs: logs.length, pointsEarned: result.pointsEarned);
   });
 }

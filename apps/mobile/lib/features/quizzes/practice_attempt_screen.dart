@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/api/generated/export.dart';
 import '../../shared/ui/ui.dart';
+import '../loyalty/loyalty_repository.dart' show loyaltyPointsAnnouncerProvider;
 import '../questions/question_view.dart';
 import 'attempt_widgets.dart';
 import 'quiz_providers.dart';
@@ -78,6 +79,7 @@ class _PracticeAttemptScreenState extends ConsumerState<PracticeAttemptScreen> {
               timeSpentMs: _shownAt.elapsedMilliseconds,
             ),
           );
+      ref.read(loyaltyPointsAnnouncerProvider).announce(result.pointsEarned);
       if (mounted) {
         setState(() {
           _results[_q.questionId] = result;

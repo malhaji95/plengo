@@ -266,7 +266,7 @@ void main() {
         'gone' => null,
         _ => true,
       };
-      expect(await FlashcardRepository(clientWith(adapter)).push(srs, ready: ready), 2);
+      expect(await FlashcardRepository(clientWith(adapter)).push(srs, ready: ready), (logs: 2, pointsEarned: 0));
       final logs = [for (final l in sent!['logs']! as List) l as Map];
       expect(logs.map((l) => (l['id'], l['userCardId'], l['flashcardId'])), [
         ('l1', 'u1', null),

@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/api/generated/export.dart';
+import '../../shared/ui/ui.dart';
 
 /// Loyalty points (V3_PLAN §10): balance and today's cap, rewards to redeem, the history.
 class LoyaltyRepository {
@@ -45,3 +47,36 @@ final loyaltyHistoryProvider = FutureProvider.autoDispose<List<LoyaltyLedgerEntr
 final loyaltyRedemptionsProvider = FutureProvider.autoDispose<List<LoyaltyRedemption>>(
   (ref) => ref.watch(loyaltyRepositoryProvider).redemptions(),
 );
+
+/// Announces points the server just granted (a review sync, a correct check): a short, non-blocking
+/// «+N نقطة» on the open screen, and a fresh summary so the Home ★ chip and the drawer update.
+/// Nothing when N is 0 or loyalty is off.
+class LoyaltyPointsAnnouncer {
+  LoyaltyPointsAnnouncer(this.ref);
+
+  final Ref ref;
+
+  void announce(int? points) {
+    if (points == null || points <= 0 || !ref.read(loyaltyEnabledProvider)) return;
+    ref.invalidate(loyaltySummaryProvider);
+    final messenger = ref.read(scaffoldMessengerKeyProvider).currentState;
+    if (messenger == null) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          key: const Key('loyalty.pointsEarned'),
+          content: Row(
+            children: [
+              Icon(Icons.star_rounded, color: PlengoColors.yellow.base),
+              const SizedBox(width: 8),
+              Text('+$points نقطة'),
+            ],
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
+}
+
+final loyaltyPointsAnnouncerProvider = Provider<LoyaltyPointsAnnouncer>((ref) => LoyaltyPointsAnnouncer(ref));

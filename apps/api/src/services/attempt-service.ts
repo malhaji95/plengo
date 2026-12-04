@@ -72,7 +72,7 @@ export function createAttemptService(deps: {
   config: ConfigService;
   categories: QuestionCategoryService;
   /** A correct practice check may earn loyalty points (v3 §10). */
-  onCorrect?: (userId: string, questionId: string) => Promise<unknown>;
+  onCorrect?: (userId: string, questionId: string) => Promise<number>;
   now?: () => Date;
 }) {
   const {
@@ -560,8 +560,9 @@ export function createAttemptService(deps: {
         await repo.update(tx, id, { lastActivityAt: at });
         return { result, fresh: true };
       });
-      if (checked.fresh && checked.result.isCorrect) await deps.onCorrect?.(userId, questionId);
-      return checked.result;
+      const points =
+        checked.fresh && checked.result.isCorrect ? ((await deps.onCorrect?.(userId, questionId)) ?? 0) : 0;
+      return points > 0 ? { ...checked.result, pointsEarned: points } : checked.result;
     },
 
     /**

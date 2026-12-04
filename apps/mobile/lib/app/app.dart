@@ -16,6 +16,7 @@ class PlengoApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Plengo',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: ref.watch(scaffoldMessengerKeyProvider),
       routerConfig: ref.watch(routerProvider),
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

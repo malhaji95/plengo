@@ -545,11 +545,17 @@ describe('loyalty points (v3 §10)', () => {
     );
     const right = q.data.options.find((o) => o.isCorrect)!.id;
     const wrong = q.data.options.find((o) => !o.isCorrect)!.id;
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    type Checked = { isCorrect: boolean; pointsEarned?: number };
+    const capped = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    expect(capped.data.isCorrect).toBe(true);
+    expect(capped.data.pointsEarned).toBeUndefined();
     expect((await call<Summary>(s, 'GET', '/loyalty')).data.balance).toBe(3);
     await setLoyalty({ dailyCap: 10, pointsPerCorrectQuestion: 2 });
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
-    await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    // The check response carries the points it earned, so the app can show «+N نقطة».
+    const earned = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    expect(earned.data.pointsEarned).toBe(2);
+    const repeat = await call<Checked>(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: right });
+    expect(repeat.data.pointsEarned).toBeUndefined();
     await call(s, 'POST', `/questions/${q.data.id}/check`, { selectedOptionId: wrong });
     expect((await call<Summary>(s, 'GET', '/loyalty')).data).toMatchObject({ balance: 5, earnedToday: 5 });
 

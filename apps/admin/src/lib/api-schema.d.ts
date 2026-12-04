@@ -4297,6 +4297,7 @@ export interface components {
             correctOptionId: string | null;
             correctAnswer: string | null;
             explanation: string | null;
+            pointsEarned?: number;
         };
         CheckResultEnvelope: {
             /** @constant */
