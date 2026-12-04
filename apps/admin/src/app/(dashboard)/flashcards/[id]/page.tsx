@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { selectClass } from '@/components/access/scope-picker';
 import { FormError } from '@/components/form-error';
 import { BulkUpload } from '@/components/flashcards/bulk-upload';
+import { ExcelImport } from '@/components/flashcards/excel-import';
 import { CardPreview } from '@/components/flashcards/card-preview';
 import { ImageUpload, uploadImage } from '@/components/image-upload';
 import { PlacementPicker, type Placement } from '@/components/questions/placement-picker';
@@ -160,6 +161,7 @@ export default function DeckPage() {
         </div>
         <NewCard deckId={id} onCreated={() => void run(async () => {})} />
         <BulkUpload deckId={id} onDone={() => void run(async () => {})} />
+        <ExcelImport deckId={id} onDone={() => void run(async () => {})} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((c, i) => (
             <CardTile

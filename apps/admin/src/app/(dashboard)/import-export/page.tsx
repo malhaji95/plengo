@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { selectClass } from '@/components/access/scope-picker';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
+import { ExcelImport } from '@/components/flashcards/excel-import';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/input';
 import { formatDateTime } from '@/lib/access';
@@ -174,6 +175,13 @@ export default function ImportExportPage() {
       ) : null}
 
       <ExportCard onError={setError} />
+      <Card className="space-y-2">
+        <h2 className="font-semibold">بطاقات الفلاش كاردز</h2>
+        <p className="text-sm text-muted">
+          ملف واحد ينشئ عدة مجموعات أو يضيف إلى الموجودة حسب المكان وعنوان المجموعة (deck_ref يجمع الصفوف).
+        </p>
+        <ExcelImport onDone={() => {}} />
+      </Card>
 
       <Card className="overflow-x-auto p-0">
         <h2 className="p-3 font-semibold">آخر عمليات الاستيراد</h2>

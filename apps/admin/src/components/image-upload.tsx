@@ -21,16 +21,26 @@ export async function uploadImage(kind: Kind, file: File): Promise<string> {
   const put = await fetch(created.uploadUrl, { method: 'PUT', headers: created.headers, body: file });
   if (!put.ok) throw new ApiError('UPLOAD_FAILED', 'تعذر رفع الملف', put.status);
   await unwrap(api.POST('/api/v1/admin/uploads/{id}/complete', { params: { path: { id: created.id } } }));
+  return waitReady(created.id);
+}
 
+/** Waits until the background job has processed an upload; resolves with its id. */
+export async function waitReady(id: string): Promise<string> {
   for (let attempt = 0; attempt < 60; attempt++) {
-    const media = await unwrap(
-      api.GET('/api/v1/admin/uploads/{id}', { params: { path: { id: created.id } } }),
-    );
-    if (media.status === 'ready') return created.id;
+    const media = await unwrap(api.GET('/api/v1/admin/uploads/{id}', { params: { path: { id } } }));
+    if (media.status === 'ready') return id;
     if (media.status === 'failed') throw new ApiError('UPLOAD_FAILED', 'الملف ليس صورة صالحة', 400);
     await new Promise((r) => setTimeout(r, 1000));
   }
   throw new ApiError('UPLOAD_TIMEOUT', 'استغرقت معالجة الصورة وقتاً طويلاً، حاول مجدداً', 0);
+}
+
+/** An image link downloaded and processed by the API (flashcard import). */
+export async function uploadFromUrl(url: string): Promise<string> {
+  const media = await unwrap(
+    api.POST('/api/v1/admin/uploads/from-url', { body: { url, kind: 'flashcard' } }),
+  );
+  return waitReady(media.id);
 }
 
 export function ImageUpload(props: {
