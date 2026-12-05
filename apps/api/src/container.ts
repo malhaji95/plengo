@@ -10,6 +10,7 @@ import { createCouponCrypto } from './lib/coupon-code.js';
 import { createIpHasher } from './lib/crypto.js';
 import { createAccessRepository } from './repositories/access-repository.js';
 import { createFlashcardRepository } from './repositories/flashcard-repository.js';
+import { createReorganizeRepository } from './repositories/reorganize-repository.js';
 import { createAttemptRepository } from './repositories/attempt-repository.js';
 import { createBookmarkRepository } from './repositories/bookmark-repository.js';
 import { createLearningRepository } from './repositories/learning-repository.js';
@@ -70,6 +71,10 @@ import {
   createFlashcardImportService,
   type FlashcardImportService,
 } from './services/flashcard-import-service.js';
+import {
+  createFlashcardReorganizeService,
+  type FlashcardReorganizeService,
+} from './services/flashcard-reorganize-service.js';
 import { createUploadService, type UploadService } from './services/upload-service.js';
 import { createOfflineService, type OfflineService } from './services/offline-service.js';
 import { createHomeService, type HomeService } from './services/home-service.js';
@@ -114,6 +119,7 @@ export interface Container {
   flashcards: FlashcardService;
   diagrams: DiagramService;
   flashcardImport: FlashcardImportService;
+  flashcardReorganize: FlashcardReorganizeService;
   loyalty: LoyaltyService;
   srs: SrsService;
   quizzes: QuizService;
@@ -484,6 +490,18 @@ export function createContainer(
       imports,
       flashcards,
       audit,
+      now: overrides.now,
+    }),
+    flashcardReorganize: createFlashcardReorganizeService({
+      db,
+      repo: createReorganizeRepository(db),
+      structureRepo,
+      teacherRepo,
+      imports,
+      flashcards,
+      freeRules,
+      audit,
+      storage,
       now: overrides.now,
     }),
     loyalty,

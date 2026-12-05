@@ -15,10 +15,15 @@ import {
   flashcardImportResultSchema,
   flashcardImportTemplateQuerySchema,
   IMPORT_MAX_BYTES,
+  moveCardsBodySchema,
+  movedCardsSchema,
   questionFreeBodySchema,
   questionReorderBodySchema,
   questionStatusBodySchema,
   reorderedSchema,
+  reorganizeBodySchema,
+  reorganizeExportQuerySchema,
+  reorganizeResultSchema,
   successEnvelope,
   updateCardBodySchema,
   updateDeckBodySchema,
@@ -85,6 +90,55 @@ export function adminFlashcardRoutes(c: Container): FastifyPluginAsyncZod {
         },
       },
       async (request) => ok(await c.flashcardImport.importCards(actor(request), request.body)),
+    );
+    app.get(
+      '/flashcards/reorganize/export',
+      {
+        schema: {
+          operationId: 'adminExportFlashcardsForReorganize',
+          description:
+            "The cards of a subject's general content or a teacher track (optionally one unit), with the units and lessons, as XLSX (sheets «البطاقات», «الهيكل», «تعليمات») or CSV (cards only), in the layout the re-organisation import reads.",
+          tags,
+          querystring: reorganizeExportQuerySchema,
+        },
+      },
+      async (request, reply) => {
+        const file = await c.flashcardReorganize.exportFile(request.query);
+        return reply
+          .header('content-type', file.contentType)
+          .header('content-disposition', `attachment; filename="${file.filename}"`)
+          .header('cache-control', 'no-store')
+          .send(file.body);
+      },
+    );
+    app.post(
+      '/flashcards/reorganize',
+      {
+        bodyLimit: Math.ceil((IMPORT_MAX_BYTES * 4) / 3) + 256 * 1024,
+        schema: {
+          operationId: 'adminReorganizeFlashcards',
+          description:
+            'Imports an edited export of the same scope: renames, new units/lessons/decks, cards moved between decks (ids kept), reorders and `action=delete`. A dry run lists the changes and the row errors; the real run applies everything in one transaction. Rows absent from the file stay as they are.',
+          tags,
+          body: reorganizeBodySchema,
+          response: { 200: successEnvelope(reorganizeResultSchema) },
+        },
+      },
+      async (request) => ok(await c.flashcardReorganize.reorganize(actor(request), request.body)),
+    );
+    app.post(
+      '/cards/move',
+      {
+        schema: {
+          operationId: 'adminMoveCards',
+          description:
+            'Moves cards of the same subject to the end of another deck. Cards keep their ids (reviews, stars and statistics stay).',
+          tags,
+          body: moveCardsBodySchema,
+          response: { 200: successEnvelope(movedCardsSchema) },
+        },
+      },
+      async (request) => ok(await c.flashcardReorganize.moveCards(actor(request), request.body)),
     );
     app.get(
       '/decks/:id',
