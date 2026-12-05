@@ -1,3 +1,5 @@
+/* global require, __dirname, document, console */
+/* eslint-disable @typescript-eslint/no-require-imports -- a plain Node script (CommonJS) */
 /**
  * Builds plengo_admin_guide_ar.pdf from plengo_admin_guide_ar.html (A4, Chromium via Playwright).
  * Two passes: the first PDF is searched (pdftotext, poppler-utils) for the hidden ZQSnnQZ markers in
