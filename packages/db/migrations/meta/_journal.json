@@ -141,6 +141,13 @@
       "when": 1796397271804,
       "tag": "0019_offline_diagram_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796495668860,
+      "tag": "0020_structure_hidden",
+      "breakpoints": true
     }
   ]
 }

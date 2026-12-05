@@ -110,10 +110,15 @@ export function createCatalogService(deps: {
         deckCounts(subjectScope(subjectId)),
         quizCounts(subjectScope(subjectId)),
       ]);
-      const lessons = lessonRows.map(toLesson);
+      // Hidden units and lessons (and the lessons of a hidden unit) are left out.
+      const visibleUnits = unitRows.filter((u) => !u.isHidden);
+      const lessons = lessonRows.filter((l) => !l.isHidden).map(toLesson);
       return {
         subject: toSubject(subject, storage),
-        units: unitRows.map((u) => ({ ...toUnit(u), lessons: lessons.filter((l) => l.unitId === u.id) })),
+        units: visibleUnits.map((u) => ({
+          ...toUnit(u),
+          lessons: lessons.filter((l) => l.unitId === u.id),
+        })),
         lessons: lessons.filter((l) => l.unitId === null),
         tracks: tracks.map((t) => ({ ...t, hasAccess: ctx.scopeAccess(trackScope(t.id)).hasAccess })),
         access: ctx.scopeAccess(subjectScope(subjectId)),
@@ -125,12 +130,17 @@ export function createCatalogService(deps: {
 
     async unit(unitId: string) {
       const unit = (await repo.getUnit(unitId)) ?? notFound();
+      if (unit.isHidden) notFound();
       await visibleSubject(unit.subjectId);
-      return { ...toUnit(unit), lessons: (await repo.listLessons(unit.subjectId, unit.id)).map(toLesson) };
+      return {
+        ...toUnit(unit),
+        lessons: (await repo.listLessons(unit.subjectId, unit.id)).filter((l) => !l.isHidden).map(toLesson),
+      };
     },
 
     async lesson(lessonId: string): Promise<Lesson> {
       const lesson = (await repo.getLesson(lessonId)) ?? notFound();
+      if (lesson.isHidden || (lesson.unitId && (await repo.getUnit(lesson.unitId))?.isHidden)) notFound();
       await visibleSubject(lesson.subjectId);
       return toLesson(lesson);
     },

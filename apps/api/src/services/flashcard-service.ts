@@ -207,6 +207,12 @@ export function createFlashcardService(deps: {
     const deck = await repo.getDeck(id);
     if (!deck || deck.status !== 'published') notFound();
     await assertVisibleScope({ structureRepo, teacherRepo }, deck!.subjectId, deck!.teacherTrackId);
+    // A deck placed in a hidden unit or lesson is hidden with it.
+    const [unit, lesson] = await Promise.all([
+      deck!.unitId ? structureRepo.getUnit(deck!.unitId) : null,
+      deck!.lessonId ? structureRepo.getLesson(deck!.lessonId) : null,
+    ]);
+    if (unit?.isHidden || lesson?.isHidden) notFound();
     return deck!;
   }
 
@@ -544,6 +550,7 @@ export function createFlashcardService(deps: {
           unitId: q.unitId,
           lessonId: q.lessonId,
           status: 'published',
+          visibleOnly: true,
         }),
         access.context(userId),
       ]);
@@ -593,6 +600,7 @@ export function createFlashcardService(deps: {
           subjectIds: subjectRows.map((s) => s.id),
           generalOnly: true,
           status: 'published',
+          visibleOnly: true,
         }),
         access.context(userId),
       ]);

@@ -1,4 +1,4 @@
-import type { AcademicYear, Faculty, Lesson, Subject, Unit, University } from '@plengo/contracts';
+import type { AcademicYear, AdminLesson, AdminUnit, Faculty, Subject, University } from '@plengo/contracts';
 import type { Db } from '@plengo/db';
 import { AppError } from '../lib/app-error.js';
 import type {
@@ -9,7 +9,14 @@ import type {
 import type { ObjectStorage } from '../storage/storage.js';
 import type { AuditService } from './audit-service.js';
 import { resolveCollegePath, type CollegePathInput } from './college-path.js';
-import { toAcademicYear, toFaculty, toLesson, toSubject, toUnit, toUniversity } from './structure-mappers.js';
+import {
+  toAcademicYear,
+  toAdminLesson,
+  toAdminUnit,
+  toFaculty,
+  toSubject,
+  toUniversity,
+} from './structure-mappers.js';
 
 export interface AdminActor {
   adminId: string;
@@ -330,24 +337,28 @@ export function createStructureService(deps: {
     },
 
     // ---- units ----
-    async listUnits(subjectId: string): Promise<Unit[]> {
-      return (await repo.listUnits(subjectId)).map(toUnit);
+    async listUnits(subjectId: string): Promise<AdminUnit[]> {
+      return (await repo.listUnits(subjectId)).map(toAdminUnit);
     },
 
     async createUnit(actor: AdminActor, input: { subjectId: string; code: string; titleAr: string }) {
       if (!(await repo.getSubject(input.subjectId, { studentVisible: false }))) {
         throw new AppError('VALIDATION_ERROR', { details: { field: 'subjectId' } });
       }
-      return toUnit((await create(actor, 'units', { subjectId: input.subjectId }, input)) as never);
+      return toAdminUnit((await create(actor, 'units', { subjectId: input.subjectId }, input)) as never);
     },
 
-    async updateUnit(actor: AdminActor, id: string, input: Patch<{ code: string; titleAr: string }>) {
-      return toUnit((await update(actor, 'units', id, input)) as never);
+    async updateUnit(
+      actor: AdminActor,
+      id: string,
+      input: Patch<{ code: string; titleAr: string; isHidden: boolean }>,
+    ) {
+      return toAdminUnit((await update(actor, 'units', id, input)) as never);
     },
 
     // ---- lessons ----
-    async listLessons(subjectId: string, unitId?: string): Promise<Lesson[]> {
-      return (await repo.listLessons(subjectId, unitId)).map(toLesson);
+    async listLessons(subjectId: string, unitId?: string): Promise<AdminLesson[]> {
+      return (await repo.listLessons(subjectId, unitId)).map(toAdminLesson);
     },
 
     async createLesson(
@@ -359,7 +370,7 @@ export function createStructureService(deps: {
       }
       const unitId = input.unitId ?? null;
       await assertUnitInSubject(unitId, input.subjectId);
-      return toLesson(
+      return toAdminLesson(
         (await create(
           actor,
           'lessons',
@@ -372,7 +383,7 @@ export function createStructureService(deps: {
     async updateLesson(
       actor: AdminActor,
       id: string,
-      input: Patch<{ unitId: string | null; code: string; titleAr: string }>,
+      input: Patch<{ unitId: string | null; code: string; titleAr: string; isHidden: boolean }>,
     ) {
       const lesson = (await repo.getLesson(id)) ?? notFound();
       const values: Record<string, unknown> = { ...input };
@@ -384,7 +395,10 @@ export function createStructureService(deps: {
           unitId: input.unitId,
         });
       }
-      return toLesson((await update(actor, 'lessons', id, values)) as never);
+      const moved = input.unitId !== undefined && input.unitId !== lesson.unitId;
+      const row = await update(actor, 'lessons', id, values);
+      if (moved) await repo.relocateLessonContent(id, input.unitId ?? null);
+      return toAdminLesson(row as never);
     },
 
     // ---- shared ----

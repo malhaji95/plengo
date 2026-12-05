@@ -42,7 +42,12 @@ export interface DeckFilter {
   unitId?: string | undefined;
   lessonId?: string | undefined;
   status?: DeckRow['status'] | undefined;
+  /** Students: leave out decks placed in a hidden unit or lesson. */
+  visibleOnly?: boolean | undefined;
 }
+
+/** The deck is not placed in a hidden unit or lesson (explicit names: single-table selects drop qualifiers). */
+export const visibleDeckPlacement = sql`not exists (select 1 from units hu where hu.id = "flashcard_decks"."unit_id" and hu.is_hidden) and not exists (select 1 from lessons hl where hl.id = "flashcard_decks"."lesson_id" and hl.is_hidden)`;
 
 /** Published cards per deck. Written with explicit aliases: single-table selects drop qualifiers. */
 const cardCount = sql<number>`(select count(*)::int from flashcards fc where fc.deck_id = "flashcard_decks"."id" and fc.deleted_at is null and fc.status = 'published')`;
@@ -96,6 +101,7 @@ export function createFlashcardRepository(db: Db) {
             f.unitId ? eq(flashcardDecks.unitId, f.unitId) : undefined,
             f.lessonId ? eq(flashcardDecks.lessonId, f.lessonId) : undefined,
             f.status ? eq(flashcardDecks.status, f.status) : undefined,
+            f.visibleOnly ? visibleDeckPlacement : undefined,
           ),
         )
         .orderBy(

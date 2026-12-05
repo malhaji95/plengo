@@ -2,6 +2,7 @@ import { and, asc, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {
   academicYears,
+  diagrams,
   educationLevels,
   faculties,
   flashcardDecks,
@@ -275,6 +276,19 @@ export function createStructureRepository(db: Db) {
     async getCoverMedia(id: string) {
       const [row] = await db.select().from(mediaFiles).where(eq(mediaFiles.id, id)).limit(1);
       return row ?? null;
+    },
+
+    /**
+     * A lesson moved to another unit (or out of one): content placed in the lesson follows it, so its
+     * unit matches the lesson's again. Each moved item gets a new content version (§22.3).
+     */
+    async relocateLessonContent(lessonId: string, unitId: string | null, conn: Conn = db) {
+      for (const table of [questions, flashcardDecks, quizzes, diagrams] as const) {
+        await conn
+          .update(table)
+          .set({ unitId, contentVersion: sql`${table.contentVersion} + 1` })
+          .where(eq(table.lessonId, lessonId));
+      }
     },
 
     // ---- shared ordering helpers ----

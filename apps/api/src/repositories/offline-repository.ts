@@ -13,6 +13,7 @@ import {
   type Db,
 } from '@plengo/db';
 import type { Scope } from './access-repository.js';
+import { visibleDeckPlacement } from './flashcard-repository.js';
 
 export type LeaseRow = typeof offlineLeases.$inferSelect;
 
@@ -42,6 +43,7 @@ export function createOfflineRepository(db: Db) {
             inScope(flashcardDecks, subjectId, teacherTrackId),
             isNull(flashcardDecks.deletedAt),
             eq(flashcardDecks.status, 'published'),
+            visibleDeckPlacement,
           ),
         )
         .orderBy(asc(flashcardDecks.sortOrder), asc(flashcardDecks.id)),

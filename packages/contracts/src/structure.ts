@@ -107,8 +107,11 @@ export const catalogSubjectSchema = subjectSchema.extend({
   hasAccess: z.boolean(),
 });
 export const catalogSubjectListSchema = z.array(catalogSubjectSchema);
-export const unitListSchema = z.array(unitSchema);
-export const lessonListSchema = z.array(lessonSchema);
+/** Admin views add `isHidden`: hidden units and lessons (and the decks in them) are not shown to students. */
+export const adminUnitSchema = unitSchema.extend({ isHidden: z.boolean() });
+export const adminLessonSchema = lessonSchema.extend({ isHidden: z.boolean() });
+export const unitListSchema = z.array(adminUnitSchema);
+export const lessonListSchema = z.array(adminLessonSchema);
 
 // ---- queries ----
 
@@ -154,7 +157,11 @@ export const createSubjectBodySchema = z.object({
 export const updateSubjectBodySchema = createSubjectBodySchema.partial();
 
 export const createUnitBodySchema = z.object({ subjectId: z.uuid(), code: codeSchema, titleAr: nameAr });
-export const updateUnitBodySchema = z.object({ code: codeSchema.optional(), titleAr: nameAr.optional() });
+export const updateUnitBodySchema = z.object({
+  code: codeSchema.optional(),
+  titleAr: nameAr.optional(),
+  isHidden: z.boolean().optional(),
+});
 
 export const createLessonBodySchema = z.object({
   subjectId: z.uuid(),
@@ -166,6 +173,7 @@ export const updateLessonBodySchema = z.object({
   unitId: z.uuid().nullable().optional(),
   code: codeSchema.optional(),
   titleAr: nameAr.optional(),
+  isHidden: z.boolean().optional(),
 });
 
 /** New order of all live siblings, first to last. */
@@ -180,6 +188,8 @@ export type Subject = z.infer<typeof subjectSchema>;
 export type CatalogSubject = z.infer<typeof catalogSubjectSchema>;
 export type Unit = z.infer<typeof unitSchema>;
 export type Lesson = z.infer<typeof lessonSchema>;
+export type AdminUnit = z.infer<typeof adminUnitSchema>;
+export type AdminLesson = z.infer<typeof adminLessonSchema>;
 export type SubjectOutline = z.infer<typeof subjectOutlineSchema>;
 
 const named: [z.ZodType, string][] = [
@@ -189,6 +199,8 @@ const named: [z.ZodType, string][] = [
   [subjectSchema, 'Subject'],
   [unitSchema, 'Unit'],
   [lessonSchema, 'Lesson'],
+  [adminUnitSchema, 'AdminUnit'],
+  [adminLessonSchema, 'AdminLesson'],
   [unitWithLessonsSchema, 'UnitWithLessons'],
   [subjectTrackSchema, 'SubjectTrack'],
   [subjectOutlineSchema, 'SubjectOutline'],

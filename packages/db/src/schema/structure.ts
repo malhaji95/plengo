@@ -141,6 +141,8 @@ export const units = pgTable(
     code: text('code').notNull(),
     titleAr: text('title_ar').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
+    /** Hidden from students: left out of the catalog, with the flashcard decks placed in it. */
+    isHidden: boolean('is_hidden').notNull().default(false),
     ...timestamps,
     deletedAt,
   },
@@ -162,6 +164,8 @@ export const lessons = pgTable(
     code: text('code').notNull(),
     titleAr: text('title_ar').notNull(),
     sortOrder: integer('sort_order').notNull().default(0),
+    /** Hidden from students, like a hidden unit. */
+    isHidden: boolean('is_hidden').notNull().default(false),
     ...timestamps,
     deletedAt,
   },
