@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDown, ArrowRight, ArrowUp, Eye, Loader2, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowLeftRight, ArrowRight, ArrowUp, Eye, Loader2, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -9,6 +9,7 @@ import { FormError } from '@/components/form-error';
 import { BulkUpload } from '@/components/flashcards/bulk-upload';
 import { ExcelImport } from '@/components/flashcards/excel-import';
 import { CardPreview } from '@/components/flashcards/card-preview';
+import { MoveCardsDialog } from '@/components/flashcards/move-cards';
 import { ImageUpload, uploadImage } from '@/components/image-upload';
 import { PlacementPicker, type Placement } from '@/components/questions/placement-picker';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,9 @@ export default function DeckPage() {
   );
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<number | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [moving, setMoving] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   async function run(call: () => Promise<unknown>) {
     setError(null);
@@ -47,6 +51,15 @@ export default function DeckPage() {
 
   const d = deck.data;
   const list = cards.data ?? [];
+  const chosen = list.filter((c) => selected.has(c.id)).map((c) => c.id);
+  const allChosen = list.length > 0 && chosen.length === list.length;
+  const toggle = (cardId: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(cardId)) next.delete(cardId);
+      else next.add(cardId);
+      return next;
+    });
 
   const move = (index: number, delta: number) => {
     const ids = list.map((c) => c.id);
@@ -162,6 +175,24 @@ export default function DeckPage() {
         <NewCard deckId={id} onCreated={() => void run(async () => {})} />
         <BulkUpload deckId={id} onDone={() => void run(async () => {})} />
         <ExcelImport deckId={id} onDone={() => void run(async () => {})} />
+        {list.length ? (
+          <div className="flex flex-wrap items-center gap-3 rounded-lg bg-black/5 p-2 text-sm">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={allChosen}
+                onChange={() => setSelected(allChosen ? new Set() : new Set(list.map((c) => c.id)))}
+              />
+              تحديد الكل
+            </label>
+            <span className="text-muted">{chosen.length} محددة</span>
+            <Button size="sm" variant="outline" disabled={!chosen.length} onClick={() => setMoving(true)}>
+              <ArrowLeftRight className="size-4" aria-hidden />
+              نقل إلى مجموعة أخرى
+            </Button>
+            {notice ? <span className="text-brand">{notice}</span> : null}
+          </div>
+        ) : null}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((c, i) => (
             <CardTile
@@ -171,6 +202,8 @@ export default function DeckPage() {
               count={list.length}
               onMove={(delta) => void move(i, delta)}
               onPreview={() => setPreview(i)}
+              selected={selected.has(c.id)}
+              onSelect={() => toggle(c.id)}
               run={run}
             />
           ))}
@@ -178,6 +211,20 @@ export default function DeckPage() {
       </Card>
       {preview !== null ? (
         <CardPreview cards={list} start={preview} onClose={() => setPreview(null)} />
+      ) : null}
+      {moving && d ? (
+        <MoveCardsDialog
+          deckId={id}
+          subjectId={d.subjectId}
+          cardIds={chosen}
+          onClose={() => setMoving(false)}
+          onMoved={(text) => {
+            setMoving(false);
+            setSelected(new Set());
+            setNotice(text);
+            void run(async () => {});
+          }}
+        />
       ) : null}
     </div>
   );
@@ -321,6 +368,8 @@ function CardTile({
   count,
   onMove,
   onPreview,
+  selected,
+  onSelect,
   run,
 }: {
   card: AdminCard;
@@ -328,6 +377,8 @@ function CardTile({
   count: number;
   onMove: (delta: number) => void;
   onPreview: () => void;
+  selected: boolean;
+  onSelect: () => void;
   run: (call: () => Promise<unknown>) => Promise<void>;
 }) {
   const update = (body: components['schemas']['UpdateCardRequest']) =>
@@ -337,9 +388,15 @@ function CardTile({
       className={`space-y-2 rounded-lg border border-border p-3 ${card.status !== 'published' ? 'opacity-60' : ''}`}
     >
       <div className="flex items-center justify-between text-sm">
-        <span className="font-medium">
+        <label className="flex items-center gap-2 font-medium">
+          <input
+            type="checkbox"
+            checked={selected}
+            onChange={onSelect}
+            aria-label={`تحديد البطاقة ${index + 1}`}
+          />
           {index + 1} · {STATUS_LABELS[card.status]}
-        </span>
+        </label>
         <div className="flex gap-1">
           <Button size="sm" variant="ghost" onClick={onPreview}>
             <Eye className="size-4" aria-hidden />

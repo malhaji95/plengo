@@ -6,6 +6,7 @@ import { selectClass } from '@/components/access/scope-picker';
 import { FormError } from '@/components/form-error';
 import { Button } from '@/components/ui/button';
 import { ExcelImport } from '@/components/flashcards/excel-import';
+import { ReorganizePanel } from '@/components/flashcards/reorganize-panel';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/input';
 import { formatDateTime } from '@/lib/access';
@@ -181,6 +182,10 @@ export default function ImportExportPage() {
           ملف واحد ينشئ عدة مجموعات أو يضيف إلى الموجودة حسب المكان وعنوان المجموعة (deck_ref يجمع الصفوف).
         </p>
         <ExcelImport onDone={() => {}} />
+      </Card>
+      <Card className="space-y-2">
+        <h2 className="font-semibold">تصدير وإعادة تنظيم البطاقات</h2>
+        <ReorganizePanel />
       </Card>
 
       <Card className="overflow-x-auto p-0">

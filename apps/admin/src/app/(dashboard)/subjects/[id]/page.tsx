@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { EntityList } from '@/components/entity-list';
+import { ReorganizePanel } from '@/components/flashcards/reorganize-panel';
 import { FormError } from '@/components/form-error';
 import { ImageUpload } from '@/components/image-upload';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,13 @@ export default function SubjectPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <EntityList
           title="الوحدات"
-          items={(units.data ?? []).map((u) => ({ id: u.id, code: u.code, name: u.titleAr }))}
+          items={(units.data ?? []).map((u) => ({
+            id: u.id,
+            code: u.code,
+            name: u.titleAr,
+            isActive: !u.isHidden,
+          }))}
+          withActive
           selectedId={unitId}
           onSelect={setUnitId}
           onCreate={(v) =>
@@ -60,7 +67,11 @@ export default function SubjectPage() {
             unwrap(
               api.PATCH('/api/v1/admin/units/{id}', {
                 params: { path: { id: uid } },
-                body: { ...(v.code ? { code: v.code } : {}), ...(v.name ? { titleAr: v.name } : {}) },
+                body: {
+                  ...(v.code ? { code: v.code } : {}),
+                  ...(v.name ? { titleAr: v.name } : {}),
+                  ...(v.isActive !== undefined ? { isHidden: !v.isActive } : {}),
+                },
               }),
             )
           }
@@ -85,7 +96,13 @@ export default function SubjectPage() {
           </div>
           <EntityList
             title={unitId === LOOSE ? 'الدروس المباشرة' : `دروس ${unitName ?? ''}`}
-            items={shownLessons.map((l) => ({ id: l.id, code: l.code, name: l.titleAr }))}
+            items={shownLessons.map((l) => ({
+              id: l.id,
+              code: l.code,
+              name: l.titleAr,
+              isActive: !l.isHidden,
+            }))}
+            withActive
             onCreate={(v) =>
               unwrap(
                 api.POST('/api/v1/admin/lessons', {
@@ -102,7 +119,11 @@ export default function SubjectPage() {
               unwrap(
                 api.PATCH('/api/v1/admin/lessons/{id}', {
                   params: { path: { id: lid } },
-                  body: { ...(v.code ? { code: v.code } : {}), ...(v.name ? { titleAr: v.name } : {}) },
+                  body: {
+                    ...(v.code ? { code: v.code } : {}),
+                    ...(v.name ? { titleAr: v.name } : {}),
+                    ...(v.isActive !== undefined ? { isHidden: !v.isActive } : {}),
+                  },
                 }),
               )
             }
@@ -115,6 +136,11 @@ export default function SubjectPage() {
           />
         </div>
       </div>
+
+      <Card className="space-y-2">
+        <h2 className="font-semibold">تصدير وإعادة تنظيم البطاقات</h2>
+        <ReorganizePanel subjectId={id} />
+      </Card>
     </div>
   );
 }
