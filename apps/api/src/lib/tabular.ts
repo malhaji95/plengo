@@ -40,9 +40,19 @@ export function toXlsx(table: Table, sheetName = 'Sheet1'): Buffer {
   return toXlsxBook([{ name: sheetName, table }]);
 }
 
-/** Right-to-left worksheets (the first one is what imports read) with bold header rows. */
-export function toXlsxBook(sheets: { name: string; table: Table }[]): Buffer {
-  const sheetXml = ({ header, rows }: Table) => {
+/**
+ * Right-to-left worksheets (the first one is what imports read) with bold header rows. Cells of
+ * `linkColumns` that hold an http(s) URL become clickable links to it.
+ */
+export function toXlsxBook(sheets: { name: string; table: Table; linkColumns?: number[] }[]): Buffer {
+  const sheetLinks = sheets.map(({ table, linkColumns = [] }) =>
+    table.rows.flatMap((r, ri) =>
+      linkColumns.flatMap((ci) =>
+        /^https?:\/\//.test(r[ci] ?? '') ? [{ ref: `${columnName(ci)}${ri + 2}`, url: r[ci]! }] : [],
+      ),
+    ),
+  );
+  const sheetXml = ({ header, rows }: Table, links: { ref: string }[]) => {
     const sheetRows = [header, ...rows]
       .map((r, ri) => {
         const cells = r
@@ -56,9 +66,13 @@ export function toXlsxBook(sheets: { name: string; table: Table }[]): Buffer {
       .join('');
     return (
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>' +
-      `<sheetData>${sheetRows}</sheetData></worksheet>`
+      `<sheetData>${sheetRows}</sheetData>` +
+      (links.length
+        ? `<hyperlinks>${links.map((l, i) => `<hyperlink ref="${l.ref}" r:id="rId${i + 1}"/>`).join('')}</hyperlinks>`
+        : '') +
+      '</worksheet>'
     );
   };
   const n = sheets.length;
@@ -120,7 +134,28 @@ export function toXlsxBook(sheets: { name: string; table: Table }[]): Buffer {
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
         '</styleSheet>',
     ],
-    ...sheets.map((s, i): [string, string] => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s.table)]),
+    ...sheets.map((s, i): [string, string] => [
+      `xl/worksheets/sheet${i + 1}.xml`,
+      sheetXml(s.table, sheetLinks[i]!),
+    ]),
+    ...sheetLinks.flatMap((links, i): [string, string][] =>
+      links.length
+        ? [
+            [
+              `xl/worksheets/_rels/sheet${i + 1}.xml.rels`,
+              '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+                links
+                  .map(
+                    (l, j) =>
+                      `<Relationship Id="rId${j + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xml(l.url)}" TargetMode="External"/>`,
+                  )
+                  .join('') +
+                '</Relationships>',
+            ],
+          ]
+        : [],
+    ),
   ];
   return zip(files.map(([name, content]) => ({ name, data: Buffer.from(content, 'utf8') })));
 }
@@ -311,6 +346,11 @@ export function xlsxSheetNames(input: Buffer): string[] {
 
 /** The first worksheet of an XLSX file as rows of strings (shared, inline, number and boolean cells). */
 export function readXlsx(input: Buffer): string[][] {
+  return readXlsxSheets(input, 1)[0]!.rows;
+}
+
+/** The worksheets of an XLSX file (at most `limit`), in workbook order, as rows of strings. */
+export function readXlsxSheets(input: Buffer, limit = 20): { name: string; rows: string[][] }[] {
   const files = unzip(
     input,
     (name) => (name.startsWith('xl/') && name.endsWith('.xml')) || name.endsWith('.rels'),
@@ -318,23 +358,32 @@ export function readXlsx(input: Buffer): string[][] {
   const text = (name: string) => files.get(name)?.toString('utf8');
   const workbook = text('xl/workbook.xml');
   if (!workbook) throw new TabularError('not a workbook');
-  const firstSheet = /<sheet\b[^>]*\br:id="([^"]+)"/.exec(workbook)?.[1];
   const rels = text('xl/_rels/workbook.xml.rels') ?? '';
-  const target = firstSheet
-    ? (new RegExp(`<Relationship\\b[^>]*Id="${firstSheet}"[^>]*Target="([^"]+)"`).exec(rels)?.[1] ??
-      new RegExp(`<Relationship\\b[^>]*Target="([^"]+)"[^>]*Id="${firstSheet}"`).exec(rels)?.[1])
-    : undefined;
-  const sheetPath = target
-    ? target.startsWith('/')
-      ? target.slice(1)
-      : `xl/${target}`
-    : 'xl/worksheets/sheet1.xml';
-  const sheet = text(sheetPath);
-  if (!sheet) throw new TabularError('no worksheet');
   const shared = [...(text('xl/sharedStrings.xml') ?? '').matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)].map((m) =>
     runs(m[1]!),
   );
+  const declared = [...workbook.matchAll(/<sheet\b[^>]*>/g)].map((m) => ({
+    name: unxml(/\bname="([^"]*)"/.exec(m[0])?.[1] ?? ''),
+    id: /\br:id="([^"]+)"/.exec(m[0])?.[1],
+  }));
+  if (!declared.length) declared.push({ name: 'Sheet1', id: undefined });
+  return declared.slice(0, limit).map(({ name, id }, i) => {
+    const target = id
+      ? (new RegExp(`<Relationship\\b[^>]*Id="${id}"[^>]*Target="([^"]+)"`).exec(rels)?.[1] ??
+        new RegExp(`<Relationship\\b[^>]*Target="([^"]+)"[^>]*Id="${id}"`).exec(rels)?.[1])
+      : undefined;
+    const sheetPath = target
+      ? target.startsWith('/')
+        ? target.slice(1)
+        : `xl/${target}`
+      : `xl/worksheets/sheet${i + 1}.xml`;
+    const sheet = text(sheetPath);
+    if (!sheet) throw new TabularError('no worksheet');
+    return { name, rows: sheetRows(sheet, shared) };
+  });
+}
 
+function sheetRows(sheet: string, shared: string[]): string[][] {
   const rows: string[][] = [];
   for (const rowMatch of sheet.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
     const rowNumber = Number(/\br="(\d+)"/.exec(rowMatch[1]!)?.[1] ?? rows.length + 1);

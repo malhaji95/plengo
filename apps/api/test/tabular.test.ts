@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { parseCsv, readXlsx, TabularError, toCsv, toXlsx, zip } from '../src/lib/tabular.js';
+import {
+  parseCsv,
+  readXlsx,
+  readXlsxSheets,
+  TabularError,
+  toCsv,
+  toXlsx,
+  toXlsxBook,
+  zip,
+} from '../src/lib/tabular.js';
 
 const table = {
   header: ['subject_code', 'question', 'option_a'],
@@ -60,5 +69,35 @@ describe('tabular readers (§27)', () => {
     const bomb = zip([{ name: 'xl/workbook.xml', data: Buffer.alloc(60 * 1024 * 1024) }]);
     expect(bomb.length).toBeLessThan(200_000);
     expect(() => readXlsx(bomb)).toThrow(TabularError);
+  });
+
+  it('reads every sheet by name and writes clickable links', () => {
+    const book = toXlsxBook([
+      {
+        name: 'البطاقات',
+        table: {
+          header: ['id', 'preview'],
+          rows: [
+            ['1', 'https://cdn.example.com/a.webp?x=1&y=2'],
+            ['2', 'not a link'],
+          ],
+        },
+        linkColumns: [1],
+      },
+      { name: 'الهيكل', table: { header: ['code'], rows: [['unit-1']] } },
+    ]);
+    expect(readXlsxSheets(book)).toEqual([
+      {
+        name: 'البطاقات',
+        rows: [
+          ['id', 'preview'],
+          ['1', 'https://cdn.example.com/a.webp?x=1&y=2'],
+          ['2', 'not a link'],
+        ],
+      },
+      { name: 'الهيكل', rows: [['code'], ['unit-1']] },
+    ]);
+    expect(book.includes('xl/worksheets/_rels/sheet1.xml.rels')).toBe(true);
+    expect(book.includes('xl/worksheets/_rels/sheet2.xml.rels')).toBe(false);
   });
 });
