@@ -1305,6 +1305,66 @@
           "$ref": "#/components/schemas/AdminEntitlement"
         }
       },
+      "AdminLesson": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "unitId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "isHidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "unitId",
+          "code",
+          "titleAr",
+          "sortOrder",
+          "isHidden"
+        ],
+        "additionalProperties": false
+      },
+      "AdminLessonEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminLesson"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
+        ],
+        "additionalProperties": false
+      },
       "AdminLoginRequest": {
         "type": "object",
         "properties": {
@@ -3069,6 +3129,59 @@
           },
           "data": {
             "$ref": "#/components/schemas/AdminTrackList"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "AdminUnit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subjectId": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "isHidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "subjectId",
+          "code",
+          "titleAr",
+          "sortOrder",
+          "isHidden"
+        ],
+        "additionalProperties": false
+      },
+      "AdminUnitEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/AdminUnit"
           },
           "error": {
             "type": "null"
@@ -8498,7 +8611,7 @@
       "LessonList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/Lesson"
+          "$ref": "#/components/schemas/AdminLesson"
         }
       },
       "LessonListEnvelope": {
@@ -9579,6 +9692,77 @@
         },
         "required": [
           "refreshToken"
+        ],
+        "additionalProperties": false
+      },
+      "MoveCardsRequest": {
+        "type": "object",
+        "properties": {
+          "cardIds": {
+            "minItems": 1,
+            "maxItems": 5000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "targetDeckId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "cardIds",
+          "targetDeckId"
+        ],
+        "additionalProperties": false
+      },
+      "MovedCardsResult": {
+        "type": "object",
+        "properties": {
+          "moved": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "targetDeckId": {
+            "type": "string"
+          },
+          "sourceDeckIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "moved",
+          "targetDeckId",
+          "sourceDeckIds"
+        ],
+        "additionalProperties": false
+      },
+      "MovedCardsResultEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/MovedCardsResult"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
         ],
         "additionalProperties": false
       },
@@ -12559,6 +12743,450 @@
         },
         "required": [
           "ids"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeDeckChange": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "deckId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "previousTitleAr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "place": {
+            "$ref": "#/components/schemas/ReorganizePlace"
+          },
+          "previousPlace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReorganizePlace"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          },
+          "cardCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "previousCardCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "create",
+                "rename",
+                "move",
+                "reorder",
+                "cards_in",
+                "cards_out"
+              ]
+            }
+          }
+        },
+        "required": [
+          "ref",
+          "deckId",
+          "titleAr",
+          "previousTitleAr",
+          "place",
+          "previousPlace",
+          "status",
+          "cardCount",
+          "previousCardCount",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeDeletedCard": {
+        "type": "object",
+        "properties": {
+          "rowNumber": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "cardId": {
+            "type": "string"
+          },
+          "deckTitleAr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rowNumber",
+          "cardId",
+          "deckTitleAr"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeEmptyDeck": {
+        "type": "object",
+        "properties": {
+          "deckId": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ReorganizeEmptyDecks"
+          }
+        },
+        "required": [
+          "deckId",
+          "titleAr",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeEmptyDecks": {
+        "type": "string",
+        "enum": [
+          "keep",
+          "hide",
+          "delete"
+        ]
+      },
+      "ReorganizeError": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "enum": [
+              "cards",
+              "structure"
+            ]
+          },
+          "rowNumber": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sheet",
+          "rowNumber",
+          "field",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeMove": {
+        "type": "object",
+        "properties": {
+          "fromDeckId": {
+            "type": "string"
+          },
+          "fromTitleAr": {
+            "type": "string"
+          },
+          "toRef": {
+            "type": "string"
+          },
+          "toTitleAr": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "fromDeckId",
+          "fromTitleAr",
+          "toRef",
+          "toTitleAr",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizePlace": {
+        "type": "object",
+        "properties": {
+          "unitCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unitTitleAr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lessonCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lessonTitleAr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "unitCode",
+          "unitTitleAr",
+          "lessonCode",
+          "lessonTitleAr"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeRequest": {
+        "type": "object",
+        "properties": {
+          "subjectId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "teacherTrackId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "format": {
+            "$ref": "#/components/schemas/ImportFormat"
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "contentBase64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6990511
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "emptyDecks": {
+            "default": "keep",
+            "$ref": "#/components/schemas/ReorganizeEmptyDecks"
+          },
+          "publish": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "subjectId",
+          "format",
+          "fileName",
+          "contentBase64",
+          "dryRun"
+        ]
+      },
+      "ReorganizeResult": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "cardRows": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "structureRows": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "structure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeStructureChange"
+            }
+          },
+          "decks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeDeckChange"
+            }
+          },
+          "moves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeMove"
+            }
+          },
+          "deletedCards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeDeletedCard"
+            }
+          },
+          "emptyDecks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeEmptyDeck"
+            }
+          },
+          "unchangedCards": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReorganizeError"
+            }
+          },
+          "createdDeckIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "dryRun",
+          "applied",
+          "cardRows",
+          "structureRows",
+          "structure",
+          "decks",
+          "moves",
+          "deletedCards",
+          "emptyDecks",
+          "unchangedCards",
+          "errors",
+          "createdDeckIds"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeResultEnvelope": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReorganizeResult"
+          },
+          "error": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "success",
+          "data",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "ReorganizeStructureChange": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "unit",
+              "lesson"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "previousTitleAr": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parentCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previousParentCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "create",
+                "rename",
+                "move",
+                "reorder",
+                "hide",
+                "show"
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "code",
+          "titleAr",
+          "previousTitleAr",
+          "parentCode",
+          "previousParentCode",
+          "changes"
         ],
         "additionalProperties": false
       },
@@ -15823,34 +16451,6 @@
         ],
         "additionalProperties": false
       },
-      "Unit": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "subjectId": {
-            "type": "string"
-          },
-          "code": {
-            "type": "string"
-          },
-          "titleAr": {
-            "type": "string"
-          },
-          "sortOrder": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "subjectId",
-          "code",
-          "titleAr",
-          "sortOrder"
-        ],
-        "additionalProperties": false
-      },
       "UnitAccuracy": {
         "type": "object",
         "properties": {
@@ -15948,31 +16548,10 @@
         ],
         "additionalProperties": false
       },
-      "UnitEnvelope": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "const": true
-          },
-          "data": {
-            "$ref": "#/components/schemas/Unit"
-          },
-          "error": {
-            "type": "null"
-          }
-        },
-        "required": [
-          "success",
-          "data",
-          "error"
-        ],
-        "additionalProperties": false
-      },
       "UnitList": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/Unit"
+          "$ref": "#/components/schemas/AdminUnit"
         }
       },
       "UnitListEnvelope": {
@@ -16483,6 +17062,9 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          "isHidden": {
+            "type": "boolean"
           }
         }
       },
@@ -17066,6 +17648,9 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          "isHidden": {
+            "type": "boolean"
           }
         }
       },
@@ -22152,7 +22737,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UnitEnvelope"
+                  "$ref": "#/components/schemas/AdminUnitEnvelope"
                 }
               }
             }
@@ -22194,7 +22779,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UnitEnvelope"
+                  "$ref": "#/components/schemas/AdminUnitEnvelope"
                 }
               }
             }
@@ -22324,7 +22909,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LessonEnvelope"
+                  "$ref": "#/components/schemas/AdminLessonEnvelope"
                 }
               }
             }
@@ -22366,7 +22951,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LessonEnvelope"
+                  "$ref": "#/components/schemas/AdminLessonEnvelope"
                 }
               }
             }
@@ -24401,6 +24986,122 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FlashcardImportResultEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/flashcards/reorganize/export": {
+      "get": {
+        "operationId": "adminExportFlashcardsForReorganize",
+        "tags": [
+          "admin-flashcards"
+        ],
+        "description": "The cards of a subject's general content or a teacher track (optionally one unit), with the units and lessons, as XLSX (sheets «البطاقات», «الهيكل», «تعليمات») or CSV (cards only), in the layout the re-organisation import reads.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "subjectId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "teacherTrackId",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "query",
+            "name": "unitId",
+            "required": false
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/ImportFormat"
+            },
+            "in": "query",
+            "name": "format",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/flashcards/reorganize": {
+      "post": {
+        "operationId": "adminReorganizeFlashcards",
+        "tags": [
+          "admin-flashcards"
+        ],
+        "description": "Imports an edited export of the same scope: renames, new units/lessons/decks, cards moved between decks (ids kept), reorders and `action=delete`. A dry run lists the changes and the row errors; the real run applies everything in one transaction. Rows absent from the file stay as they are.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorganizeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReorganizeResultEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/cards/move": {
+      "post": {
+        "operationId": "adminMoveCards",
+        "tags": [
+          "admin-flashcards"
+        ],
+        "description": "Moves cards of the same subject to the end of another deck. Cards keep their ids (reviews, stars and statistics stay).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveCardsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovedCardsResultEnvelope"
                 }
               }
             }

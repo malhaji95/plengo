@@ -2580,6 +2580,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/flashcards/reorganize/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The cards of a subject's general content or a teacher track (optionally one unit), with the units and lessons, as XLSX (sheets «البطاقات», «الهيكل», «تعليمات») or CSV (cards only), in the layout the re-organisation import reads. */
+        get: operations["adminExportFlashcardsForReorganize"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/flashcards/reorganize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Imports an edited export of the same scope: renames, new units/lessons/decks, cards moved between decks (ids kept), reorders and `action=delete`. A dry run lists the changes and the row errors; the real run applies everything in one transaction. Rows absent from the file stay as they are. */
+        post: operations["adminReorganizeFlashcards"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cards/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Moves cards of the same subject to the end of another deck. Cards keep their ids (reviews, stars and statistics stay). */
+        post: operations["adminMoveCards"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/decks/{id}": {
         parameters: {
             query?: never;
@@ -3743,6 +3794,21 @@ export interface components {
             error: null;
         };
         AdminEntitlementList: components["schemas"]["AdminEntitlement"][];
+        AdminLesson: {
+            id: string;
+            subjectId: string;
+            unitId: string | null;
+            code: string;
+            titleAr: string;
+            sortOrder: number;
+            isHidden: boolean;
+        };
+        AdminLessonEnvelope: {
+            /** @constant */
+            success: true;
+            data: components["schemas"]["AdminLesson"];
+            error: null;
+        };
         AdminLoginRequest: {
             email: string;
             password: string;
@@ -4129,6 +4195,20 @@ export interface components {
             /** @constant */
             success: true;
             data: components["schemas"]["AdminTrackList"];
+            error: null;
+        };
+        AdminUnit: {
+            id: string;
+            subjectId: string;
+            code: string;
+            titleAr: string;
+            sortOrder: number;
+            isHidden: boolean;
+        };
+        AdminUnitEnvelope: {
+            /** @constant */
+            success: true;
+            data: components["schemas"]["AdminUnit"];
             error: null;
         };
         Attempt: {
@@ -5183,7 +5263,7 @@ export interface components {
             data: components["schemas"]["Lesson"];
             error: null;
         };
-        LessonList: components["schemas"]["Lesson"][];
+        LessonList: components["schemas"]["AdminLesson"][];
         LessonListEnvelope: {
             /** @constant */
             success: true;
@@ -5420,6 +5500,22 @@ export interface components {
         };
         MobileRefreshRequest: {
             refreshToken: string;
+        };
+        MoveCardsRequest: {
+            cardIds: string[];
+            /** Format: uuid */
+            targetDeckId: string;
+        };
+        MovedCardsResult: {
+            moved: number;
+            targetDeckId: string;
+            sourceDeckIds: string[];
+        };
+        MovedCardsResultEnvelope: {
+            /** @constant */
+            success: true;
+            data: components["schemas"]["MovedCardsResult"];
+            error: null;
         };
         MyEntitlement: {
             id: string;
@@ -6040,6 +6136,96 @@ export interface components {
         };
         ReorderRequest: {
             ids: string[];
+        };
+        ReorganizeDeckChange: {
+            ref: string;
+            deckId: string | null;
+            titleAr: string;
+            previousTitleAr: string | null;
+            place: components["schemas"]["ReorganizePlace"];
+            previousPlace: components["schemas"]["ReorganizePlace"] | null;
+            /** @enum {string} */
+            status: "draft" | "published" | "archived";
+            cardCount: number;
+            previousCardCount: number;
+            changes: ("create" | "rename" | "move" | "reorder" | "cards_in" | "cards_out")[];
+        };
+        ReorganizeDeletedCard: {
+            rowNumber: number;
+            cardId: string;
+            deckTitleAr: string;
+        };
+        ReorganizeEmptyDeck: {
+            deckId: string;
+            titleAr: string;
+            action: components["schemas"]["ReorganizeEmptyDecks"];
+        };
+        /** @enum {string} */
+        ReorganizeEmptyDecks: "keep" | "hide" | "delete";
+        ReorganizeError: {
+            /** @enum {string} */
+            sheet: "cards" | "structure";
+            rowNumber: number;
+            field: string | null;
+            message: string;
+        };
+        ReorganizeMove: {
+            fromDeckId: string;
+            fromTitleAr: string;
+            toRef: string;
+            toTitleAr: string;
+            count: number;
+        };
+        ReorganizePlace: {
+            unitCode: string | null;
+            unitTitleAr: string | null;
+            lessonCode: string | null;
+            lessonTitleAr: string | null;
+        };
+        ReorganizeRequest: {
+            /** Format: uuid */
+            subjectId: string;
+            /** Format: uuid */
+            teacherTrackId?: string;
+            /** Format: uuid */
+            unitId?: string;
+            format: components["schemas"]["ImportFormat"];
+            fileName: string;
+            contentBase64: string;
+            dryRun: boolean;
+            /** @default keep */
+            emptyDecks: components["schemas"]["ReorganizeEmptyDecks"];
+            publish?: boolean;
+        };
+        ReorganizeResult: {
+            dryRun: boolean;
+            applied: boolean;
+            cardRows: number;
+            structureRows: number;
+            structure: components["schemas"]["ReorganizeStructureChange"][];
+            decks: components["schemas"]["ReorganizeDeckChange"][];
+            moves: components["schemas"]["ReorganizeMove"][];
+            deletedCards: components["schemas"]["ReorganizeDeletedCard"][];
+            emptyDecks: components["schemas"]["ReorganizeEmptyDeck"][];
+            unchangedCards: number;
+            errors: components["schemas"]["ReorganizeError"][];
+            createdDeckIds: string[];
+        };
+        ReorganizeResultEnvelope: {
+            /** @constant */
+            success: true;
+            data: components["schemas"]["ReorganizeResult"];
+            error: null;
+        };
+        ReorganizeStructureChange: {
+            /** @enum {string} */
+            type: "unit" | "lesson";
+            code: string;
+            titleAr: string;
+            previousTitleAr: string | null;
+            parentCode: string | null;
+            previousParentCode: string | null;
+            changes: ("create" | "rename" | "move" | "reorder" | "hide" | "show")[];
         };
         Report: {
             id: string;
@@ -6730,13 +6916,6 @@ export interface components {
             /** @enum {string} */
             type: "mcq" | "true_false" | "written";
         };
-        Unit: {
-            id: string;
-            subjectId: string;
-            code: string;
-            titleAr: string;
-            sortOrder: number;
-        };
         UnitAccuracy: {
             answered: number;
             correct: number;
@@ -6754,13 +6933,7 @@ export interface components {
             unitNameAr: string;
             lessons: components["schemas"]["LessonAccuracy"][];
         };
-        UnitEnvelope: {
-            /** @constant */
-            success: true;
-            data: components["schemas"]["Unit"];
-            error: null;
-        };
-        UnitList: components["schemas"]["Unit"][];
+        UnitList: components["schemas"]["AdminUnit"][];
         UnitListEnvelope: {
             /** @constant */
             success: true;
@@ -6868,6 +7041,7 @@ export interface components {
             unitId?: string | null;
             code?: string;
             titleAr?: string;
+            isHidden?: boolean;
         };
         UpdateLevelRequest: {
             nameAr?: string;
@@ -6967,6 +7141,7 @@ export interface components {
         UpdateUnitRequest: {
             code?: string;
             titleAr?: string;
+            isHidden?: boolean;
         };
         UpdateUniversityRequest: {
             code?: string;
@@ -10178,7 +10353,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UnitEnvelope"];
+                    "application/json": components["schemas"]["AdminUnitEnvelope"];
                 };
             };
         };
@@ -10226,7 +10401,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UnitEnvelope"];
+                    "application/json": components["schemas"]["AdminUnitEnvelope"];
                 };
             };
         };
@@ -10297,7 +10472,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LessonEnvelope"];
+                    "application/json": components["schemas"]["AdminLessonEnvelope"];
                 };
             };
         };
@@ -10345,7 +10520,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LessonEnvelope"];
+                    "application/json": components["schemas"]["AdminLessonEnvelope"];
                 };
             };
         };
@@ -11682,6 +11857,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FlashcardImportResultEnvelope"];
+                };
+            };
+        };
+    };
+    adminExportFlashcardsForReorganize: {
+        parameters: {
+            query: {
+                subjectId: string;
+                teacherTrackId?: string;
+                unitId?: string;
+                format: components["schemas"]["ImportFormat"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Default Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    adminReorganizeFlashcards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorganizeRequest"];
+            };
+        };
+        responses: {
+            /** @description Default Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReorganizeResultEnvelope"];
+                };
+            };
+        };
+    };
+    adminMoveCards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveCardsRequest"];
+            };
+        };
+        responses: {
+            /** @description Default Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MovedCardsResultEnvelope"];
                 };
             };
         };
