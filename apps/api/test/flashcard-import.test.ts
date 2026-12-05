@@ -284,7 +284,7 @@ async function world() {
       subjectId: subject.id,
       unitId: unit.id,
       code: slug('l'),
-      titleAr: 'قوانين نيوتن',
+      titleAr: 'قوانين نيوتن (استيراد)',
     })
   ).data;
   return { subject, unit, lesson };
@@ -335,7 +335,7 @@ describe('flashcard import from Excel', () => {
     const w = await world();
     const place = ['grade-12', w.subject.code, w.unit.code, w.lesson.code, ''];
     const rows = [
-      ['newton', ...place, 'قوانين نيوتن', '2', 'ما **القوة**؟', '', 'F = m × a', ''],
+      ['newton', ...place, 'قوانين نيوتن (استيراد)', '2', 'ما **القوة**؟', '', 'F = m × a', ''],
       ['newton', ...place, '', '1', '', 'newton.png', 'إسحاق نيوتن', ''],
       ['newton', ...place, '', '', '', 'https://drive.google.com/file/d/ID1/view?usp=sharing', '', ''],
       [
@@ -357,7 +357,7 @@ describe('flashcard import from Excel', () => {
     expect(dry.status, JSON.stringify(dry.error)).toBe(200);
     expect(dry.data.errors).toEqual([]);
     expect(dry.data.decks.map((d) => [d.ref, d.titleAr, d.existingDeckId, d.rowCount])).toEqual([
-      ['newton', 'قوانين نيوتن', null, 3],
+      ['newton', 'قوانين نيوتن (استيراد)', null, 3],
       ['summary', 'ملخص الوحدة', null, 1],
     ]);
     // `order` first, then rows without one in sheet order.
@@ -425,7 +425,11 @@ describe('flashcard import from Excel', () => {
       'GET',
       `/decks/${newtonId}`,
     );
-    expect(deck.data).toMatchObject({ status: 'draft', lessonId: w.lesson.id, titleAr: 'قوانين نيوتن' });
+    expect(deck.data).toMatchObject({
+      status: 'draft',
+      lessonId: w.lesson.id,
+      titleAr: 'قوانين نيوتن (استيراد)',
+    });
 
     // Retry with the same file: the deck is found by placement and title, done rows are skipped.
     const again = await send(rows, { dryRun: true });
