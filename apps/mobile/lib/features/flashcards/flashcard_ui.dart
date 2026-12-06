@@ -226,8 +226,8 @@ class ShortcutTile extends StatelessWidget {
               children: [
                 SubjectIconTile(icon: icon, hue: hue, size: 40),
                 const SizedBox(height: 10),
-                Text(title, style: PlengoType.rowTitle.copyWith(fontSize: 14, color: PlengoColors.ink)),
-                if (caption != null) Text(caption!, style: PlengoType.caption.copyWith(color: hue.ink)),
+                FitText(title, maxLines: 2, style: PlengoType.rowTitle.copyWith(fontSize: 14, color: PlengoColors.ink)),
+                if (caption != null) FitText(caption!, maxLines: 2, style: PlengoType.caption.copyWith(color: hue.ink)),
               ],
             ),
           ),
@@ -325,14 +325,13 @@ class ActionRow extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(
+                                    FitText(
                                       title,
                                       maxLines: maxTitleLines,
-                                      overflow: TextOverflow.ellipsis,
                                       style: PlengoType.rowTitle.copyWith(color: s.ink),
                                     ),
                                     if (caption != null)
-                                      Text(caption!, style: PlengoType.caption.copyWith(color: s.mute)),
+                                      FitText(caption!, maxLines: 3, style: PlengoType.caption.copyWith(color: s.mute)),
                                   ],
                                 ),
                               ),

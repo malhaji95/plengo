@@ -293,7 +293,7 @@ class _CardTitle extends StatelessWidget {
           Expanded(
             child: Semantics(
               header: true,
-              child: Text(title, style: PlengoType.rowTitle.copyWith(color: s.ink)),
+              child: FitText(title, maxLines: 2, style: PlengoType.rowTitle.copyWith(color: s.ink)),
             ),
           ),
           if (trailing != null) Text(trailing!, style: PlengoType.caption.copyWith(color: s.mute)),
@@ -355,7 +355,11 @@ class _SubjectBar extends StatelessWidget {
                 Row(
                   children: [
                     Flexible(
-                      child: Text(sub.subjectNameAr, style: PlengoType.chip.copyWith(fontSize: 13, color: s.ink)),
+                      child: FitText(
+                        sub.subjectNameAr,
+                        maxLines: 2,
+                        style: PlengoType.chip.copyWith(fontSize: 13, color: s.ink),
+                      ),
                     ),
                     Text(
                       ' · ${_pct(sub.accuracyPercent)}',
@@ -499,9 +503,9 @@ class _Tile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(value, style: PlengoType.section.copyWith(fontSize: 22, color: PlengoColors.ink)),
+          FitText(value, style: PlengoType.section.copyWith(fontSize: 22, color: PlengoColors.ink)),
           const SizedBox(height: 2),
-          Text(label, style: PlengoType.caption.copyWith(color: hue.ink)),
+          FitText(label, maxLines: 2, style: PlengoType.caption.copyWith(color: hue.ink)),
         ],
       ),
     ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'fit_text.dart';
 import 'tokens.dart';
 
 enum PlengoButtonVariant {
@@ -122,7 +123,13 @@ class _PlengoButtonState extends State<PlengoButton> {
             children: [
               if (widget.icon != null) ...[Icon(widget.icon, size: 20, color: c.fg), const SizedBox(width: 8)],
               Flexible(
-                child: Text(widget.label, textAlign: TextAlign.center, style: textStyle),
+                child: FitText(
+                  widget.label,
+                  textAlign: TextAlign.center,
+                  style: textStyle,
+                  maxLines: 2,
+                  minFontSize: 11,
+                ),
               ),
             ],
           );

@@ -135,19 +135,25 @@ class AccountScreen extends ConsumerWidget {
                         0,
                         'خط صغير',
                         semanticsLabel: 'حجم الخط: صغير',
-                        child: Text('خط صغير', style: TextStyle(fontSize: 12)),
+                        child: FitText(
+                          'خط صغير',
+                          maxLines: 2,
+                          shrinkFirst: true,
+                          minFontSize: 8,
+                          style: TextStyle(fontSize: 12),
+                        ),
                       ),
                       PlengoOption(
                         1,
                         'عادي',
                         semanticsLabel: 'حجم الخط: عادي',
-                        child: Text('عادي', style: TextStyle(fontSize: 14)),
+                        child: FitText('عادي', minFontSize: 8, style: TextStyle(fontSize: 14)),
                       ),
                       PlengoOption(
                         2,
                         'كبير',
                         semanticsLabel: 'حجم الخط: كبير',
-                        child: Text('كبير', style: TextStyle(fontSize: 17)),
+                        child: FitText('كبير', minFontSize: 8, style: TextStyle(fontSize: 17)),
                       ),
                     ],
                     selected: appearance.fontStep,
@@ -230,8 +236,8 @@ class _ProfileCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(me.fullName, style: PlengoType.section.copyWith(color: PlengoColors.ink)),
-                Text(
+                FitText(me.fullName, maxLines: 2, style: PlengoType.section.copyWith(color: PlengoColors.ink)),
+                FitText(
                   me.email,
                   textDirection: TextDirection.ltr,
                   textAlign: TextAlign.right,

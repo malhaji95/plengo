@@ -100,10 +100,18 @@ class ScopeHeader extends ConsumerWidget {
                                 children: [
                                   Semantics(
                                     header: true,
-                                    child: Text(title, style: PlengoType.title.copyWith(color: Colors.white)),
+                                    child: FitText(
+                                      title,
+                                      maxLines: 4,
+                                      style: PlengoType.title.copyWith(color: Colors.white),
+                                    ),
                                   ),
                                   if (subtitle != null)
-                                    Text(subtitle!, style: PlengoType.sub.copyWith(color: white90, height: 1.6)),
+                                    FitText(
+                                      subtitle!,
+                                      maxLines: 4,
+                                      style: PlengoType.sub.copyWith(color: white90, height: 1.6),
+                                    ),
                                   if (counts.isNotEmpty)
                                     Text(
                                       counts,
@@ -398,13 +406,15 @@ class ShortcutTile extends StatelessWidget {
                     child: Icon(icon, color: hue.ink, size: 26),
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                  FitText(
                     label,
+                    maxLines: 2,
                     textAlign: TextAlign.center,
                     style: PlengoType.chip.copyWith(color: s.ink, height: 1.4),
                   ),
-                  Text(
+                  FitText(
                     count,
+                    maxLines: 3,
                     textAlign: TextAlign.center,
                     style: PlengoType.caption.copyWith(color: s.mute, fontSize: 11, height: 1.4),
                   ),

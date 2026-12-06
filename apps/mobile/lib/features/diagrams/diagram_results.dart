@@ -187,8 +187,9 @@ class _Stat extends StatelessWidget {
                 style: PlengoType.section.copyWith(color: s.ink),
               ),
             ),
-            Text(
+            FitText(
               label,
+              maxLines: 2,
               textAlign: TextAlign.center,
               style: PlengoType.caption.copyWith(color: s.mute, height: 1.3),
             ),

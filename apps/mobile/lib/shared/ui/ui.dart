@@ -3,6 +3,7 @@ library;
 
 export 'answer.dart';
 export 'buttons.dart';
+export 'fit_text.dart';
 export 'navigation.dart';
 export 'progress.dart';
 export 'selectors.dart';

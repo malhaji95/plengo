@@ -257,7 +257,7 @@ class _LessonTile extends StatelessWidget {
                   dimension: size,
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(size * 0.14, size * 0.14, size * 0.14, size * 0.2),
-                    // Long names and large text shrink rather than spill out of the circle.
+                    // Large text steps shrink the whole column rather than spill out of the circle.
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: SizedBox(
@@ -267,18 +267,20 @@ class _LessonTile extends StatelessWidget {
                           children: [
                             Icon(Icons.menu_book_rounded, color: hue.ink, size: size * 0.2),
                             const SizedBox(height: 4),
-                            Text(
+                            // Wrapped only at spaces (never inside a word): the font shrinks so the
+                            // longest word fits, then trailing words give way to «…».
+                            FitText(
                               title,
+                              key: const Key('home.nextLessons.title'),
                               textAlign: TextAlign.center,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              minFontSize: 10,
                               style: PlengoType.rowTitle.copyWith(color: PlengoColors.ink, height: 1.3),
                             ),
-                            Text(
+                            FitText(
                               item.subjectName,
                               textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              minFontSize: 9,
                               style: PlengoType.caption.copyWith(color: hue.ink, fontWeight: FontWeight.w600),
                             ),
                           ],

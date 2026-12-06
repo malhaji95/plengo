@@ -395,11 +395,10 @@ class _Stat extends StatelessWidget {
             Container(
               color: hue.base,
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-              child: Text(
+              child: FitText(
                 label,
                 textAlign: TextAlign.center,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: PlengoType.navLabel.copyWith(fontWeight: FontWeight.w700, color: stripText),
               ),
             ),

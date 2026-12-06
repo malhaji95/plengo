@@ -169,7 +169,7 @@ class PlengoDeckTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(deck.titleAr, style: PlengoType.section.copyWith(color: s.ink)),
+                  FitText(deck.titleAr, maxLines: 3, style: PlengoType.section.copyWith(color: s.ink)),
                   Text('فلاش كاردز $subjectName', style: PlengoType.caption.copyWith(color: hueText(context, hue))),
                   const SizedBox(height: 8),
                   Wrap(
@@ -213,18 +213,19 @@ class DeckCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hue = subjectHue(deck.subjectId);
-    final fallback = Container(
-      key: const Key('deckCover.fallback'),
-      color: hue.fill,
-      padding: const EdgeInsets.all(6),
-      alignment: Alignment.center,
-      child: Text(
-        deck.titleAr,
-        textAlign: TextAlign.center,
-        maxLines: 4,
-        overflow: TextOverflow.ellipsis,
-        textScaler: TextScaler.noScaling,
-        style: PlengoType.chip.copyWith(color: hue.onFill, fontSize: 11, height: 1.3),
+    final fallback = MediaQuery.withNoTextScaling(
+      child: Container(
+        key: const Key('deckCover.fallback'),
+        color: hue.fill,
+        padding: const EdgeInsets.all(6),
+        alignment: Alignment.center,
+        child: FitText(
+          deck.titleAr,
+          textAlign: TextAlign.center,
+          maxLines: 4,
+          minFontSize: 8,
+          style: PlengoType.chip.copyWith(color: hue.onFill, fontSize: 11, height: 1.3),
+        ),
       ),
     );
     return SizedBox(

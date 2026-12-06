@@ -287,7 +287,7 @@ class _ContinueHero extends ConsumerWidget {
           const SizedBox(height: 8),
           Semantics(
             header: true,
-            child: Text(title, style: PlengoType.section.copyWith(fontSize: 20, color: Colors.white)),
+            child: FitText(title, maxLines: 3, style: PlengoType.section.copyWith(fontSize: 20, color: Colors.white)),
           ),
           const SizedBox(height: 4),
           Text(_resumeSubtitle(r), style: PlengoType.caption.copyWith(fontSize: 13, color: Colors.white)),
@@ -749,16 +749,10 @@ class _ScopeCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: PlengoType.rowTitle.copyWith(color: PlengoColors.ink),
-            ),
-            Text(
+            FitText(title, maxLines: 2, style: PlengoType.rowTitle.copyWith(color: PlengoColors.ink)),
+            FitText(
               caption,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style: PlengoType.caption.copyWith(color: hue.ink, fontWeight: FontWeight.w600),
             ),
           ],
@@ -825,12 +819,7 @@ class _FreeCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              item.nameAr,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: PlengoType.rowTitle.copyWith(fontSize: 14, color: s.ink),
-            ),
+            FitText(item.nameAr, maxLines: 2, style: PlengoType.rowTitle.copyWith(fontSize: 14, color: s.ink)),
             Text('${item.freeCount} عنصراً مجانياً', style: PlengoType.caption.copyWith(color: s.mute)),
             const Spacer(),
             const SizedBox(height: 6),
@@ -880,11 +869,10 @@ class _FollowedTeachers extends StatelessWidget {
                               child: NetworkAvatar(url: t.photoUrl, name: t.nameAr, radius: 29),
                             ),
                             const SizedBox(height: 6),
-                            Text(
+                            FitText(
                               t.nameAr,
                               maxLines: 2,
                               textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
                               style: PlengoType.caption.copyWith(fontWeight: FontWeight.w600, color: s.ink),
                             ),
                           ],

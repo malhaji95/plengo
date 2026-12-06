@@ -68,10 +68,10 @@ class _Drawn extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(title, style: PlengoType.title.copyWith(fontSize: 22, color: s.ink)),
+                  child: FitText(title, maxLines: 4, style: PlengoType.title.copyWith(fontSize: 22, color: s.ink)),
                 ),
                 const SizedBox(height: 2),
-                Text(subtitle, style: PlengoType.sub.copyWith(color: s.isDark ? s.mute : hue.ink)),
+                FitText(subtitle, maxLines: 4, style: PlengoType.sub.copyWith(color: s.isDark ? s.mute : hue.ink)),
               ],
             ),
           ),

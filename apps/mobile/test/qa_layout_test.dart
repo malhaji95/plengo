@@ -318,6 +318,7 @@ void main() {
           final error = tester.takeException();
           expect(error, isNull, reason: '$config: $error');
           expect(visible, findsWidgets, reason: config);
+          if (size.width < 400 && step == 2) expectNoSplitWords(tester, reason: config);
         }
       }
     }

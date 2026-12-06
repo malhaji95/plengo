@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'fit_text.dart';
 import 'tokens.dart';
 
 /// The redesign card (spec §3): radius 24, padding 16; light mode has a soft shadow, dark mode a 1 px
@@ -164,7 +165,7 @@ class PlengoChip extends StatelessWidget {
           children: [
             if (icon != null) ...[Icon(icon, size: 14, color: fg), const SizedBox(width: 6)],
             Flexible(
-              child: Text(label, style: PlengoType.chip.copyWith(color: fg)),
+              child: FitText(label, style: PlengoType.chip.copyWith(color: fg), maxLines: 2),
             ),
           ],
         ),
@@ -266,8 +267,8 @@ class ListRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(title, style: PlengoType.rowTitle.copyWith(color: ink)),
-                  if (caption != null) Text(caption!, style: PlengoType.caption.copyWith(color: mute)),
+                  FitText(title, maxLines: 4, style: PlengoType.rowTitle.copyWith(color: ink)),
+                  if (caption != null) FitText(caption!, maxLines: 3, style: PlengoType.caption.copyWith(color: mute)),
                 ],
               ),
             ),

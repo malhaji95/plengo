@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/brand_logo.dart';
+import 'fit_text.dart';
 import 'tokens.dart';
 
 /// One destination of [PlengoNavBar] and [PlengoSideRail].
@@ -108,10 +109,9 @@ class _NavTab extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 3),
-              Text(
+              FitText(
                 destination.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                minFontSize: 9,
                 style: PlengoType.navLabel.copyWith(
                   color: selected ? s.ink : s.mute,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
@@ -295,8 +295,9 @@ class _RailRow extends StatelessWidget {
                   Icon(selected ? destination.selectedIcon : destination.icon, size: 22, color: fg),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: FitText(
                       destination.label,
+                      maxLines: 2,
                       style: TextStyle(
                         fontFamily: PlengoType.family,
                         fontSize: 15,

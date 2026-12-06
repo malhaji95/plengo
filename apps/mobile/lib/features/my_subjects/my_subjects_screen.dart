@@ -166,7 +166,11 @@ class MySubjectCard extends ConsumerWidget {
                     children: [
                       Semantics(
                         header: true,
-                        child: Text(title, style: PlengoType.rowTitle.copyWith(fontSize: 17, color: s.ink)),
+                        child: FitText(
+                          title,
+                          maxLines: 2,
+                          style: PlengoType.rowTitle.copyWith(fontSize: 17, color: s.ink),
+                        ),
                       ),
                       Text(caption, style: PlengoType.caption.copyWith(color: s.mute)),
                     ],

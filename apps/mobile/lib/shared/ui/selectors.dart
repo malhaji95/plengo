@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'fit_text.dart';
 import 'tokens.dart';
 
 /// One choice of a [PillSelector] or [SegmentedControl].
@@ -118,13 +119,15 @@ class PlengoPill extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 6)],
-                          Text(
-                            label,
-                            style: TextStyle(
-                              fontFamily: PlengoType.family,
-                              fontSize: 14,
-                              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                              color: fg,
+                          Flexible(
+                            child: FitText(
+                              label,
+                              style: TextStyle(
+                                fontFamily: PlengoType.family,
+                                fontSize: 14,
+                                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                                color: fg,
+                              ),
                             ),
                           ),
                         ],
@@ -206,7 +209,7 @@ class _Segment<T> extends StatelessWidget {
             borderRadius: r,
             onTap: tap,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44),
+              constraints: const BoxConstraints(minHeight: PlengoSpace.minTouch),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 child: Center(
@@ -222,7 +225,9 @@ class _Segment<T> extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (option.icon != null) ...[Icon(option.icon, size: 18, color: fg), const SizedBox(width: 6)],
-                        Flexible(child: option.child ?? Text(option.label)),
+                        Flexible(
+                          child: option.child ?? FitText(option.label, maxLines: 2, minFontSize: 9, shrinkFirst: true),
+                        ),
                       ],
                     ),
                   ),

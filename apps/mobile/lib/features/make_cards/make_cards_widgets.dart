@@ -82,11 +82,11 @@ class _SubjectTile extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                  FitText(
                     subject.nameAr,
+                    minFontSize: 9,
                     textAlign: TextAlign.center,
                     maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     style: PlengoType.chip.copyWith(color: s.ink, height: 1.4),
                   ),
                 ],
@@ -185,11 +185,7 @@ class _TemplateTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Flexible(
-                  child: Text(
-                    template.nameAr,
-                    overflow: TextOverflow.ellipsis,
-                    style: PlengoType.chip.copyWith(color: s.ink),
-                  ),
+                  child: FitText(template.nameAr, style: PlengoType.chip.copyWith(color: s.ink)),
                 ),
               ],
             ),

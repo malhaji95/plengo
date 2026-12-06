@@ -235,12 +235,7 @@ class _SubjectTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(
-            subject.nameAr,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: PlengoType.rowTitle.copyWith(color: PlengoColors.ink),
-          ),
+          FitText(subject.nameAr, maxLines: 2, style: PlengoType.rowTitle.copyWith(color: PlengoColors.ink)),
         ],
       ),
     );
@@ -853,10 +848,9 @@ class _UnitCard extends StatelessWidget {
                   ],
                 ),
                 const Spacer(),
-                Text(
+                FitText(
                   title,
                   maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   style: PlengoType.rowTitle.copyWith(
                     fontSize: 14,
                     height: 1.4,
@@ -1000,8 +994,9 @@ class ToggleChip extends StatelessWidget {
                     const SizedBox(width: 4),
                   ],
                   Flexible(
-                    child: Text(
+                    child: FitText(
                       label,
+                      maxLines: 2,
                       style: TextStyle(
                         fontFamily: PlengoType.family,
                         fontSize: 14,

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,7 @@ import 'package:plengo/features/questions/question_providers.dart';
 import 'package:plengo/features/quizzes/quiz_providers.dart';
 import 'package:plengo/features/subjects/catalog_providers.dart';
 import 'package:plengo/features/teachers/teacher_providers.dart';
+import 'package:plengo/shared/ui/fit_text.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -356,3 +358,49 @@ void registerFallbacks() {
 }
 
 Finder fieldByKey(String key) => find.byKey(Key(key));
+
+/// A label by its full text, whether it is a plain [Text] or a [FitText] that had to shrink or cut
+/// trailing words.
+Finder findLabel(String text) =>
+    find.byWidgetPredicate((w) => (w is FitText && w.text == text) || (w is Text && w.data == text));
+
+final _wordChar = RegExp(r'[\p{L}\p{N}\p{M}]', unicode: true);
+
+/// The paragraphs on screen whose lines break inside a word ("Vocabula|ry"), as `text @ offset`.
+/// Flutter only does that when one word is wider than its box; tight labels use FitText instead.
+List<String> splitWords(WidgetTester tester) {
+  final out = <String>[];
+  for (final p in tester.allRenderObjects.whereType<RenderParagraph>()) {
+    if (!p.hasSize || p.size.isEmpty) continue;
+    final text = p.text.toPlainText(includeSemanticsLabels: false);
+    // The paragraph laid out again the same way, to read its line boundaries.
+    final painter = TextPainter(
+      text: p.text,
+      textDirection: p.textDirection,
+      textAlign: p.textAlign,
+      textScaler: p.textScaler,
+      maxLines: p.maxLines,
+      locale: p.locale,
+      strutStyle: p.strutStyle,
+      textWidthBasis: p.textWidthBasis,
+      textHeightBehavior: p.textHeightBehavior,
+    )..layout(maxWidth: p.softWrap ? p.constraints.maxWidth : double.infinity);
+    var offset = 0;
+    while (offset < text.length) {
+      final line = painter.getLineBoundary(TextPosition(offset: offset));
+      if (line.end <= offset) break;
+      final end = line.end;
+      if (end < text.length && _wordChar.hasMatch(text[end - 1]) && _wordChar.hasMatch(text[end])) {
+        out.add('$text @ $end');
+        break;
+      }
+      offset = end;
+    }
+    painter.dispose();
+  }
+  return out;
+}
+
+/// Expects no word on screen to be split across lines (see [splitWords]).
+void expectNoSplitWords(WidgetTester tester, {String? reason}) =>
+    expect(splitWords(tester), isEmpty, reason: reason ?? 'a word is split across lines');

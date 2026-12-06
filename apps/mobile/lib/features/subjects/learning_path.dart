@@ -291,8 +291,9 @@ class _PathItem extends StatelessWidget {
                 ExcludeSemantics(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 150),
-                    child: Text(
+                    child: FitText(
                       title,
+                      maxLines: 3,
                       textAlign: TextAlign.center,
                       style: PlengoType.chip.copyWith(color: kind == _NodeKind.locked ? s.mute : s.ink, height: 1.5),
                     ),
@@ -534,8 +535,9 @@ class _WhiteButton extends StatelessWidget {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsetsDirectional.symmetric(horizontal: 12, vertical: 8),
-                  child: Text(
+                  child: FitText(
                     label,
+                    maxLines: 2,
                     textAlign: TextAlign.center,
                     style: PlengoType.button.copyWith(color: color, fontSize: 15),
                   ),

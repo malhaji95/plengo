@@ -141,7 +141,8 @@ void main() {
     await reveal(tester, find.text('banner:عرض الصيف'));
     await reveal(tester, find.text('أ. أحمد'));
     expect(find.text('الفيزياء'), findsWidgets);
-    expect(find.text('أ. أحمد — فيزياء بكالوريا'), findsOneWidget);
+    // A tight tile: the name may shrink or give way to «…» at a word, so find it by its full text.
+    expect(findLabel('أ. أحمد — فيزياء بكالوريا'), findsOneWidget);
     expect(find.text('14 عنصراً مجانياً'), findsOneWidget);
   });
 

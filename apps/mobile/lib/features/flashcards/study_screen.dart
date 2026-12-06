@@ -297,10 +297,10 @@ class _Counts extends StatelessWidget {
                     key: Key('count-${bucket.name}'),
                     style: PlengoType.section.copyWith(fontSize: 20, height: 1.2, color: hueText(context, bucket.hue)),
                   ),
-                  Text(
+                  FitText(
                     label,
+                    minFontSize: 8,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: PlengoType.chip.copyWith(fontSize: 11, color: s.ink),
                   ),
                   const SizedBox(height: 3),

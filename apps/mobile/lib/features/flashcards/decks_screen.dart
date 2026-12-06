@@ -197,7 +197,7 @@ class DeckTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(deck.titleAr, style: PlengoType.rowTitle.copyWith(color: s.ink)),
+                FitText(deck.titleAr, maxLines: 3, style: PlengoType.rowTitle.copyWith(color: s.ink)),
                 Text.rich(
                   TextSpan(
                     children: [
