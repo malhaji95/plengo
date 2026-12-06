@@ -25,14 +25,14 @@ const _generalLessons = '';
 
 enum _Stage { setup, session, results }
 
-/// رسمات العلوم (V3_PLAN §9): choose the subject, «وحدة كاملة» / «عدة دروس» / «درس واحد», the unit or
+/// رسمات العلوم (V3_PLAN §9): the science subject (no subject pills), «وحدة كاملة» / «عدة دروس» / «درس واحد», the unit or
 /// lessons, how many diagrams and when to check; then name the numbered parts of each diagram; then
 /// the results with «إعادة التدريب» / «تدريب آخر». Offline, downloaded diagrams are used
 /// ([OfflineDiagramRepository]).
 class DiagramsScreen extends ConsumerStatefulWidget {
   const DiagramsScreen({super.key, this.subjectId, this.teacherTrackId});
 
-  /// Preselected subject (`?subjectId=`); else the first subject of the student's level.
+  /// The subject (`?subjectId=`); else [diagramSubjectProvider] picks the level's science subject.
   final String? subjectId;
   final String? teacherTrackId;
 
@@ -61,14 +61,6 @@ class _DiagramsScreenState extends ConsumerState<DiagramsScreen> {
     super.initState();
     _subjectId = widget.subjectId;
   }
-
-  void _pickSubject(String id) => setState(() {
-    _subjectId = id;
-    _unitId = null;
-    _lessons.clear();
-    _lessonId = null;
-    _error = null;
-  });
 
   /// The unit the pickers show: the chosen one, else the first unit (or the general lessons).
   String? _unitOf(SubjectOutline o) {
@@ -190,48 +182,44 @@ class _DiagramsScreenState extends ConsumerState<DiagramsScreen> {
   Widget _setup(BuildContext context) {
     final me = ref.watch(authControllerProvider).value;
     final level = me?.educationLevelId;
-    final subjects = level == null
+    final query = level == null
         ? null
-        : ref.watch(
-            subjectsProvider((
-              levelId: level,
-              universityId: me!.universityId,
-              facultyId: me.facultyId,
-              academicYearId: me.academicYearId,
-            )),
-          );
+        : (levelId: level, universityId: me!.universityId, facultyId: me.facultyId, academicYearId: me.academicYearId);
+    final subjects = query == null ? null : ref.watch(subjectsProvider(query));
     final list = subjects?.value ?? const <CatalogSubject>[];
-    final subjectId = _subjectId ?? list.firstOrNull?.id;
+    // The subject: the query's, else the level's first subject that has diagrams (science first).
+    final fallback = _subjectId != null || query == null
+        ? null
+        : ref.watch(diagramSubjectProvider((query: query, teacherTrackId: widget.teacherTrackId)));
+    final subjectId = _subjectId ?? fallback?.value;
     final s = context.surface;
 
-    final children = <Widget>[
-      const DiagramSteps(current: 0),
-      const SizedBox(height: 16),
-      if (list.length > 1 || (list.isNotEmpty && subjectId != null && !list.any((x) => x.id == subjectId))) ...[
-        Text('المادة', style: PlengoType.rowTitle.copyWith(color: s.ink)),
-        const SizedBox(height: 8),
-        PillSelector<String>(
-          key: const Key('diagrams.subjects'),
-          padding: EdgeInsets.zero,
-          options: [for (final x in list) PlengoOption(x.id, x.nameAr)],
-          selected: subjectId,
-          onSelected: _pickSubject,
-        ),
-        const SizedBox(height: 16),
-      ],
-    ];
-
     if (subjectId == null) {
-      final loading = subjects?.isLoading ?? false;
-      final error = subjects?.error;
+      final loading = (subjects?.isLoading ?? false) || (fallback?.isLoading ?? false);
+      final error = subjects?.error ?? fallback?.error;
       return ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
         children: [
-          ...children,
+          const DiagramSteps(current: 0),
+          const SizedBox(height: 16),
           if (loading)
             const PlengoLoadingSkeleton(hero: false, padding: EdgeInsets.zero)
           else if (error != null)
-            _ErrorBox(error: error, onRetry: () => ref.invalidate(subjectsProvider))
+            _ErrorBox(
+              error: error,
+              onRetry: () {
+                ref.invalidate(subjectsProvider);
+                ref.invalidate(diagramSubjectProvider);
+              },
+            )
+          else if (query != null)
+            const PlengoEmptyState(
+              key: Key('diagrams.noSubject'),
+              icon: Icons.schema_rounded,
+              hue: PlengoColors.green,
+              title: 'لا توجد رسومات لمرحلتك بعد',
+              message: 'ستظهر رسمات العلوم هنا عند إضافتها.',
+            )
           else
             const PlengoEmptyState(
               icon: Icons.schema_rounded,
@@ -244,10 +232,24 @@ class _DiagramsScreenState extends ConsumerState<DiagramsScreen> {
     }
 
     final outline = ref.watch(subjectOutlineProvider(subjectId));
+    final name = list.where((x) => x.id == subjectId).firstOrNull?.nameAr ?? outline.value?.subject.nameAr;
     return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 24),
       children: [
-        ...children,
+        // The subject as a small caption under the header (no subject choice: this is science).
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            name ?? '',
+            key: const Key('diagrams.subjectName'),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: PlengoType.caption.copyWith(color: s.mute, fontWeight: FontWeight.w600),
+          ),
+        ),
+        const DiagramSteps(current: 0),
+        const SizedBox(height: 16),
         switch (outline) {
           AsyncValue(:final value?) => _choices(context, subjectId, value),
           AsyncValue(:final error?) => _ErrorBox(
@@ -278,12 +280,6 @@ class _DiagramsScreenState extends ConsumerState<DiagramsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          o.subject.nameAr,
-          key: const Key('diagrams.subjectName'),
-          style: PlengoType.section.copyWith(color: s.ink),
-        ),
-        const SizedBox(height: 12),
         PlengoCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

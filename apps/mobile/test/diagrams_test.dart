@@ -189,8 +189,11 @@ void main() {
   ) async {
     final (_, repo) = await open(tester);
     expect(find.byType(DiagramsScreen), findsOneWidget);
-    expect(find.byKey(const Key('diagrams.subjectName')), findsOneWidget);
-    expect(find.text('الكيمياء'), findsOneWidget);
+    // No subject pills: the subject is a caption under the header.
+    expect(find.byKey(const Key('diagrams.subjects')), findsNothing);
+    expect(find.text('المادة'), findsNothing);
+    expect(find.text('الكيمياء'), findsNothing);
+    expect(tester.widget<Text>(find.byKey(const Key('diagrams.subjectName'))).data, 'علم الأحياء');
     for (final step in ['الاختيار', 'التدريبات', 'النتيجة']) {
       expect(find.text(step), findsOneWidget);
     }
@@ -400,10 +403,55 @@ void main() {
     expect(find.text('إعادة المحاولة'), findsOneWidget);
   });
 
-  testWidgets('no subject in the query: the first subject of the level; the pills switch subject', (tester) async {
+  testWidgets('no subject in the query: the first subject of the level that has diagrams', (tester) async {
     final (_, repo) = await open(tester, location: Routes.practiceDiagrams);
-    expect(find.byKey(const Key('diagrams.subjectName')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('diagrams.subjectName'))).data, 'علم الأحياء');
+    expect(find.byKey(const Key('diagrams.subjects')), findsNothing);
     verify(() => repo.list((subjectId: 'bio', teacherTrackId: null, unitId: 'u1', lessonIds: null))).called(1);
+  });
+
+  testWidgets('no subject in the query: subjects without diagrams are skipped, science preferred', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = MockDiagramRepository();
+    when(() => repo.list(any())).thenAnswer((i) async {
+      final scope = i.positionalArguments.first as DiagramScope;
+      // English has none; physics and science have some: science wins although it is listed last.
+      return listOf(accessible: scope.subjectId == 'en' ? 0 : 3);
+    });
+    final app = await pumpApp(
+      tester,
+      signedInAs: testMe,
+      arrangeCatalog: (c) {
+        when(() => c.subjects(any())).thenAnswer(
+          (_) async => [
+            catalogSubject('en', 'اللغة الإنكليزية'),
+            catalogSubject('phys', 'الفيزياء'),
+            catalogSubject('bio', 'العلوم'),
+          ],
+        );
+        when(() => c.outline('bio')).thenAnswer((_) async => outline);
+      },
+      extraOverrides: [diagramRepositoryProvider.overrideWithValue(repo)],
+    );
+    app.container.read(routerProvider).go(Routes.practiceDiagrams);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const Key('diagrams.subjectName'))).data, 'العلوم');
+    expect(find.text('الفيزياء'), findsNothing);
+    for (final id in ['en', 'phys', 'bio']) {
+      verify(() => repo.list((subjectId: id, teacherTrackId: null, unitId: null, lessonIds: null))).called(1);
+    }
+  });
+
+  testWidgets('no subject in the query and no subject has diagrams: the empty state', (tester) async {
+    await open(
+      tester,
+      location: Routes.practiceDiagrams,
+      arrange: (repo) => when(() => repo.list(any())).thenAnswer((_) async => listOf(accessible: 0)),
+    );
+    expect(find.byKey(const Key('diagrams.noSubject')), findsOneWidget);
+    expect(find.byKey(const Key('diagrams.start')), findsNothing);
   });
 
   testWidgets('no overflow at 360×800 with large text, light and dark: setup, session, results', (tester) async {

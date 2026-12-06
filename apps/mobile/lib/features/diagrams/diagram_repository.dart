@@ -7,11 +7,13 @@ import '../../app/providers.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/api/generated/export.dart';
+import '../../core/catalog/catalog_repository.dart' show SubjectQuery;
 import '../../core/offline/local_learning.dart';
 import '../../core/offline/offline_content.dart';
 import '../../shared/util/uuid.dart';
 import '../flashcards/flashcard_providers.dart' show clockProvider;
 import '../offline/offline_providers.dart';
+import '../subjects/catalog_providers.dart';
 
 /// Where diagrams are drawn from: the subject (or a teacher track), one unit, or some lessons.
 /// [lessonIds] is comma-joined so the record compares by value (it keys a provider family).
@@ -197,6 +199,40 @@ final diagramRepositoryProvider = Provider<DiagramRepository>(
 final diagramListProvider = FutureProvider.autoDispose.family<StudentDiagramList, DiagramScope>(
   (ref, scope) => ref.watch(diagramRepositoryProvider).list(scope),
 );
+
+/// Whether [s] is the science subject (its code or name says so).
+bool isScienceSubject(CatalogSubject s) {
+  return s.code.toLowerCase().contains('sci') || s.nameAr.contains('علوم');
+}
+
+/// رسمات العلوم without `?subjectId=`: the level's first subject that has diagrams (their totals are
+/// listed in parallel), preferring the science subject; null when none has any. Kept for the session.
+final diagramSubjectProvider = FutureProvider.autoDispose
+    .family<String?, ({SubjectQuery query, String? teacherTrackId})>((ref, key) async {
+      final subjects = await ref.watch(subjectsProvider(key.query).future);
+      final repo = ref.watch(diagramRepositoryProvider);
+      Object? failure;
+      final totals = await Future.wait([
+        for (final s in subjects)
+          repo
+              .list((subjectId: s.id, teacherTrackId: key.teacherTrackId, unitId: null, lessonIds: null))
+              .then(
+                (l) => l.totalCount,
+                onError: (Object e) {
+                  failure ??= e;
+                  return -1;
+                },
+              ),
+      ]);
+      // Every list failed (offline): show the error rather than «no diagrams».
+      if (subjects.isNotEmpty && totals.every((t) => t < 0)) throw failure!;
+      final withDiagrams = [
+        for (final (i, s) in subjects.indexed)
+          if (totals[i] > 0) s,
+      ];
+      ref.keepAlive();
+      return (withDiagrams.where(isScienceSubject).firstOrNull ?? withDiagrams.firstOrNull)?.id;
+    });
 
 /// The request body for a scope and a count.
 DiagramPracticeRequest diagramPracticeRequest(DiagramScope scope, int count) => DiagramPracticeRequest(
