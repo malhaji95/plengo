@@ -19,15 +19,24 @@ install() {
   for tool in git curl unzip; do
     command -v "$tool" >/dev/null || dnf install -y "$tool"
   done
-  if [ ! -x "$FLUTTER_ROOT_DIR/bin/flutter" ]; then
-    rm -rf "$FLUTTER_ROOT_DIR"
-    git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$FLUTTER_ROOT_DIR"
-  fi
   git config --global --add safe.directory "$FLUTTER_ROOT_DIR"
+  # Vercel's build cache can hand back a partial SDK (e.g. without .git, which the flutter tool
+  # needs): use it only when it runs, otherwise clone it again.
+  if ! { [ -d "$FLUTTER_ROOT_DIR/.git" ] && "$FLUTTER_ROOT_DIR/bin/flutter" --version >/dev/null 2>&1; }; then
+    echo "Fetching Flutter $FLUTTER_VERSION"
+    for attempt in 1 2 3; do
+      rm -rf "$FLUTTER_ROOT_DIR"
+      git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git \
+        "$FLUTTER_ROOT_DIR" && break
+      [ "$attempt" = 3 ] && exit 1
+      sleep $((attempt * 5))
+    done
+  fi
   flutter config --disable-analytics --no-cli-animations >/dev/null
   flutter --version
   flutter precache --web --no-android --no-ios --no-linux --no-macos --no-windows --no-fuchsia
-  flutter pub get
+  # A damaged pub cache from the build cache: start it afresh once.
+  flutter pub get || { rm -rf "$PUB_CACHE" && flutter pub get; }
 }
 
 build() {
