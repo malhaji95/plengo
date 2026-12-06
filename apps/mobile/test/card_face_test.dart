@@ -97,9 +97,21 @@ void main() {
       )
       .position;
 
-  testWidgets('a standard card taller than the room keeps the full width and scrolls', (tester) async {
+  testWidgets('a standard card taller than the room is narrowed and shown whole, without scrolling', (tester) async {
+    useSize(tester, const Size(412, 740));
+    // A short phone browser: full width would be 525 high, the room is 360 (≈ 31% narrower).
+    await pumpDeck(tester, [official('a'), official('b')], maxHeight: 360);
+    expect(find.byKey(const Key('flashcard.scroll')), findsNothing);
+    expect(find.byKey(const Key('flashcard.scrollFade')), findsNothing);
+    expect(find.text('اسحب للأسفل'), findsNothing);
+    final size = tester.getSize(find.byType(FlashcardView));
+    expect(size.height, lessThanOrEqualTo(360));
+    expect(size.width / size.height, closeTo(1080 / 1527, 0.01));
+  });
+
+  testWidgets('a long card taller than the room keeps the full width and scrolls', (tester) async {
     useSize(tester, const Size(360, 800));
-    await pumpDeck(tester, [official('a')], maxHeight: 400);
+    await pumpDeck(tester, [official('a', height: 2600)], maxHeight: 400);
     expect(tester.getSize(find.byType(FlashcardView)).width, 320);
     expect(tester.getSize(find.byKey(const Key('flashcard.scroll'))).height, 400);
     expect(position(tester).maxScrollExtent, greaterThan(0));
@@ -111,7 +123,7 @@ void main() {
     expect(scrollbar.thumbVisibility, isTrue);
 
     final top = tester.getTopLeft(find.text('أعلى a-f')).dy;
-    await tester.drag(find.byKey(const Key('flashcard.scroll')), const Offset(0, -300));
+    await tester.drag(find.byKey(const Key('flashcard.scroll')), const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text('أعلى a-f')).dy, lessThan(top));
     // Scrolled to the end: no fade, and the hint does not come back for later long cards.

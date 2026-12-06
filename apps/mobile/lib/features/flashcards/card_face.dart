@@ -47,17 +47,15 @@ bool _hasText(CardFaceView f) => f.text?.trim().isNotEmpty ?? false;
 
 /// The size of a card's box for [width] × [maxHeight]. Every card has one box for both faces, so
 /// flipping never changes its size or position: the standard portrait shape at the full width. When
-/// that is taller than [maxHeight], the box is narrowed to fit; an image card that would lose more
-/// than [FlashcardView.narrowTolerance] of its width keeps the full width instead and is cut to
-/// [maxHeight] (its faces scroll inside), as does a [long] image card (a face taller than the standard
-/// shape scrolls anyway, so narrowing would only make it smaller).
+/// that is taller than [maxHeight], the box is narrowed to fit, so a standard card is always seen
+/// whole (no scrolling, no fade). Only a [long] image card (a face taller than the standard shape,
+/// which scrolls anyway) keeps the full width and is cut to [maxHeight].
 Size cardBoxSize(double width, double? maxHeight, {bool imageCard = false, bool long = false}) {
   final w = width.isFinite ? width : (maxHeight ?? 480) * cardAspectRatio;
   final h = w / cardAspectRatio;
   if (maxHeight == null || h <= maxHeight) return Size(w, h);
-  final fitted = maxHeight * cardAspectRatio;
-  if (!imageCard || (!long && fitted >= w * (1 - FlashcardView.narrowTolerance))) return Size(fitted, maxHeight);
-  return Size(w, maxHeight);
+  if (imageCard && long) return Size(w, maxHeight);
+  return Size(maxHeight * cardAspectRatio, maxHeight);
 }
 
 /// A flashcard that flips between its two faces (V-FcBrowse / V-Flashcards): a 3D turn around the
@@ -89,10 +87,6 @@ class FlashcardView extends ConsumerWidget {
   final VoidCallback onTap;
   final double? maxHeight;
   final bool zoomable;
-
-  /// An image card that fits [maxHeight] when narrowed by at most this share of its width is
-  /// narrowed; past that it keeps the full width and its faces scroll.
-  static const narrowTolerance = 0.1;
 
   bool get _flipped => flipped && !card.singleFace;
 
@@ -273,8 +267,9 @@ class _ImageFace extends ConsumerWidget {
     if (w == null || h == null || w <= 0 || h <= 0) return SizedBox.fromSize(size: size, child: image);
     final height = size.width * h / w;
     final shown = SizedBox(width: size.width, height: height, child: image);
-    if (height <= size.height + 0.5) return Center(child: shown);
-    return ScrollingFace(maxHeight: size.height, child: shown);
+    if (height <= size.height + 1) return Center(child: shown);
+    // Official images are drawn on white: the fade matches them, never the dark card colour.
+    return ScrollingFace(maxHeight: size.height, fadeColor: Colors.white, child: shown);
   }
 }
 
@@ -355,10 +350,13 @@ class FittedFace extends ConsumerWidget {
 /// visible scrollbar. While there is more below, a soft fade sits at the bottom; until the student
 /// scrolls a long card once in this session it also says «اسحب للأسفل».
 class ScrollingFace extends StatefulWidget {
-  const ScrollingFace({super.key, required this.maxHeight, required this.child});
+  const ScrollingFace({super.key, required this.maxHeight, required this.child, this.fadeColor});
 
   final double maxHeight;
   final Widget child;
+
+  /// The colour the bottom fade turns into (the face's background); the card colour by default.
+  final Color? fadeColor;
 
   /// A long card was scrolled in this session: the hint stays away.
   static bool hintSeen = false;
@@ -412,6 +410,7 @@ class _ScrollingFaceState extends State<ScrollingFace> {
   @override
   Widget build(BuildContext context) {
     final s = context.surface;
+    final fade = widget.fadeColor ?? s.card;
     return ConstrainedBox(
       key: const Key('flashcard.scroll'),
       constraints: BoxConstraints(maxHeight: widget.maxHeight),
@@ -437,7 +436,7 @@ class _ScrollingFaceState extends State<ScrollingFace> {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [s.card.withValues(alpha: 0), s.card.withValues(alpha: 0.9)],
+                      colors: [fade.withValues(alpha: 0), fade.withValues(alpha: 0.9)],
                     ),
                   ),
                   child: ScrollingFace.hintSeen
