@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/api/api_base_url.dart';
 import '../core/api/api_client.dart';
 import '../core/api/generated/export.dart';
 import '../core/auth/auth_repository.dart';
@@ -46,7 +47,7 @@ final packFilesProvider = Provider<PackFileStore>((ref) => MemoryPackFiles());
 final apiClientProvider = Provider<ApiClient>((ref) {
   final env = ref.watch(appEnvironmentProvider);
   return ApiClient(
-    baseUrl: AppFlags.apiBaseUrl,
+    baseUrl: resolveApiBaseUrl(AppFlags.apiBaseUrl, isWeb: env.isWeb, page: Uri.base),
     tokens: ref.watch(tokenStoreProvider),
     platform: env.platform,
     appVersion: env.appVersion,

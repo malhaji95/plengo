@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/platform/browser_host.dart';
+import '../core/platform/browser_safe_area.dart';
 import 'providers.dart';
 import 'router.dart';
 import 'theme.dart';
@@ -28,12 +30,17 @@ class PlengoApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => MediaQuery(
-        // The app's size setting multiplies the phone's own text size; it never replaces it.
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: _ScaledBy(MediaQuery.textScalerOf(context), appearance.textScale)),
-        child: child!,
+      builder: (context, child) => BrowserSafeArea(
+        host: ref.watch(browserHostProvider),
+        child: Builder(
+          builder: (context) => MediaQuery(
+            // The app's size setting multiplies the phone's own text size; it never replaces it.
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: _ScaledBy(MediaQuery.textScalerOf(context), appearance.textScale)),
+            child: child!,
+          ),
+        ),
       ),
     );
   }

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/providers.dart';
 import '../../shared/ui/ui.dart';
 import '../home/home_providers.dart';
+import '../install_hint/install_hint.dart';
 import '../quizzes/quiz_providers.dart';
 import '../offline/offline_providers.dart';
 import '../loyalty/loyalty_repository.dart' show loyaltyEnabledProvider;
@@ -118,6 +119,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           : child!,
       child: shell,
     );
+    // Web only: the "install the app" offer sits above the bottom bar until dismissed.
+    final withHint = Column(
+      children: [
+        Expanded(child: content),
+        const InstallHintBanner(),
+      ],
+    );
     if (wide) {
       // Rail at the start edge (right in RTL); content centred and capped at 720 (V-Web).
       return Scaffold(
@@ -129,7 +137,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: PlengoSpace.contentMaxWide),
-                  child: content,
+                  child: withHint,
                 ),
               ),
             ),
@@ -148,7 +156,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         clipBehavior: Clip.antiAlias,
         child: _menu(drawer: true),
       ),
-      body: ShellMenuScope(openMenu: _openMenu, child: content),
+      body: ShellMenuScope(openMenu: _openMenu, child: withHint),
       bottomNavigationBar: PlengoNavBar(
         destinations: bottomBarDestinations,
         // Places outside the bar (المحفوظات, المراجعة, …) select no tab.
