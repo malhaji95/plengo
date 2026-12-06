@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,16 +14,26 @@ import '../make_cards/card_templates.dart';
 typedef CardImageBuilder = Widget Function(BuildContext context, CardImage image);
 
 /// Card images are cached by `{media id}:{version}:{variant}`, so a new signed URL for the same image
-/// does not download it again (spec §12.5).
+/// does not download it again (spec §12.5). On the web Flutter fetches and decodes the bytes itself
+/// ([Image.network]): the HTML `<img>` path of the cached image let a prefetched card lose its
+/// texture in CanvasKit and draw as a black card (owner report, Chrome on Android).
 final cardImageBuilderProvider = Provider<CardImageBuilder>(
   (ref) =>
-      (context, image) => CachedNetworkImage(
-        imageUrl: image.fullUrl,
-        cacheKey: '${image.cacheKey}:full',
-        fit: BoxFit.contain,
-        placeholder: (_, _) => const Center(child: CircularProgressIndicator()),
-        errorWidget: (_, _, _) => const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
-      ),
+      (context, image) => kIsWeb
+      ? Image.network(
+          image.fullUrl,
+          fit: BoxFit.contain,
+          loadingBuilder: (_, child, progress) =>
+              progress == null ? child : const Center(child: CircularProgressIndicator()),
+          errorBuilder: (_, _, _) => const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
+        )
+      : CachedNetworkImage(
+          imageUrl: image.fullUrl,
+          cacheKey: '${image.cacheKey}:full',
+          fit: BoxFit.contain,
+          placeholder: (_, _) => const Center(child: CircularProgressIndicator()),
+          errorWidget: (_, _, _) => const Center(child: Icon(Icons.broken_image_outlined, size: 48)),
+        ),
 );
 
 /// Draws an image picked on this device that has not been uploaded yet.
@@ -35,7 +46,12 @@ final localImageBuilderProvider = Provider<Widget Function(BuildContext, Uint8Li
 final cardImagePrefetchProvider = Provider<void Function(BuildContext, Iterable<CardImage>)>(
   (ref) => (context, images) {
     for (final image in images) {
-      precacheImage(CachedNetworkImageProvider(image.fullUrl, cacheKey: '${image.cacheKey}:full'), context);
+      precacheImage(
+        kIsWeb
+            ? NetworkImage(image.fullUrl)
+            : CachedNetworkImageProvider(image.fullUrl, cacheKey: '${image.cacheKey}:full'),
+        context,
+      );
     }
   },
 );
