@@ -24,7 +24,7 @@ install() {
     git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$FLUTTER_ROOT_DIR"
   fi
   git config --global --add safe.directory "$FLUTTER_ROOT_DIR"
-  flutter config --no-analytics --no-cli-animations >/dev/null
+  flutter config --disable-analytics --no-cli-animations >/dev/null
   flutter --version
   flutter precache --web --no-android --no-ios --no-linux --no-macos --no-windows --no-fuchsia
   flutter pub get
