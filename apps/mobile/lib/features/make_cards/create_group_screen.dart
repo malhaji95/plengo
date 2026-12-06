@@ -184,19 +184,25 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
           },
         ),
         const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(PlengoRadius.flashcard),
-          child: AspectRatio(
-            aspectRatio: 1.6,
-            child: TemplateFrame(
-              templateKey: template,
-              child: Center(
-                child: Text(
-                  valid ? _name.text.trim() : 'مجموعتي',
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: PlengoType.section.copyWith(color: s.ink),
+        // The group's card on its frame, in the standard card shape.
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 280),
+            child: AspectRatio(
+              aspectRatio: cardAspectRatio,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(PlengoRadius.flashcard),
+                child: TemplateFrame(
+                  templateKey: template,
+                  child: Center(
+                    child: FitText(
+                      valid ? _name.text.trim() : 'مجموعتي',
+                      key: const Key('group.preview'),
+                      textAlign: TextAlign.center,
+                      maxLines: 4,
+                      style: PlengoType.section.copyWith(color: s.ink),
+                    ),
+                  ),
                 ),
               ),
             ),

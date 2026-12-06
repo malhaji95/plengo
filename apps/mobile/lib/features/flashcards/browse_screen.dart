@@ -225,7 +225,10 @@ class _CardBrowserState extends ConsumerState<CardBrowser> {
                                 const SizedBox(height: 10),
                                 Center(
                                   child: card == null
-                                      ? LockedEndCard(deck: locked!)
+                                      ? LockedEndCard(
+                                          deck: locked!,
+                                          maxHeight: (box.maxHeight - 90).clamp(200, double.infinity),
+                                        )
                                       : FlashcardView(
                                           card: card,
                                           flipped: _flipped,
@@ -311,41 +314,49 @@ class _CardBrowserState extends ConsumerState<CardBrowser> {
 /// The last page of a locked deck's preview (v3 §6): a card-sized notice that the rest needs
 /// activation, with the code screen when COUPON_REDEMPTION is on ([LockedNotice]).
 class LockedEndCard extends StatelessWidget {
-  const LockedEndCard({super.key, required this.deck});
+  const LockedEndCard({super.key, required this.deck, this.maxHeight});
 
   final StudentDeck deck;
+
+  /// The room for a card: the end card takes the same box as the cards before it ([cardBoxSize]).
+  final double? maxHeight;
 
   @override
   Widget build(BuildContext context) {
     final s = context.surface;
-    return ConstrainedBox(
-      key: const Key('browse.lockedEnd'),
-      constraints: const BoxConstraints(maxWidth: 420, minHeight: 260),
-      child: PlengoCard(
-        radius: PlengoRadius.flashcard,
-        padding: const EdgeInsetsDirectional.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Center(
-              child: StateIllustration(icon: Icons.lock_rounded, hue: PlengoColors.red, size: 96),
+    return LayoutBuilder(
+      builder: (context, box) => SizedBox.fromSize(
+        key: const Key('browse.lockedEnd'),
+        size: cardBoxSize(box.maxWidth, maxHeight),
+        child: PlengoCard(
+          radius: PlengoRadius.flashcard,
+          padding: EdgeInsets.zero,
+          child: SingleChildScrollView(
+            padding: const EdgeInsetsDirectional.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Center(
+                  child: StateIllustration(icon: Icons.lock_rounded, hue: PlengoColors.red, size: 96),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'انتهت البطاقات المتاحة للتجربة',
+                  textAlign: TextAlign.center,
+                  style: PlengoType.section.copyWith(color: s.ink),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'فعّل «${deck.titleAr}» لتتصفح كل البطاقات وتراجعها',
+                  textAlign: TextAlign.center,
+                  style: PlengoType.sub.copyWith(color: s.mute),
+                ),
+                const SizedBox(height: 14),
+                LockedNotice(subjectId: deck.subjectId, teacherTrackId: deck.teacherTrackId),
+              ],
             ),
-            const SizedBox(height: 12),
-            Text(
-              'انتهت البطاقات المتاحة للتجربة',
-              textAlign: TextAlign.center,
-              style: PlengoType.section.copyWith(color: s.ink),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'فعّل «${deck.titleAr}» لتتصفح كل البطاقات وتراجعها',
-              textAlign: TextAlign.center,
-              style: PlengoType.sub.copyWith(color: s.mute),
-            ),
-            const SizedBox(height: 14),
-            LockedNotice(subjectId: deck.subjectId, teacherTrackId: deck.teacherTrackId),
-          ],
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plengo/app/theme.dart';
@@ -246,4 +247,169 @@ void main() {
       expect(position(tester).maxScrollExtent, greaterThan(0));
     });
   }
+
+  group('one card box for both faces (owner report: own cards changed shape when flipped)', () {
+    Size box(WidgetTester tester) => tester.getSize(find.byKey(const Key('flashcard.box')));
+    Rect boxRect(WidgetTester tester) => tester.getRect(find.byKey(const Key('flashcard.box')));
+    double fontSize(WidgetTester tester) =>
+        tester.widget<Text>(find.byKey(const Key('flashcard.text'))).style!.fontSize!;
+
+    Future<void> flip(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('flashcard.box')));
+      await tester.pumpAndSettle();
+    }
+
+    for (final template in [null, 'grid', 'stars']) {
+      testWidgets('an own text card (template: $template) is the standard portrait card, front and back alike', (
+        tester,
+      ) async {
+        useSize(tester, const Size(360, 800));
+        await pumpDeck(tester, [
+          StudyCard(
+            key: 'own',
+            templateKey: template,
+            front: const CardFaceView(text: 'التسارع'),
+            back: const CardFaceView(text: 'معدل تغير السرعة بالنسبة للزمن، ويقاس بالمتر على الثانية المربعة'),
+          ),
+        ], maxHeight: 600);
+        // As large as an official card: the full width, at 1080 : 1527.
+        final front = boxRect(tester);
+        expect(front.width, 320);
+        expect(front.height, closeTo(320 * 1527 / 1080, 0.5));
+        final big = fontSize(tester);
+        expect(big, FittedFace.maxFontSize);
+        // Centred in the box (inside the frame's margins with a template).
+        final text = tester.getRect(find.byKey(const Key('flashcard.text')));
+        expect(text.center.dx, closeTo(front.center.dx, 1));
+        expect(text.center.dy, closeTo(front.center.dy, 1));
+        if (template != null) expect(front.deflate(30).contains(text.topLeft + const Offset(1, 1)), isTrue);
+
+        // Halfway through the turn and after it, the box has not moved or changed size.
+        await tester.tap(find.byKey(const Key('flashcard.box')));
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(boxRect(tester), front);
+        await tester.pumpAndSettle();
+        expect(boxRect(tester), front);
+        // The longer back is smaller, still on whole words, still centred.
+        expect(fontSize(tester), lessThan(big));
+        expect(fontSize(tester), greaterThanOrEqualTo(FittedFace.minFontSize));
+        expectNoWordSplit(tester);
+        await flip(tester);
+        expect(boxRect(tester), front);
+      });
+    }
+
+    testWidgets('an own card fills the same box as an official card at the same room', (tester) async {
+      useSize(tester, const Size(360, 800));
+      final index = await pumpDeck(tester, [
+        official('a'),
+        const StudyCard(
+          key: 'own',
+          front: CardFaceView(text: 'سؤال'),
+          back: CardFaceView(text: 'جواب'),
+        ),
+      ], maxHeight: 700);
+      final officialBox = box(tester);
+      index.value = 1;
+      await tester.pumpAndSettle();
+      expect(box(tester), officialBox);
+    });
+
+    testWidgets('an own card narrows to keep the portrait shape when the room is short', (tester) async {
+      useSize(tester, const Size(360, 800));
+      await pumpDeck(tester, [
+        const StudyCard(
+          key: 'own',
+          front: CardFaceView(text: 'سؤال'),
+          back: CardFaceView(text: 'جواب'),
+        ),
+      ], maxHeight: 300);
+      expect(box(tester).height, 300);
+      expect(box(tester).width, closeTo(300 * 1080 / 1527, 0.5));
+    });
+
+    testWidgets('text too long at the smallest size scrolls inside the frame', (tester) async {
+      useSize(tester, const Size(360, 800));
+      final long = List.generate(60, (i) => 'كلمة').join(' ');
+      await pumpDeck(tester, [
+        StudyCard(
+          key: 'own',
+          templateKey: 'grid',
+          front: CardFaceView(text: long),
+          back: const CardFaceView(text: 'خلف'),
+        ),
+      ], maxHeight: 600);
+      expect(fontSize(tester), FittedFace.minFontSize);
+      expect(position(tester).maxScrollExtent, greaterThan(0));
+      expect(box(tester).width, 320);
+      expect(box(tester).height, closeTo(320 * 1527 / 1080, 0.5));
+    });
+
+    testWidgets('official faces with different image ratios share one box; a short face is centred', (tester) async {
+      useSize(tester, const Size(360, 800));
+      await pumpDeck(tester, [
+        StudyCard(
+          key: 'mixed',
+          officialId: 'mixed',
+          front: imageFace('f', 1080, 1527),
+          back: imageFace('b', 1600, 900),
+        ),
+      ], maxHeight: 600);
+      final front = boxRect(tester);
+      expect(front.width, 320);
+      expect(front.height, closeTo(320 * 1527 / 1080, 0.5));
+      await flip(tester);
+      expect(boxRect(tester), front);
+      // The wide back image: the full box width, centred vertically on the card background.
+      final back = tester.getRect(find.text('أعلى b'));
+      expect(back.top, greaterThan(front.top + 50));
+      expect(find.byKey(const Key('flashcard.scroll')), findsNothing);
+    });
+
+    testWidgets('a long official back scrolls inside the same box as its standard front', (tester) async {
+      useSize(tester, const Size(360, 800));
+      await pumpDeck(tester, [
+        StudyCard(key: 'long', officialId: 'long', front: imageFace('f', 1080, 1527), back: imageFace('b', 1080, 3000)),
+      ], maxHeight: 600);
+      final front = boxRect(tester);
+      await flip(tester);
+      expect(boxRect(tester), front);
+      expect(position(tester).maxScrollExtent, greaterThan(0));
+    });
+
+    testWidgets('a single-face card next to two-face cards has the same box', (tester) async {
+      useSize(tester, const Size(360, 800));
+      final index = await pumpDeck(tester, [official('a'), official('b', singleFace: true)], maxHeight: 600);
+      final first = box(tester);
+      index.value = 1;
+      await tester.pumpAndSettle();
+      expect(box(tester), first);
+    });
+  });
+}
+
+final _wordChar = RegExp(r'[\p{L}\p{N}\p{M}]', unicode: true);
+
+/// No line of the card's text ends inside a word.
+void expectNoWordSplit(WidgetTester tester) {
+  final p = tester.renderObject<RenderParagraph>(
+    find.descendant(of: find.byKey(const Key('flashcard.text')), matching: find.byType(RichText)),
+  );
+  final text = p.text.toPlainText();
+  final painter = TextPainter(
+    text: p.text,
+    textDirection: p.textDirection,
+    textAlign: p.textAlign,
+    textScaler: p.textScaler,
+  )..layout(maxWidth: p.constraints.maxWidth);
+  var offset = 0;
+  while (offset < text.length) {
+    final end = painter.getLineBoundary(TextPosition(offset: offset)).end;
+    if (end <= offset) break;
+    if (end < text.length) {
+      expect(_wordChar.hasMatch(text[end - 1]) && _wordChar.hasMatch(text[end]), isFalse, reason: '$text @ $end');
+    }
+    offset = end;
+  }
+  painter.dispose();
 }

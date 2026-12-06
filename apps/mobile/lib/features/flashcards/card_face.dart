@@ -43,19 +43,37 @@ final cardImagePrefetchProvider = Provider<void Function(BuildContext, Iterable<
 /// Whether [face] shows an image (the zoom button of Browse).
 bool faceHasImage(CardFaceView face) => face.image != null || face.localImage != null;
 
+bool _hasText(CardFaceView f) => f.text?.trim().isNotEmpty ?? false;
+
+/// The size of a card's box for [width] × [maxHeight]. Every card has one box for both faces, so
+/// flipping never changes its size or position: the standard portrait shape at the full width. When
+/// that is taller than [maxHeight], the box is narrowed to fit; an image card that would lose more
+/// than [FlashcardView.narrowTolerance] of its width keeps the full width instead and is cut to
+/// [maxHeight] (its faces scroll inside), as does a [long] image card (a face taller than the standard
+/// shape scrolls anyway, so narrowing would only make it smaller).
+Size cardBoxSize(double width, double? maxHeight, {bool imageCard = false, bool long = false}) {
+  final w = width.isFinite ? width : (maxHeight ?? 480) * cardAspectRatio;
+  final h = w / cardAspectRatio;
+  if (maxHeight == null || h <= maxHeight) return Size(w, h);
+  final fitted = maxHeight * cardAspectRatio;
+  if (!imageCard || (!long && fitted >= w * (1 - FlashcardView.narrowTolerance))) return Size(fitted, maxHeight);
+  return Size(w, maxHeight);
+}
+
 /// A flashcard that flips between its two faces (V-FcBrowse / V-Flashcards): a 3D turn around the
 /// vertical axis (≈500 ms, ease-out), or a crossfade when the system asks for reduced motion. Official
 /// cards are images shown as they are (DECISIONS #14: no extra frame or logo); the student's own cards
 /// can have text, an image or both on each face (spec §13.9).
 ///
-/// With [maxHeight] (browse, study, the due session, saved cards): an image card whose full-width
-/// height is more than [maxHeight] is shown at the full width and scrolls vertically inside the card
-/// (visible scrollbar, a bottom fade and, once per session, an «اسحب للأسفل» hint), so dense cards
-/// stay readable instead of shrinking. Only a card that would lose at most [narrowTolerance] of its
-/// width is narrowed to fit instead (no scrolling for a few pixels). Text cards scroll the same way
-/// once they are taller than [maxHeight]. A tap still flips; horizontal swipes still reach the
-/// screen (the inner scroll only claims vertical drags). With [zoomable], two fingers zoom the card
-/// (double-tap resets).
+/// Every card, official or the student's own, is one box of the standard portrait shape
+/// ([cardAspectRatio]) computed once for both faces ([cardBoxSize]): flipping never changes its size.
+/// An image taller than the box is shown at the full box width and scrolls vertically inside the
+/// card (visible scrollbar, a bottom fade and, once per session, an «اسحب للأسفل» hint); a shorter or
+/// wider one is centred on the card background. Text is centred (inside the template frame's
+/// margins when the deck has one) and sized to the box: large by default, smaller for long text, and
+/// at the smallest readable size a longer text scrolls. A tap still flips; horizontal swipes still
+/// reach the screen (the inner scroll only claims vertical drags). With [zoomable], two fingers zoom
+/// the card (double-tap resets).
 class FlashcardView extends ConsumerWidget {
   const FlashcardView({
     super.key,
@@ -72,46 +90,34 @@ class FlashcardView extends ConsumerWidget {
   final double? maxHeight;
   final bool zoomable;
 
-  /// A card that fits [maxHeight] when narrowed by at most this share of its width is narrowed.
+  /// An image card that fits [maxHeight] when narrowed by at most this share of its width is
+  /// narrowed; past that it keeps the full width and its faces scroll.
   static const narrowTolerance = 0.1;
-
-  static double? _aspect(CardFaceView f) {
-    final text = f.text?.trim();
-    if (text != null && text.isNotEmpty) return null;
-    final w = f.image?.width, h = f.image?.height;
-    if (w != null && h != null && w > 0 && h > 0) return w / h;
-    return null;
-  }
 
   bool get _flipped => flipped && !card.singleFace;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final aspect = _aspect(_flipped ? card.back : card.front);
-    final h = maxHeight;
-    if (h == null) return _build(context, narrowTo: null, scrollHeight: null);
-    if (aspect == null) return _build(context, narrowTo: null, scrollHeight: h);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final width = box.maxWidth.isFinite ? box.maxWidth : h * aspect;
-        if (width / aspect <= h) return _build(context, narrowTo: null, scrollHeight: null);
-        final fitted = h * aspect;
-        if (fitted >= width * (1 - narrowTolerance)) {
-          return _build(context, narrowTo: fitted, scrollHeight: null);
-        }
-        return _build(context, narrowTo: null, scrollHeight: h);
-      },
-    );
-  }
+  /// An official-style image card: its front is an image without text, and no frame.
+  bool get _imageCard =>
+      card.templateKey == null && !_hasText(card.front) && (card.front.image != null || card.front.localImage != null);
 
-  /// [narrowTo]: the card's width so that it fits. [scrollHeight]: the most the card may take; a
-  /// taller face scrolls inside it.
-  Widget _build(BuildContext context, {required double? narrowTo, required double? scrollHeight}) {
+  /// A face image is taller than the standard shape (a dense card that scrolls).
+  bool get _long => [card.front, card.back].any((f) {
+    final w = f.image?.width, h = f.image?.height;
+    return w != null && h != null && w > 0 && h > 0 && w / h < cardAspectRatio - 0.005;
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => LayoutBuilder(
+    builder: (context, box) =>
+        _build(context, cardBoxSize(box.maxWidth, maxHeight, imageCard: _imageCard, long: _imageCard && _long)),
+  );
+
+  Widget _build(BuildContext context, Size size) {
     final flipped = _flipped;
     Widget face(bool back) => _FaceSurface(
       key: ValueKey('${card.key}:$back'),
       face: back ? card.back : card.front,
-      scrollHeight: scrollHeight,
+      size: size,
       templateKey: card.templateKey,
     );
     final Widget body;
@@ -137,12 +143,7 @@ class FlashcardView extends ConsumerWidget {
         },
       );
     }
-    final sized = narrowTo != null
-        ? ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: narrowTo),
-            child: body,
-          )
-        : body;
+    final sized = SizedBox.fromSize(key: const Key('flashcard.box'), size: size, child: body);
     return Semantics(
       button: true,
       label: card.singleFace
@@ -208,43 +209,143 @@ class _PinchZoomState extends State<_PinchZoom> {
   }
 }
 
-/// The card surface: radius 26, card colour, a soft drop shadow (a line border in dark mode).
+/// The card surface: radius 26, card colour, a soft drop shadow (a line border in dark mode), exactly
+/// [size] (the card's box, the same for both faces).
 class _FaceSurface extends StatelessWidget {
-  const _FaceSurface({super.key, required this.face, this.scrollHeight, this.templateKey});
+  const _FaceSurface({super.key, required this.face, required this.size, this.templateKey});
 
   final CardFaceView face;
+  final Size size;
 
   /// The student's card frame, drawn around the face.
   final String? templateKey;
-
-  /// At most this high; a taller face scrolls vertically inside the card.
-  final double? scrollHeight;
 
   @override
   Widget build(BuildContext context) {
     final s = context.surface;
     final r = BorderRadius.circular(PlengoRadius.flashcard);
-    final Widget content = templateKey != null
-        ? TemplateFrame(
-            templateKey: templateKey!,
-            child: CardFace(face: face, framed: true),
-          )
-        : CardFace(face: face);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: s.card,
-        borderRadius: r,
-        border: s.isDark ? Border.all(color: s.line) : null,
-        boxShadow: s.isDark
-            ? null
-            : const [
-                BoxShadow(color: Color(0x14000000), offset: Offset(0, 8)),
-                BoxShadow(color: Color(0x1A3C2D0A), offset: Offset(0, 10), blurRadius: 24),
-              ],
+    final Widget content;
+    if (templateKey != null) {
+      content = TemplateFrame(
+        templateKey: templateKey!,
+        child: LayoutBuilder(
+          builder: (context, box) => FittedFace(face: face, size: box.biggest),
+        ),
+      );
+    } else if (_hasText(face)) {
+      content = FittedFace(face: face, size: size, padding: const EdgeInsets.all(20));
+    } else {
+      content = _ImageFace(face: face, size: size);
+    }
+    return SizedBox.fromSize(
+      size: size,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: s.card,
+          borderRadius: r,
+          border: s.isDark ? Border.all(color: s.line) : null,
+          boxShadow: s.isDark
+              ? null
+              : const [
+                  BoxShadow(color: Color(0x14000000), offset: Offset(0, 8)),
+                  BoxShadow(color: Color(0x1A3C2D0A), offset: Offset(0, 10), blurRadius: 24),
+                ],
+        ),
+        child: ClipRRect(borderRadius: r, child: content),
       ),
-      child: ClipRRect(
-        borderRadius: r,
-        child: scrollHeight == null ? content : ScrollingFace(maxHeight: scrollHeight!, child: content),
+    );
+  }
+}
+
+/// An image face in the card's box: at the full box width; taller than the box it scrolls, shorter
+/// it is centred on the card background. Without known dimensions the image is fitted inside.
+class _ImageFace extends ConsumerWidget {
+  const _ImageFace({required this.face, required this.size});
+
+  final CardFaceView face;
+  final Size size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final image = faceImage(context, ref, face);
+    if (image == null) return const SizedBox.expand();
+    final w = face.image?.width, h = face.image?.height;
+    if (w == null || h == null || w <= 0 || h <= 0) return SizedBox.fromSize(size: size, child: image);
+    final height = size.width * h / w;
+    final shown = SizedBox(width: size.width, height: height, child: image);
+    if (height <= size.height + 0.5) return Center(child: shown);
+    return ScrollingFace(maxHeight: size.height, child: shown);
+  }
+}
+
+/// The image of [face] (picked on this device, else from the server), or null.
+Widget? faceImage(BuildContext context, WidgetRef ref, CardFaceView face) => face.localImage != null
+    ? ref.watch(localImageBuilderProvider)(context, face.localImage!)
+    : face.image != null
+    ? ref.watch(cardImageBuilderProvider)(context, face.image!)
+    : null;
+
+/// The student's face fitted to a box of [size] (inside [padding]): text centred and sized to the
+/// room ([maxFontSize] down to [minFontSize], wrapping only between words), any image above it.
+/// Text still too long at [minFontSize] scrolls inside the box.
+class FittedFace extends ConsumerWidget {
+  const FittedFace({super.key, required this.face, required this.size, this.padding = const EdgeInsets.all(8)});
+
+  final CardFaceView face;
+  final Size size;
+  final EdgeInsets padding;
+
+  static const maxFontSize = 34.0;
+  static const minFontSize = 17.0;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final image = faceImage(context, ref, face);
+    final text = face.text?.trim() ?? '';
+    final inner = padding.deflateSize(size);
+    if (text.isEmpty) {
+      return Padding(
+        padding: padding,
+        child: image == null ? const SizedBox.expand() : SizedBox.fromSize(size: inner, child: image),
+      );
+    }
+    final imageHeight = image == null ? 0.0 : (inner.height * 0.45).floorToDouble();
+    final gap = image == null ? 0.0 : 12.0;
+    final room = Size(inner.width, math.max(0, inner.height - imageHeight - gap));
+    final style = PlengoType.question.copyWith(color: context.surface.ink, height: 1.45, fontSize: maxFontSize);
+    final fit = fitText(
+      text,
+      style: style,
+      maxWidth: room.width,
+      maxHeight: room.height,
+      minFontSize: minFontSize,
+      textScaler: MediaQuery.textScalerOf(context),
+      textDirection: Directionality.of(context),
+    );
+    // A cut text is never shown on a card: at the smallest size the whole text scrolls instead.
+    final fontSize = fit.text == text && fit.fits ? fit.fontSize : minFontSize;
+    return ScrollingFace(
+      maxHeight: size.height,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: size.height, minWidth: size.width, maxWidth: size.width),
+        child: Padding(
+          padding: padding,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (image != null) ...[
+                SizedBox(width: inner.width, height: imageHeight, child: image),
+                SizedBox(height: gap),
+              ],
+              Text(
+                text,
+                key: const Key('flashcard.text'),
+                textAlign: TextAlign.center,
+                style: style.copyWith(fontSize: fontSize),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

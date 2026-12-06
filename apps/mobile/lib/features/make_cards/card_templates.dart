@@ -6,6 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/ui/ui.dart';
 import '../../shared/widgets/optional_asset.dart';
 
+/// The standard card shape: portrait A4, 1080 × 1527 (≈ 1 : 1.414), the size of official card images.
+/// Every card (official or the student's own, both faces) and every card preview uses it.
+const cardAspectRatio = 1080 / 1527;
+
 /// A frame the student's own cards are drawn on (v3 §7). The owner's frames are PNGs dropped into
 /// `assets/templates/<key>.png` (A4 portrait, 1241 × 1754); they are offered only when bundled. The
 /// four built-in frames are drawn in code from the brand shapes.

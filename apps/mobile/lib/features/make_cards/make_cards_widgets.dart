@@ -102,7 +102,7 @@ class _SubjectTile extends StatelessWidget {
 /// A ring or check in a hue that stands out on both themes.
 Color hueBorder(BuildContext context, PlengoHue hue) => context.surface.isDark ? hue.base : hue.ink;
 
-/// The template grid (v3 §7): two columns of empty frames with a radio dot under each.
+/// The template grid (v3 §7): three (four on wide screens) columns of empty card-shaped frames with a radio dot under each.
 class TemplatePicker extends ConsumerWidget {
   const TemplatePicker({super.key, required this.templates, required this.selected, required this.onSelected});
 
@@ -115,7 +115,8 @@ class TemplatePicker extends ConsumerWidget {
     padding: const EdgeInsetsDirectional.symmetric(horizontal: PlengoSpace.screen),
     child: LayoutBuilder(
       builder: (context, box) {
-        final columns = box.maxWidth >= 560 ? 3 : 2;
+        // Portrait card-shaped previews (the standard card ratio), so three or four to a row.
+        final columns = box.maxWidth >= 560 ? 4 : 3;
         const gap = 12.0;
         final width = (box.maxWidth - gap * (columns - 1)) / columns;
         return Wrap(
@@ -168,7 +169,7 @@ class _TemplateTile extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child: AspectRatio(
-                    aspectRatio: 1.45,
+                    aspectRatio: cardAspectRatio,
                     child: TemplateFrame(templateKey: template.key, compact: true, child: const SizedBox.expand()),
                   ),
                 ),
