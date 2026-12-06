@@ -19,16 +19,50 @@ Same codebase as mobile (spec §24). Differences on web:
   arrows move (mirrored for RTL).
 - An HTML loading screen (`web/index.html`, removed by `web/boot.js` at Flutter's first frame)
   covers the download on slow networks.
-- PWA: `manifest.json` with `display: browser`, so browsers offer no install prompt until Plan B.
-  `web/sw.js` is a network-first service worker for same-origin files only: online behaviour is
-  unchanged, and a student who opened the app once can reload it offline. Flutter's own deprecated
-  worker is not registered (custom `web/flutter_bootstrap.js`).
+- `web/sw.js` is a network-first service worker for same-origin files only: online behaviour is
+  unchanged, and a student who opened the app once can reload it offline. It never touches `/api/*`
+  (hosts that proxy the API on the app's origin). `tool/web_sw_version.mjs` stamps its cache name
+  with a hash of the build, so each deploy installs a new worker that drops the old cache;
+  `web/boot.js` also checks for a new worker whenever the app returns to the foreground. Flutter's
+  own deprecated worker is not registered (custom `web/flutter_bootstrap.js`).
 - Push on web (FCM web push) arrives with the FCM client wiring in Phase 13; the in-app inbox works
   everywhere.
 
+## Installable web app (PWA)
+
+The owner turned installation on (December 2026) so iPhone students can use the web app like an app
+before the App Store (the install half of Plan B, spec §0.5); it replaces the earlier
+`display: browser`.
+
+- `web/manifest.json`: `display: standalone`, `id`/`scope` `/`, `start_url` `/?source=pwa` (the
+  router treats the bare root as the splash), Arabic RTL, «Plengo بلينغو», yellow `#FFD62C` theme and
+  background, regular and maskable icons.
+- `web/index.html` for iOS: `apple-mobile-web-app-capable`, status bar `default` (dark text on a
+  light bar; `black-translucent` would put white text on the yellow splash),
+  `icons/apple-touch-icon.png` (180 × 180, from the iOS app icon) and `splash/launch-*.png`: launch
+  images for eight portrait iPhone sizes (SE to 15/16 Pro Max), yellow with the blue wordmark
+  where the loading screen and the Flutter splash draw it. Other sizes show the yellow HTML loading
+  screen after a brief blank.
+- Safe areas: `viewport-fit=cover` lets the installed app use the whole screen. Flutter web reports no
+  system padding and replaces the viewport tag at start-up, so `lib/core/platform/browser_web.dart`
+  puts `viewport-fit=cover` back and `BrowserSafeArea` (`lib/app/app.dart`) adds CSS
+  `env(safe-area-inset-*)` to `MediaQuery` padding: every `SafeArea` (bottom bar, bottom buttons,
+  sheets) keeps clear of the notch and home indicator as on native iOS.
+- Install offer (`lib/features/install_hint/`, web only): above the bottom bar, once signed in. iPhone
+  and iPad Safari get «ثبّت بلينغو على شاشتك الرئيسية: اضغط زر المشاركة ثم "إضافة إلى الشاشة
+  الرئيسية"» with the share icon; Android Chrome gets «تثبيت التطبيق», which opens Chrome's install
+  dialog (`beforeinstallprompt`, kept by `web/boot.js`). Never shown in the native apps, in the
+  installed app (`navigator.standalone` or `display-mode: standalone`), in other iOS browsers or
+  in-app browsers, or after the student closes it (`localStorage` `plengo.installHint.dismissed`).
+- iOS limits: the installed app keeps its own storage, separate from Safari, so students sign in
+  once more after installing; Safari may clear a web app's local data after weeks without use
+  (cached reviews resync from the server; unsynced offline reviews could be lost); no offline packs
+  on web (§22.8); web push to iPhones needs iOS 16.4+, an installed app and the FCM web wiring, which
+  is not built yet (the in-app inbox works).
+
 ## Deployment (Cloudflare Pages)
 
-`.github/workflows/deploy-web.yml` (manual, per environment) builds the app, writes `_headers`, checks
+`.github/workflows/deploy-web.yml` (manual, per environment) builds the app, stamps the service worker, writes `_headers`, checks
 the size budget and publishes with `wrangler pages deploy`. Environment variables: `API_BASE_URL`,
 `MEDIA_ORIGINS` (comma-separated: the public CDN origin and the private bucket's R2 origin used by
 presigned URLs), `SENTRY_ORIGIN`, `SENTRY_DSN_PUBLIC`, `CLOUDFLARE_PAGES_PROJECT`; secrets

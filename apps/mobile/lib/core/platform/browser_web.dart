@@ -17,17 +17,28 @@ class _WebBrowserHost implements BrowserHost {
     _installable.value = _deferredPrompt != null;
     web.window.addEventListener(
       'plengo-installable',
-      ((web.Event _) => _installable.value = _deferredPrompt != null).toJS,
+      ((web.Event _) {
+        _installable.value = _deferredPrompt != null;
+      }).toJS,
     );
-    web.window.addEventListener('appinstalled', ((web.Event _) => _forgetPrompt()).toJS);
+    web.window.addEventListener(
+      'appinstalled',
+      ((web.Event _) {
+        _forgetPrompt();
+      }).toJS,
+    );
     _coverViewport();
-    _insets.value = _readInsets();
-    final update = ((web.Event _) => _insets.value = _readInsets()).toJS;
+    _updateInsets();
+    final update = ((web.Event _) {
+      _updateInsets();
+    }).toJS;
     web.window.addEventListener('resize', update);
     web.window.addEventListener('orientationchange', update);
     // Safari applies the viewport change asynchronously.
-    Timer(const Duration(milliseconds: 300), () => _insets.value = _readInsets());
+    Timer(const Duration(milliseconds: 300), _updateInsets);
   }
+
+  void _updateInsets() => _insets.value = _readInsets();
 
   /// Flutter swaps in its own viewport tag without `viewport-fit=cover`; without it Safari reports
   /// no safe-area insets and the installed app's bottom bar sits under the home indicator.
