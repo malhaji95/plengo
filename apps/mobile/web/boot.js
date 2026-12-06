@@ -8,10 +8,26 @@ window.addEventListener('flutter-first-frame', () => {
   setTimeout(() => boot.remove(), 250);
 });
 
-// Offline-fallback service worker (spec §24). Install prompts stay off: the manifest uses display
-// "browser" until Plan B.
+// Android Chrome offers installation through this event, possibly before Flutter has started. Keep
+// it (instead of Chrome's own mini-bar) so the app's install offer can show the dialog later
+// (lib/core/platform/browser_web.dart).
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  window.plengoInstallPrompt = event;
+  window.dispatchEvent(new Event('plengo-installable'));
+});
+
+// Offline-fallback service worker (spec §24). An installed home-screen app is often resumed rather
+// than reloaded, so it also looks for a new deploy whenever it comes back to the foreground.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker
+      .register('sw.js')
+      .then((registration) => {
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') registration.update().catch(() => {});
+        });
+      })
+      .catch(() => {});
   });
 }

@@ -1,22 +1,30 @@
 {
-  "name": "Plengo",
+  "id": "/",
+  "name": "Plengo بلينغو",
   "short_name": "Plengo",
-  "start_url": "/",
-  "display": "browser",
+  "description": "تطبيق تعليمي للطلاب",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#FFD62C",
   "theme_color": "#FFD62C",
-  "description": "تطبيق تعليمي للطلاب",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education"],
   "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/Icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/Icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/Icon-maskable-192.png",
@@ -29,8 +37,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ],
-  "lang": "ar",
-  "dir": "rtl"
+  ]
 }

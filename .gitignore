@@ -14,6 +14,7 @@ apps/mobile/.flutter-plugins
 apps/mobile/.flutter-plugins-dependencies
 apps/mobile/**/*.g.dart.bak
 next-env.d.ts
+.vercel/
 .dev-storage/
 
 # Temporary agent worktrees

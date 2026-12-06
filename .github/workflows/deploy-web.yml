@@ -33,6 +33,8 @@ jobs:
           --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
           --dart-define=COUPON_REDEMPTION=true
           --dart-define=SENTRY_DSN_PUBLIC=${{ vars.SENTRY_DSN_PUBLIC }}
+      - name: Stamp the service worker with the build
+        run: node tool/web_sw_version.mjs build/web
       - name: Security and cache headers
         run: node tool/web_headers.mjs build/web
         env:

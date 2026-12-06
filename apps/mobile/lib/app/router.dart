@@ -150,6 +150,8 @@ GoRouter buildRouter(Ref ref, {required bool couponRedemption}) {
     refreshListenable: _RouterRefresh(ref),
     redirect: (context, state) {
       final location = state.matchedLocation;
+      // The bare site root, e.g. the installed web app's start URL `/?source=pwa`, is the splash.
+      if (state.uri.path == '/') return Routes.splash;
       if (ref.read(updateRequiredProvider)) return location == Routes.update ? null : Routes.update;
       if (Routes.legal.contains(location)) return null;
 

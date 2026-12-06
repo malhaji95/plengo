@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
@@ -19,10 +20,22 @@ class _WebBrowserHost implements BrowserHost {
       ((web.Event _) => _installable.value = _deferredPrompt != null).toJS,
     );
     web.window.addEventListener('appinstalled', ((web.Event _) => _forgetPrompt()).toJS);
+    _coverViewport();
     _insets.value = _readInsets();
     final update = ((web.Event _) => _insets.value = _readInsets()).toJS;
     web.window.addEventListener('resize', update);
     web.window.addEventListener('orientationchange', update);
+    // Safari applies the viewport change asynchronously.
+    Timer(const Duration(milliseconds: 300), () => _insets.value = _readInsets());
+  }
+
+  /// Flutter swaps in its own viewport tag without `viewport-fit=cover`; without it Safari reports
+  /// no safe-area insets and the installed app's bottom bar sits under the home indicator.
+  void _coverViewport() {
+    final meta = web.document.querySelector('meta[name="viewport"]');
+    if (meta == null) return;
+    final content = meta.getAttribute('content') ?? '';
+    if (!content.contains('viewport-fit')) meta.setAttribute('content', '$content, viewport-fit=cover');
   }
 
   final _installable = ValueNotifier<bool>(false);

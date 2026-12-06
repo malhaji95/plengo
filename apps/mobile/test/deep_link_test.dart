@@ -32,4 +32,12 @@ void main() {
     expect(find.byType(SubjectScreen), findsOneWidget);
     expect(app.container.read(routerProvider).routeInformationProvider.value.uri.path, '/subjects/p');
   });
+
+  testWidgets('the installed web app start URL (/?source=pwa) opens the app', (tester) async {
+    final app = await pumpApp(tester, signedInAs: testMe);
+    app.container.invalidate(authControllerProvider);
+    app.container.read(routerProvider).go('/?source=pwa');
+    await tester.pumpAndSettle();
+    expect(app.container.read(routerProvider).routeInformationProvider.value.uri.path, Routes.home);
+  });
 }
