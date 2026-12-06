@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { loadEnv } from '../src/env.js';
 import {
   ADMIN_ORIGIN,
   PASSWORD,
@@ -374,6 +375,63 @@ describe('student web cookie sessions', () => {
       payload: { email, password: PASSWORD },
     });
     expect(body(asAdmin).error?.code).toBe('AUTH_INVALID_CREDENTIALS');
+  });
+});
+
+describe('several student web origins (APP_WEB_ORIGIN as a comma-separated list)', () => {
+  const DEMO_ORIGIN = 'https://plengo-web.vercel.app';
+  let multi: TestContext;
+  beforeAll(async () => {
+    multi = await createTestApp({ env: { APP_WEB_ORIGIN: `${WEB_ORIGIN}, ${DEMO_ORIGIN}` } });
+  });
+  afterAll(async () => {
+    await multi.close();
+  });
+
+  it('parses one or several origins and rejects a malformed entry', () => {
+    const base = {
+      DATABASE_URL: 'postgres://x',
+      BETTER_AUTH_SECRET: 'x'.repeat(32),
+      BETTER_AUTH_URL: 'https://api.example.com',
+      ADMIN_ORIGIN: 'https://admin.example.com',
+      MOBILE_ACCESS_JWT_SECRET: 'x'.repeat(32),
+      MOBILE_REFRESH_TOKEN_PEPPER: 'x'.repeat(32),
+      COUPON_HMAC_SECRET: 'x'.repeat(32),
+      COUPON_ENCRYPTION_KEY: Buffer.alloc(32, 1).toString('base64'),
+      STORAGE_DRIVER: 'memory',
+    };
+    expect(loadEnv({ ...base, APP_WEB_ORIGIN: 'https://app.example.com' }).APP_WEB_ORIGIN).toEqual([
+      'https://app.example.com',
+    ]);
+    expect(
+      loadEnv({ ...base, APP_WEB_ORIGIN: 'https://app.example.com, https://x.vercel.app,' }).APP_WEB_ORIGIN,
+    ).toEqual(['https://app.example.com', 'https://x.vercel.app']);
+    expect(() => loadEnv({ ...base, APP_WEB_ORIGIN: 'https://app.example.com,not a url' })).toThrow(
+      /APP_WEB_ORIGIN/,
+    );
+    expect(() => loadEnv({ ...base, APP_WEB_ORIGIN: ' , ' })).toThrow(/APP_WEB_ORIGIN/);
+  });
+
+  it('accepts cookie logins and CORS from every listed origin, and nothing else', async () => {
+    const email = await registerVerifiedStudent(multi);
+    for (const origin of [WEB_ORIGIN, DEMO_ORIGIN]) {
+      const login = await multi.app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/web/login',
+        headers: csrfHeaders(origin),
+        payload: { email, password: PASSWORD },
+      });
+      expect(login.statusCode).toBe(200);
+      expect(login.headers['access-control-allow-origin']).toBe(origin);
+    }
+    const evil = await multi.app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/web/login',
+      headers: csrfHeaders('https://evil.vercel.app'),
+      payload: { email, password: PASSWORD },
+    });
+    expect(evil.statusCode).toBe(403);
+    expect(evil.headers['access-control-allow-origin']).toBeUndefined();
   });
 });
 

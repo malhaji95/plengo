@@ -104,7 +104,7 @@ export async function buildApp(app: App, c: Container): Promise<App> {
     transformObject: jsonSchemaTransformObject,
   });
 
-  const origins = [c.env.APP_WEB_ORIGIN, c.env.ADMIN_ORIGIN];
+  const origins = [...c.env.APP_WEB_ORIGIN, c.env.ADMIN_ORIGIN];
   await app.register(cors, {
     origin: origins,
     credentials: true,

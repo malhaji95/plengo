@@ -24,7 +24,7 @@ export function createAuth(deps: { env: Env; db: Db; email: EmailSender }) {
     baseURL: env.BETTER_AUTH_URL,
     basePath: '/api/v1/auth/core',
     secret: env.BETTER_AUTH_SECRET,
-    trustedOrigins: [env.APP_WEB_ORIGIN, env.ADMIN_ORIGIN],
+    trustedOrigins: [...env.APP_WEB_ORIGIN, env.ADMIN_ORIGIN],
     database: drizzleAdapter(db, {
       provider: 'pg',
       schema: {

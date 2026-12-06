@@ -2,6 +2,12 @@ import { z } from 'zod';
 
 const bool = z.enum(['true', 'false', '1', '0']).transform((v) => v === 'true' || v === '1');
 
+/** Comma-separated origins (e.g. the Cloudflare Pages site and a Vercel demo of the same app). */
+const originList = z
+  .string()
+  .transform((v) => v.split(',').map((o) => o.trim()).filter(Boolean))
+  .pipe(z.array(z.url()).min(1));
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -15,7 +21,8 @@ const envSchema = z
 
     BETTER_AUTH_SECRET: z.string().min(32),
     BETTER_AUTH_URL: z.url(),
-    APP_WEB_ORIGIN: z.url(),
+    /** Student web origin(s): one URL, or several separated by commas. */
+    APP_WEB_ORIGIN: originList,
     ADMIN_ORIGIN: z.url(),
 
     MOBILE_ACCESS_JWT_SECRET: z.string().min(32),
