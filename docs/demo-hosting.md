@@ -13,6 +13,7 @@ your computer.
 | API (server)   | Render                                | Free                                   | `https://<name>.onrender.com`      |
 | Admin panel    | Vercel                                | Free (Hobby, non-commercial)           | `https://<name>.vercel.app`        |
 | Student web    | Cloudflare Pages                      | Free                                   | `https://staging.<name>.pages.dev` |
+| iPhone web app | Vercel (step 7b, optional)            | Free (Hobby, non-commercial)           | `https://<name>.vercel.app`        |
 | Images         | Cloudflare R2 (recommended)           | Free up to 10 GB; needs a card on file | `https://pub-….r2.dev`             |
 | Android app    | GitHub Actions builds an APK          | Free                                   | a file you download                |
 | Email          | Not needed for the demo (see step 10) | —                                      | —                                  |
@@ -151,21 +152,21 @@ _Skipping R2? Jump to step 4 and use the "without R2" values there._
    - **Instance Type:** **Free**
 4. **Environment Variables** → **Add from .env**, or add one by one:
 
-   | Key                           | Value                       |
-   | ----------------------------- | --------------------------- |
-   | `APP_ENV`                     | `staging`                   |
-   | `DATABASE_URL`                | your Neon connection string |
-   | `BETTER_AUTH_SECRET`          | from step 1                 |
-   | `BETTER_AUTH_URL`             | your API URL                |
-   | `APP_WEB_ORIGIN`              | your student web URL        |
-   | `ADMIN_ORIGIN`                | your admin URL              |
-   | `MOBILE_ACCESS_JWT_SECRET`    | from step 1                 |
-   | `MOBILE_REFRESH_TOKEN_PEPPER` | from step 1                 |
-   | `COUPON_HMAC_SECRET`          | from step 1                 |
-   | `COUPON_ENCRYPTION_KEY`       | from step 1                 |
-   | `TRUST_PROXY_HOPS`            | `1`                         |
-   | `JOBS_ENABLED`                | `true`                      |
-   | `EMAIL_PROVIDER`              | `console`                   |
+   | Key                           | Value                                                         |
+   | ----------------------------- | ------------------------------------------------------------- |
+   | `APP_ENV`                     | `staging`                                                     |
+   | `DATABASE_URL`                | your Neon connection string                                   |
+   | `BETTER_AUTH_SECRET`          | from step 1                                                   |
+   | `BETTER_AUTH_URL`             | your API URL                                                  |
+   | `APP_WEB_ORIGIN`              | your student web URL (step 7b adds a second, comma-separated) |
+   | `ADMIN_ORIGIN`                | your admin URL                                                |
+   | `MOBILE_ACCESS_JWT_SECRET`    | from step 1                                                   |
+   | `MOBILE_REFRESH_TOKEN_PEPPER` | from step 1                                                   |
+   | `COUPON_HMAC_SECRET`          | from step 1                                                   |
+   | `COUPON_ENCRYPTION_KEY`       | from step 1                                                   |
+   | `TRUST_PROXY_HOPS`            | `1`                                                           |
+   | `JOBS_ENABLED`                | `true`                                                        |
+   | `EMAIL_PROVIDER`              | `console`                                                     |
 
 | `ADMIN_2FA_REQUIRED` | `false` |
 | `MIGRATE_ON_START` | `true` (applies database migrations when the API starts; Render free has no release step) |
@@ -286,6 +287,63 @@ The **Deploy student web** workflow builds the site on GitHub and uploads it to 
 6. Open your student web URL → the yellow Plengo screen → intro pages → log in as
    `student1@example.com` with `SEED_PASSWORD`.
 
+## Step 7b — Student web app on Vercel, installable on iPhone (15 min, optional)
+
+The same student website, built by Vercel from the repository on every push. iPhone testers add it
+to their home screen and it opens full screen like an app. It can run next to the Cloudflare site
+from step 7; both use the same server.
+
+**First, on Render (once):** this needs the server version that accepts several student web
+addresses. The branch must contain the commit "API: APP_WEB_ORIGIN accepts a comma-separated list";
+Render deploys it automatically after the push. Do the Render step (6 below) only after that deploy
+is **Live**: an older server refuses to start with two addresses in `APP_WEB_ORIGIN`.
+
+1. **vercel.com** (the account from step 6) → **Add New…** → **Project** → `malhaji95/plengo` →
+   **Import**. (The same repository can hold several Vercel projects.)
+2. Configure:
+   - **Project Name:** e.g. `plengo-web` (the address becomes `https://plengo-web.vercel.app`; write
+     it in your worksheet as **Vercel student web URL**)
+   - **Framework Preset:** **Other**
+   - **Root Directory:** **Edit** → choose `apps/mobile` → **Continue**
+   - **Build and Output Settings:** leave everything off/empty; `apps/mobile/vercel.json` sets the
+     install command (it downloads Flutter 3.47.5), the build command and the output folder.
+   - **Environment Variables:** none needed. Optional: `COUPON_REDEMPTION` = `false` hides
+     activation-code redemption.
+3. **Deploy.** The first build takes about 10 minutes (it downloads Flutter); later builds are
+   faster when Vercel keeps its build cache.
+4. Project → **Settings** → **Git** → **Production Branch**: `claude/friendly-gates-mcmxsy` → **Save**.
+5. Check the real address under **Domains** and update the worksheet if it differs.
+6. **Render** → your service → **Environment** → edit `APP_WEB_ORIGIN` so it lists **both** student
+   web addresses, separated by a comma, each with `https://` and no trailing `/`:
+
+   `https://staging.plengo-demo.pages.dev,https://plengo-web.vercel.app`
+
+   **Save Changes** (Render redeploys). Set the same value for `APP_WEB_ORIGIN` in the GitHub `demo`
+   environment (step 5.3) so the two stay identical.
+
+7. **R2 CORS** (only with R2): Cloudflare → R2 → `media-private` → **Settings** → **CORS policy** →
+   **Edit** → add `"https://plengo-web.vercel.app"` to `AllowedOrigins` in **both** rules → **Save**.
+8. Open the Vercel address in a browser → log in as `student1@example.com` with `SEED_PASSWORD`.
+
+**What `vercel.json` already contains** (edit it on GitHub only if your addresses differ): the
+forwarding of `/api/...` to `https://plengo.onrender.com` (so the login cookie belongs to the Vercel
+site), the page fallback for deep links, and the security headers, which allow images from the R2
+public address `https://pub-73fd70a85f0143c5a2ec431c94b61c61.r2.dev`, any R2 bucket endpoint
+(`https://*.r2.cloudflarestorage.com`, used by private image links) and the Render server. If your
+Render or R2 public address is different, change it in `apps/mobile/vercel.json` (GitHub → the file →
+✏️ edit → commit to the branch); Vercel redeploys by itself.
+
+**Install on an iPhone** (testers): open the Vercel address in **Safari** (not Chrome or an in-app
+browser) → after logging in a yellow card explains it → tap the **Share** button (square with an
+arrow) → **إضافة إلى الشاشة الرئيسية / Add to Home Screen** → **Add**. Open Plengo from the home
+screen: it starts full screen on the yellow screen. Log in once more there: the installed app keeps
+its own storage, separate from Safari. On **Android**, Chrome shows «تثبيت التطبيق» in the same
+card instead.
+
+What the installed web app cannot do (iPhone): no offline packs (download for offline use is in the
+native app only); no lock-screen notifications yet (the bell inbox works); iOS may clear its saved
+data if it is not opened for several weeks, after which the student logs in again.
+
 ## Step 8 — Android test app (15 min)
 
 1. **Actions** → **Build test APK** → **Run workflow**:
@@ -299,8 +357,8 @@ The **Deploy student web** workflow builds the site on GitHub and uploads it to 
    asks to allow **Install unknown apps** for that app → allow → **Install**.
 4. Log in as a sample student, or create a new account (see step 10 for the email code).
 
-**iPhone testers** use the student website in Safari; it is the same app. Installing on iPhones
-needs an Apple Developer account (step 12).
+**iPhone testers** use the student website in Safari and can add it to the home screen (step 7b);
+it is the same app. The App Store version needs an Apple Developer account (step 12).
 
 ## Step 9 — Demo checklist
 
@@ -418,18 +476,22 @@ Neither is free, and the demo above needs neither. When you are ready for real t
 - **New code pushed to the branch:** Render and Vercel redeploy automatically.
 - **Database changes in new code:** run **Demo database setup** again with **Load the sample
   content** unticked and the admin email empty; it applies only new migrations.
-- **Student website:** run **Deploy student web** again.
+- **Student website:** run **Deploy student web** again. The Vercel copy (step 7b) redeploys
+  automatically; installed home-screen apps pick up the new version the next time they open.
 - **Android app:** run **Build test APK** again and reinstall.
 
 ## Troubleshooting
 
-| Symptom                                         | Fix                                                                                                                    |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| First page load hangs for ~1 minute             | Render's free server was asleep. Wait, or open `/health` first.                                                        |
-| Render deploy fails with "Invalid environment"  | A variable is missing or too short (secrets need 32+ characters). The log names it.                                    |
-| Admin login says the connection failed          | `NEXT_PUBLIC_API_BASE_URL` must be the admin's own URL and `API_PROXY_TARGET` the Render URL; redeploy after changing. |
-| Admin or web login loops back to the login page | `ADMIN_ORIGIN` / `APP_WEB_ORIGIN` on Render must match the real addresses exactly (https, no trailing `/`).            |
-| Student web shows a network error               | `API_ORIGIN` missing in the Pages project, or the deploy ran before you added it: add it and run the deploy again.     |
-| Images missing or broken                        | Without R2 they vanish when the server sleeps. With R2 check the CORS rules and `MEDIA_ORIGINS`.                       |
-| Activation codes say "invalid"                  | The coupon secrets differ between Render and the GitHub `demo` environment. They must be identical.                    |
-| Demo database setup fails at "Migrations"       | `DATABASE_URL` is wrong, or a pooled Neon address was used; copy it again with pooling turned off.                     |
+| Symptom                                          | Fix                                                                                                                    |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| First page load hangs for ~1 minute              | Render's free server was asleep. Wait, or open `/health` first.                                                        |
+| Render deploy fails with "Invalid environment"   | A variable is missing or too short (secrets need 32+ characters). The log names it.                                    |
+| Admin login says the connection failed           | `NEXT_PUBLIC_API_BASE_URL` must be the admin's own URL and `API_PROXY_TARGET` the Render URL; redeploy after changing. |
+| Admin or web login loops back to the login page  | `ADMIN_ORIGIN` / `APP_WEB_ORIGIN` on Render must match the real addresses exactly (https, no trailing `/`).            |
+| Student web shows a network error                | `API_ORIGIN` missing in the Pages project, or the deploy ran before you added it: add it and run the deploy again.     |
+| Vercel student web: login fails or loops         | Its address must be in `APP_WEB_ORIGIN` on Render (comma-separated, step 7b.6) and the Render deploy must be Live.     |
+| Render fails with "Invalid environment" after 7b | The server is older than the comma-separated `APP_WEB_ORIGIN` support: deploy the current branch, or keep one address. |
+| Vercel build fails at "flutter"                  | Open the build log; rerun with **Redeploy** (unticked "use existing build cache") if the Flutter download was cut off. |
+| Images missing or broken                         | Without R2 they vanish when the server sleeps. With R2 check the CORS rules and `MEDIA_ORIGINS`.                       |
+| Activation codes say "invalid"                   | The coupon secrets differ between Render and the GitHub `demo` environment. They must be identical.                    |
+| Demo database setup fails at "Migrations"        | `DATABASE_URL` is wrong, or a pooled Neon address was used; copy it again with pooling turned off.                     |

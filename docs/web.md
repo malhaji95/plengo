@@ -76,6 +76,17 @@ permissions policy. Every file is `Cache-Control: no-cache`: browsers keep the f
 them by ETag, so a repeat visit costs a round of 304s. Longer lifetimes are unsafe because Flutter's
 engine files are not content-hashed (an old CanvasKit must never meet a new `main.dart.js`).
 
+### Demo copy on Vercel
+
+`apps/mobile/vercel.json` (Vercel project with Root Directory `apps/mobile`, framework "Other"; steps
+in `docs/demo-hosting.md` step 7b) runs `tool/vercel_build.sh`: it shallow-clones Flutter 3.47.5
+into `node_modules/.cache` (kept by Vercel's build cache when it can), builds with an empty
+`API_BASE_URL` (the app then calls `/api` on its own origin, `lib/core/api/api_base_url.dart`),
+stamps the service worker and checks the size budget. `vercel.json` forwards `/api/*` to the Render
+API (first-party cookie), falls back to `index.html` for app paths, and sets the same headers as
+`tool/web_headers.mjs` with the demo's media origins written in; keep the two policies in step. The
+API accepts several student web origins: `APP_WEB_ORIGIN` is a comma-separated list.
+
 ## Performance (§34.3)
 
 `tool/web_size.mjs build/web` sums the brotli size of the first-load set and fails above 4 MB; CI runs
