@@ -83,11 +83,7 @@ class _InstallHintBannerState extends ConsumerState<InstallHintBanner> {
           installPromptAvailable: installable,
         );
         if (hint == InstallHint.none) return const SizedBox.shrink();
-        return _HintCard(
-          hint: hint,
-          onClose: () => _dismiss(host),
-          onInstall: () => unawaited(_install(host)),
-        );
+        return _HintCard(hint: hint, onClose: () => _dismiss(host), onInstall: () => unawaited(_install(host)));
       },
     );
   }

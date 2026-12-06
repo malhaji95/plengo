@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -113,7 +112,9 @@ void main() {
             theme: AppTheme.light(),
             home: const Directionality(
               textDirection: TextDirection.rtl,
-              child: Scaffold(body: Align(alignment: Alignment.bottomCenter, child: InstallHintBanner())),
+              child: Scaffold(
+                body: Align(alignment: Alignment.bottomCenter, child: InstallHintBanner()),
+              ),
             ),
           ),
         ),
