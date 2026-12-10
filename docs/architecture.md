@@ -254,8 +254,8 @@ Pending uploads older than 24 h are deleted hourly with their originals.
 
 `package:sqlite3` bundles the SQLCipher build (`hooks.user_defines.sqlite3.source: sqlcipher`),
 replacing the discontinued `sqlcipher_flutter_libs`. The key is 32 random bytes generated on first
-launch and kept in Keychain/Keystore. On web the regular WASM SQLite is used (no offline packs on
-web, §22.8). Logout wipes the database except device preferences (`settings.*`: theme, font size).
+launch and kept in Keychain/Keystore. On web the regular WASM SQLite is used; web pack images are
+encrypted in IndexedDB under a non-extractable Web Crypto key (§22.8, `pack_files_web.dart`). Logout wipes the database except device preferences (`settings.*`: theme, font size).
 
 ### ADR-009 — Web build without third-party CDNs
 

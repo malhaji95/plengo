@@ -340,9 +340,11 @@ screen: it starts full screen on the yellow screen. Log in once more there: the 
 its own storage, separate from Safari. On **Android**, Chrome shows «تثبيت التطبيق» in the same
 card instead.
 
-What the installed web app cannot do (iPhone): no offline packs (download for offline use is in the
-native app only); no lock-screen notifications yet (the bell inbox works); iOS may clear its saved
-data if it is not opened for several weeks, after which the student logs in again.
+Offline: download decks, units or subjects with the same «تحميل» buttons as the native app; they then
+open without internet, and so does the app itself once it has been opened online. What the installed
+web app cannot do (iPhone): no lock-screen notifications yet (the bell inbox works); downloads only
+run while the app is open; iOS may clear the saved data of a site that is not installed to the home
+screen after several weeks without use, after which the student logs in and downloads again.
 
 ## Step 8 — Android test app (15 min)
 

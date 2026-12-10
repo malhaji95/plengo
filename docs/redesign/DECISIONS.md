@@ -50,3 +50,7 @@ Phase 0. They override DESIGN_SPEC.md where they differ.
 16. **Font sizes** follow the design: 0.88 / 1.0 / 1.16.
 17. **Feature flags** (one file, `lib/app/redesign_flags.dart`, all default on): `newDailyGoalStep`,
     `newStreakMoment`, `learningPath`, `homeOrderV2`.
+18. **Offline on the web app (owner, December 2026).** The PWA downloads decks, units and subjects
+    for offline use like the APK (spec §22.8 rewritten): encrypted IndexedDB storage, precached app
+    shell, and an offline start with the last signed-in profile (Android and iOS get the offline
+    start too: before, a start without internet stopped on the splash).

@@ -44,9 +44,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     unawaited(ref.read(pushRegistrationProvider).start());
     final offline = ref.read(offlineControllerProvider.notifier);
     unawaited(offline.syncOnline());
-    if (ref.read(offlinePacksAvailableProvider)) {
-      _connectivity = ref.read(connectivityChangesProvider).listen((_) => offline.syncOnline());
-    }
+    // A returning connection confirms an offline start's session (and signs out if it was refused),
+    // then syncs.
+    _connectivity = ref.read(connectivityChangesProvider).listen((_) async {
+      await ref.read(authControllerProvider.notifier).revalidate();
+      if (ref.read(offlinePacksAvailableProvider)) await offline.syncOnline();
+    });
   }
 
   @override

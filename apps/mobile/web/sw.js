@@ -12,7 +12,34 @@
  */
 const CACHE = 'plengo-shell-__PLENGO_BUILD__';
 
-self.addEventListener('install', () => self.skipWaiting());
+/*
+ * The whole app shell is downloaded when this worker installs (owner decision: the web app works
+ * offline like the APK), so a screen, font or image the student has not opened yet is still there
+ * offline. `tool/web_sw_version.mjs` writes the build's file list here. Flutter loads one CanvasKit
+ * build per browser: the Chromium one where `Intl.v8BreakIterator` and `Intl.Segmenter` exist, the
+ * full one elsewhere (Safari, Firefox), so only that one is fetched; the others (~20 MB) never are.
+ */
+const PRECACHE = [] /*__PLENGO_PRECACHE__*/;
+const CANVASKIT =
+  typeof Intl.v8BreakIterator !== 'undefined' && typeof Intl.Segmenter !== 'undefined'
+    ? ['canvaskit/chromium/canvaskit.js', 'canvaskit/chromium/canvaskit.wasm']
+    : ['canvaskit/canvaskit.js', 'canvaskit/canvaskit.wasm'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      // One missing file must not stop the rest (or the update): it is fetched on first use instead.
+      await Promise.allSettled(
+        [...PRECACHE, ...(PRECACHE.length ? CANVASKIT : [])].map(async (path) => {
+          const response = await fetch(path, { cache: 'reload' });
+          if (response.ok) await cache.put(path === 'index.html' ? '/' : path, response);
+        }),
+      );
+      await self.skipWaiting();
+    })(),
+  );
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(

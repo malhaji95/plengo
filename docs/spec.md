@@ -1240,7 +1240,7 @@ Rate limit: 20 reports/day per student. Admin inbox with filters, jump-to-edit, 
 
 # 22. Offline Mode (Offline Packs)
 
-Offline use is a first-class feature on **Android and iOS**. Content is made available offline through explicitly downloaded **offline packs**, protected by encryption at rest and a time-limited offline license. This section overrides any conflicting online-only statement elsewhere for content inside a downloaded pack.
+Offline use is a first-class feature on **Android, iOS and the installed web app** (web: §22.8). Content is made available offline through explicitly downloaded **offline packs**, protected by encryption at rest and a time-limited offline license. This section overrides any conflicting online-only statement elsewhere for content inside a downloaded pack.
 
 ## 22.1 What can be downloaded
 
@@ -1313,7 +1313,14 @@ Login, registration, OTP, coupon redemption (never queued), entitlement changes,
 
 ## 22.8 Web
 
-Offline packs are **not** available on web in V1 (browser storage quotas and no secure key storage). Web keeps: SRS states and review logs, student decks, and in-progress exam answers stored locally and synced. Offline packs on web are a V2 candidate.
+Owner decision (December 2026): offline packs are available on web too, so the installed web app (PWA) works offline like the native app.
+
+- Pack images live in IndexedDB, encrypted with AES-256-GCM under a **non-extractable** Web Crypto key kept in IndexedDB (scripts can use it but never read it). The pack database is the same Drift database (WASM SQLite). The extraction trade-off of §22.5 applies as on mobile.
+- Packs are offered only when the browser gives persistent storage (IndexedDB, Web Crypto and a non-memory database); otherwise the web app stays online-only for packs and shows the existing notice. The first download asks the browser for persistent storage (`navigator.storage.persist()`).
+- Leases, delta updates, offline grading, sync and the logout wipe work as on mobile; logout also deletes the key.
+- Downloads run while the app is open (no background downloads in browsers). Browsers do not reveal mobile data, so «التحميل عبر Wi-Fi فقط» cannot hold a web download back.
+- The service worker downloads the whole app shell when it installs (and the CanvasKit build that browser uses), so the app opens offline.
+- On iPhone, iOS may clear a site's data that is not installed to the home screen after weeks without use; installed apps keep it.
 
 ## 22.9 Caching outside packs
 
@@ -1410,7 +1417,7 @@ Offline packs are built as dedicated **Phase 9 — Offline Packs**, after Studen
 - Path URL strategy with deep links for subjects, decks, quizzes, teacher pages.
 - Responsive: phone layout below 600 px; above that, side navigation rail and max content width 720 px for study/quiz screens, multi-column grids for lists.
 - Auth via httpOnly cookies (§11.2); no tokens in browser storage.
-- Offline data via Drift (SQLite WASM). If the browser lacks required storage support, the app works online-only and shows a notice.
+- Offline data via Drift (SQLite WASM) and offline packs (§22.8). If the browser lacks required storage support, the app works online-only and shows a notice.
 - Push via FCM web push where supported (on iOS Safari only when installed to the home screen). The inbox covers the rest.
 - Student web uses the same Email + Password + OTP flow as mobile. No social-login providers are configured in V1.
 - `COUPON_REDEMPTION=true` on web.

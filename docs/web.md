@@ -8,7 +8,10 @@ Same codebase as mobile (spec §24). Differences on web:
   `sqlite3`/`drift` package versions — update them together). When the browser offers no persistent
   storage (OPFS/IndexedDB unavailable, some private modes), drift falls back to memory; the app then
   shows an "online only" notice above every tab (`ephemeralDatabase`).
-- No offline packs on web (§22.8): no secure key storage in browsers.
+- Offline packs on web (§22.8, owner decision): images in IndexedDB, AES-GCM under a non-extractable
+  Web Crypto key (`lib/core/offline/pack_files_web.dart`); off when drift fell back to memory. The
+  service worker precaches the app shell (`tool/web_sw_version.mjs` writes the file list), so the
+  installed app opens offline; the last signed-in profile lets an offline start in (`auth.me`).
 - Path URL strategy; hosting falls back to `index.html` for unknown paths (Cloudflare Pages does
   this by default when no `404.html` exists).
 - Built with `--no-web-resources-cdn`: CanvasKit and the Arabic font are served from the app's own

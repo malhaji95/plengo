@@ -228,6 +228,7 @@ Future<PumpedApp> pumpApp(
   bool couponRedemption = true,
   bool offlinePacks = false,
   bool onboardingSeen = true,
+  Map<String, String> storedValues = const {},
   List<Override> extraOverrides = const [],
 }) async {
   registerFallbacks();
@@ -292,6 +293,9 @@ Future<PumpedApp> pumpApp(
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
   if (onboardingSeen) await db.setValue('onboarding.seen', '1');
+  for (final e in storedValues.entries) {
+    await db.setValue(e.key, e.value);
+  }
   final container = ProviderContainer(
     // Failed providers are not retried in tests (a retry timer would outlive the test).
     retry: (_, _) => null,

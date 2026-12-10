@@ -15,7 +15,9 @@ import '../../core/offline/pack_store.dart';
 import '../flashcards/flashcard_providers.dart';
 import '../reports/report_sheet.dart';
 
-/// Offline packs exist on Android and iOS only (spec §22.8).
+/// Whether this device can hold offline packs. `main` sets it from the opened pack store: Android and
+/// iOS always; web when the browser gives persistent storage (IndexedDB, Web Crypto and a persistent
+/// database), otherwise the web app stays online-only (spec §22.8, §24).
 final offlinePacksAvailableProvider = Provider<bool>((ref) => !ref.watch(appEnvironmentProvider).isWeb);
 
 final packStoreProvider = Provider<PackStore>((ref) => PackStore(ref.watch(databaseProvider)));

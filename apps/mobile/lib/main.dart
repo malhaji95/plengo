@@ -15,7 +15,9 @@ import 'core/auth/token_store.dart';
 import 'core/db/database_key.dart';
 import 'core/db/open_database.dart';
 import 'core/offline/native_pack_files.dart';
+import 'core/offline/pack_files.dart';
 import 'core/platform/app_platform.dart';
+import 'features/offline/offline_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,15 +28,25 @@ Future<void> main() async {
   final info = await PackageInfo.fromPlatform();
   final env = AppEnvironment(platform: appPlatformName(), appVersion: info.version);
   final db = await openAppDatabase();
-  // Pack images: AES-GCM with a key derived from the device's database key (spec §22.5).
-  final packFiles = env.isWeb ? null : await openNativePackFiles(await loadOrCreateDatabaseKey());
+  // Pack images (spec §22.5): AES-GCM with a key derived from the device's database key on Android and
+  // iOS; on web a non-extractable Web Crypto key in IndexedDB. Web packs need persistent local storage,
+  // so they stay off when the browser could only give the database an in-memory store.
+  final PackFileStore? packFiles;
+  if (env.isWeb) {
+    await db.customSelect('SELECT 1').get(); // opens the database, which reports its storage
+    packFiles = ephemeralDatabase.value ? null : await openNativePackFiles('');
+  } else {
+    packFiles = await openNativePackFiles(await loadOrCreateDatabaseKey());
+  }
 
   Widget app = ProviderScope(
+    retry: appRetry,
     overrides: [
       appEnvironmentProvider.overrideWithValue(env),
       tokenStoreProvider.overrideWithValue(env.isWeb ? MemoryTokenStore() : SecureTokenStore()),
       databaseProvider.overrideWithValue(db),
       if (packFiles != null) packFilesProvider.overrideWithValue(packFiles),
+      offlinePacksAvailableProvider.overrideWithValue(packFiles != null),
     ],
     child: const PlengoApp(),
   );

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/api/api_base_url.dart';
 import '../core/api/api_client.dart';
+import '../core/api/api_exception.dart';
 import '../core/api/generated/export.dart';
 import '../core/auth/auth_repository.dart';
 import '../core/auth/token_store.dart';
@@ -95,12 +97,81 @@ final remoteConfigProvider = FutureProvider<RemoteConfig?>((ref) async {
   }
 });
 
+/// Riverpod retries a failed provider by itself and shows it as loading meanwhile, so an offline
+/// screen kept its skeleton forever instead of its offline state. API errors are not retried
+/// automatically: screens offer «إعادة المحاولة», and a returning connection refreshes what matters.
+/// Other errors keep Riverpod's default.
+Duration? appRetry(int retryCount, Object error) =>
+    error is ApiException ? null : ProviderContainer.defaultRetry(retryCount, error);
+
 /// Signed-in student, or null when signed out. Loading while the session is restored.
+///
+/// Offline start (spec §22): the last profile is kept on the device ([meCacheKey], wiped on logout).
+/// When the server cannot be reached at start, the student continues signed in with it and studies
+/// downloaded content; [revalidate] checks the session again once the connection returns, and an
+/// expired session then signs out as usual.
 class AuthController extends AsyncNotifier<Me?> {
+  static const meCacheKey = 'auth.me';
+
+  /// The session came from the device's copy and was not confirmed by the server yet.
+  bool get offlineSession => _offlineSession;
+  bool _offlineSession = false;
+
   @override
   Future<Me?> build() async {
     await _checkMinimumVersion();
-    return ref.read(authRepositoryProvider).restoreSession();
+    try {
+      final me = await ref.read(authRepositoryProvider).restoreSession();
+      _offlineSession = false;
+      await _remember(me);
+      return me;
+    } on ApiException catch (e) {
+      if (!_unreachable(e)) rethrow;
+      final cached = await _cachedMe();
+      if (cached == null) rethrow;
+      _offlineSession = true;
+      return cached;
+    }
+  }
+
+  /// No answer from the server (no connection, timeout, or the server is down), as opposed to a refusal.
+  static bool _unreachable(ApiException e) =>
+      e.code == 'NETWORK_ERROR' || (e.code == 'SERVER_ERROR' && (e.statusCode == null || e.statusCode! >= 500));
+
+  Future<Me?> _cachedMe() async {
+    try {
+      final raw = await ref.read(databaseProvider).getValue(meCacheKey);
+      return raw == null ? null : Me.fromJson(jsonDecode(raw) as Map<String, Object?>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _remember(Me? me) async {
+    try {
+      final db = ref.read(databaseProvider);
+      if (me == null) {
+        await (db.delete(db.keyValues)..where((t) => t.key.equals(meCacheKey))).go();
+      } else {
+        await db.setValue(meCacheKey, jsonEncode(me.toJson()));
+      }
+    } catch (_) {
+      // The copy only helps an offline start; never fail sign-in over it.
+    }
+  }
+
+  /// After an offline start: asks the server again (when the connection returns). A refused session
+  /// signs out; still unreachable keeps the device's copy.
+  Future<void> revalidate() async {
+    if (!_offlineSession || state.value == null) return;
+    try {
+      final me = await ref.read(authRepositoryProvider).restoreSession();
+      _offlineSession = false;
+      await _remember(me);
+      state = AsyncData(me);
+    } on ApiException catch (_) {
+      // Still offline (or the server is down): stay on the device's copy.
+    }
   }
 
   Future<void> _checkMinimumVersion() async {
@@ -119,6 +190,8 @@ class AuthController extends AsyncNotifier<Me?> {
     final me = await ref
         .read(authRepositoryProvider)
         .login(email: email, password: password, appVersion: ref.read(appEnvironmentProvider).appVersion);
+    _offlineSession = false;
+    await _remember(me);
     state = AsyncData(me);
   }
 
@@ -143,9 +216,15 @@ class AuthController extends AsyncNotifier<Me?> {
   }
 
   /// Replace the signed-in profile after it changed on the server (e.g. a new placement).
-  void setMe(Me me) => state = AsyncData(me);
+  void setMe(Me me) {
+    state = AsyncData(me);
+    unawaited(_remember(me));
+  }
 
   void sessionExpired() {
+    // The server refused the session: an offline start must not bring it back.
+    unawaited(_remember(null));
+    _offlineSession = false;
     if (state.value != null) state = const AsyncData(null);
   }
 
