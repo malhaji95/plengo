@@ -56,8 +56,13 @@ export function readFace(
   fail: (field: string, message: string) => void,
   prefix: 'front' | 'back',
 ): Face | null {
-  const cleanText = text.replace(/\r\n?/g, '\n').trim() || null;
-  const cell = image.trim() || null;
+  let cleanText = text.replace(/\r\n?/g, '\n').trim() || null;
+  let cell = image.trim() || null;
+  // A link alone in the text column is the face's image (a common slip when filling the sheet).
+  if (cleanText && !cell && /^https?:\/\/\S+$/i.test(cleanText)) {
+    cell = cleanText;
+    cleanText = null;
+  }
   if (cleanText && cleanText.length > CARD_FACE_TEXT_MAX)
     fail(`${prefix}_text`, `النص أطول من ${CARD_FACE_TEXT_MAX} حرف`);
   let imageSource: Face['imageSource'] = null;

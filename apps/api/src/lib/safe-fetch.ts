@@ -2,13 +2,15 @@ import { lookup as dnsLookup } from 'node:dns/promises';
 import http from 'node:http';
 import https from 'node:https';
 import { BlockList, isIP, type LookupFunction } from 'node:net';
+import sharp from 'sharp';
 
 /*
  * Downloading admin-supplied image links without opening the API's network to them (SSRF): https
  * only on the default port, every address the name resolves to must be public, the connection is
  * pinned to the address that was checked (no DNS rebinding), redirects are followed by hand (at most
  * three, each re-checked), and the download stops at the time and byte limits. The content must be a
- * PNG, JPEG, WebP or GIF by its magic bytes, whatever the server claims.
+ * PNG, JPEG, WebP or GIF by its magic bytes, whatever the server claims; AVIF and HEIC are converted
+ * to PNG.
  */
 
 export type FetchFailure =
@@ -103,6 +105,14 @@ export function sniffImage(bytes: Buffer): ImageType | null {
     return 'image/webp';
   if (bytes.length >= 6 && /^GIF8[79]a$/.test(bytes.toString('latin1', 0, 6))) return 'image/gif';
   return null;
+}
+
+/** An AVIF or HEIC image (an ISO-BMFF `ftyp` box with an image brand). */
+export function isHeif(bytes: Buffer): boolean {
+  if (bytes.length < 12 || bytes.toString('latin1', 4, 8) !== 'ftyp') return false;
+  return ['avif', 'avis', 'heic', 'heix', 'hevc', 'heim', 'heis', 'mif1', 'msf1'].includes(
+    bytes.toString('latin1', 8, 12),
+  );
 }
 
 /**
@@ -253,8 +263,15 @@ export async function fetchImage(rawUrl: string, opts: FetchOptions = {}): Promi
     }
     if (!res.bytes) throw new UrlFetchError('http_status');
     const contentType = sniffImage(res.bytes);
-    if (!contentType) throw new UrlFetchError('not_image');
-    return { bytes: res.bytes, contentType, finalUrl: target.url.toString() };
+    if (contentType) return { bytes: res.bytes, contentType, finalUrl: target.url.toString() };
+    // AVIF/HEIC (common on image hosts and iPhones): converted to PNG, which every step after accepts.
+    if (!isHeif(res.bytes)) throw new UrlFetchError('not_image');
+    try {
+      const png = await sharp(res.bytes, { limitInputPixels: 40_000_000 }).rotate().png().toBuffer();
+      return { bytes: png, contentType: 'image/png', finalUrl: target.url.toString() };
+    } catch {
+      throw new UrlFetchError('not_image');
+    }
   }
   throw new UrlFetchError('too_many_redirects');
 }

@@ -10,10 +10,12 @@ import {
   fetchImage,
   isBlockedAddress,
   sniffImage,
+  isHeif,
   UrlFetchError,
   type FetchOptions,
 } from '../src/lib/safe-fetch.js';
 import { readXlsx, toCsv, xlsxSheetNames } from '../src/lib/tabular.js';
+import { readFace } from '../src/services/flashcard-import-service.js';
 import { body, createTestApp, enrolledAdminSession, levelId, type TestContext } from './helpers.js';
 
 /*
@@ -22,6 +24,7 @@ import { body, createTestApp, enrolledAdminSession, levelId, type TestContext } 
 
 let png: Buffer;
 let gif: Buffer;
+let avif: Buffer;
 let server: Server;
 let base: string;
 const big = Buffer.alloc(11 * 1024 * 1024, 1);
@@ -33,9 +36,13 @@ beforeAll(async () => {
   gif = await sharp({ create: { width: 20, height: 20, channels: 3, background: '#cc0000' } })
     .gif()
     .toBuffer();
+  avif = await sharp({ create: { width: 30, height: 40, channels: 3, background: '#22aa55' } })
+    .avif()
+    .toBuffer();
   server = createServer((req, res) => {
     const path = req.url ?? '/';
     if (path === '/card.png') return res.writeHead(200, { 'content-type': 'image/png' }).end(png);
+    if (path === '/photo.avif') return res.writeHead(200, { 'content-type': 'image/avif' }).end(avif);
     if (path === '/anim.gif') return res.writeHead(200, { 'content-type': 'image/gif' }).end(gif);
     // Wrong content type in the header does not matter; the bytes decide.
     if (path === '/octet') return res.writeHead(200, { 'content-type': 'application/octet-stream' }).end(png);
@@ -104,6 +111,31 @@ describe('guarded image download', () => {
     expect(sniffImage(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('image/jpeg');
     expect(sniffImage(Buffer.from('RIFF\0\0\0\0WEBPVP8 ', 'latin1'))).toBe('image/webp');
     expect(sniffImage(Buffer.from('<html>'))).toBeNull();
+    expect(isHeif(avif)).toBe(true);
+    expect(isHeif(png)).toBe(false);
+  });
+
+  it('converts an AVIF link to PNG', async () => {
+    const got = await fetchImage(`${base}/photo.avif`, local);
+    expect(got.contentType).toBe('image/png');
+    expect(sniffImage(got.bytes)).toBe('image/png');
+    expect(await sharp(got.bytes).metadata()).toMatchObject({ width: 30, height: 40 });
+  });
+
+  it('takes a link written alone in a text column as the face image', () => {
+    const fail = () => {
+      throw new Error('no error expected');
+    };
+    expect(readFace('  https://host.test/p/card.avif ', '', fail, 'back')).toEqual({
+      text: null,
+      image: 'https://host.test/p/card.avif',
+      imageSource: 'url',
+      imageUrl: 'https://host.test/p/card.avif',
+    });
+    // A link inside a sentence stays text.
+    expect(readFace('انظر https://host.test/a.png', '', fail, 'back')?.text).toBe(
+      'انظر https://host.test/a.png',
+    );
   });
 
   it('turns Google Drive and Dropbox share links into direct downloads', () => {
