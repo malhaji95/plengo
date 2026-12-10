@@ -97,21 +97,179 @@ function isolate(text: string): string {
   });
 }
 
+/** Entities Word and Excel exports use, decoded before the text is escaped again. */
+const ENTITIES: Record<string, string> = { nbsp: '\u00a0', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const decodeEntities = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, name: string) => {
+    if (name[0] === '#') {
+      const code =
+        name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+    }
+    return ENTITIES[name.toLowerCase()] ?? all;
+  });
+
+/** Formatting tags a sheet may carry (e.g. copied from Word), each mapped to the tag drawn. */
+const INLINE_TAGS: Record<string, string> = {
+  b: 'strong',
+  strong: 'strong',
+  i: 'em',
+  em: 'em',
+  u: 'u',
+  ins: 'u',
+  s: 's',
+  strike: 's',
+  del: 's',
+  sup: 'sup',
+  sub: 'sub',
+  mark: 'mark',
+  small: 'small',
+  big: 'big',
+};
+/** Tags that end a line: their text is kept and a line break stands for the tag. */
+const BLOCK_TAGS = new Set(['p', 'div', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'tr']);
+/** Tags dropped together with everything inside them. */
+const DROPPED_TAGS = new Set([
+  'script',
+  'style',
+  'head',
+  'title',
+  'iframe',
+  'object',
+  'svg',
+  'math',
+  'template',
+]);
+/** Other HTML tags (Word/Office export, tables, links): removed, their text kept. */
+const STRIPPED_TAGS = new Set([
+  'html',
+  'body',
+  'table',
+  'thead',
+  'tbody',
+  'tfoot',
+  'td',
+  'th',
+  'caption',
+  'col',
+  'colgroup',
+  'ul',
+  'ol',
+  'dl',
+  'dt',
+  'dd',
+  'a',
+  'img',
+  'hr',
+  'center',
+  'blockquote',
+  'section',
+  'article',
+  'header',
+  'footer',
+  'label',
+  'code',
+  'pre',
+  'abbr',
+  'cite',
+  'q',
+  'meta',
+  'link',
+]);
+const TAG =
+  /<(\/?)([a-z][a-z0-9]*(?::[a-z][a-z0-9]*)?)((?:\s+[a-z_:][-a-z0-9_:.]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*\s*\/?)>/gi;
+/** A CSS colour: a hex value, rgb()/hsl(), or a named colour. Anything else is ignored. */
+const SAFE_COLOR = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%]+\)|[a-z]{3,20})$/i;
+
+function colorOf(attrs: string): string | null {
+  const attr = (name: string) =>
+    new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i').exec(attrs);
+  const font = attr('color');
+  const style = attr('style');
+  const fromStyle = style
+    ? /(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(style[2] ?? style[3] ?? style[4] ?? '')
+    : null;
+  const color = (fromStyle?.[1] ?? font?.[2] ?? font?.[3] ?? font?.[4] ?? '').trim();
+  return color && SAFE_COLOR.test(color) ? color : null;
+}
+
+/** Plain text as card HTML: escaped, with Latin runs isolated left-to-right. */
+function textHtml(text: string): string {
+  return escapeHtml(isolate(decodeEntities(text))).replace(
+    new RegExp(`${LRI}([\\s\\S]*?)${PDI}`, 'g'),
+    '<bdi dir="ltr">$1</bdi>',
+  );
+}
+
 /**
- * Card text as HTML: escaped, `**bold**` as <strong>, Latin runs wrapped in LTR isolates, line
- * breaks kept (the element uses `white-space: pre-wrap`).
+ * Card text as HTML. Formatting written in the cell is drawn: `**bold**`, and HTML formatting tags
+ * such as `<b>`, `<i>`, `<u>`, `<sup>`, `<sub>`, `<br>` and a colour (`<span style="color:…">` or
+ * `<font color="…">`), e.g. text copied from Word. Paragraph tags become line breaks; any other tag
+ * is removed but its text kept; script/style blocks are removed entirely, and no attribute other
+ * than a checked colour reaches the page. Latin runs are wrapped in LTR isolates and line breaks are
+ * kept (the element uses `white-space: pre-wrap`).
  */
 export function cardTextHtml(text: string): string {
-  const parts = text.replace(/\r\n?/g, '\n').split(/\*\*([\s\S]+?)\*\*/g);
-  return parts
-    .map((part, i) => {
-      const html = escapeHtml(isolate(part)).replace(
-        new RegExp(`${LRI}([\\s\\S]*?)${PDI}`, 'g'),
-        '<bdi dir="ltr">$1</bdi>',
-      );
-      return i % 2 ? `<strong>${html}</strong>` : html;
-    })
-    .join('');
+  const source = text.replace(/\r\n?/g, '\n').replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>');
+  const out: string[] = [];
+  const open: string[] = [];
+  let dropping: string | null = null;
+  let last = 0;
+  for (const m of source.matchAll(TAG)) {
+    const [whole, slash, rawName, attrs = ''] = m;
+    const name = rawName!.toLowerCase();
+    const closing = slash === '/';
+    // Not an HTML tag (e.g. «a<b و c>d» in a formula): left as text.
+    const known =
+      name in INLINE_TAGS ||
+      BLOCK_TAGS.has(name) ||
+      DROPPED_TAGS.has(name) ||
+      STRIPPED_TAGS.has(name) ||
+      name === 'br' ||
+      name === 'span' ||
+      name === 'font' ||
+      name.includes(':'); // Office tags such as <o:p>
+    if (!known) continue;
+    if (dropping === null) out.push(textHtml(source.slice(last, m.index)));
+    last = m.index + whole.length;
+    if (dropping !== null) {
+      if (closing && name === dropping) dropping = null;
+      continue;
+    }
+    if (DROPPED_TAGS.has(name)) {
+      if (!closing && !/\/\s*$/.test(attrs)) dropping = name;
+      continue;
+    }
+    if (name === 'br') {
+      out.push('\n');
+      continue;
+    }
+    if (BLOCK_TAGS.has(name)) {
+      // A line break between blocks, not before the first one or after the last.
+      if (closing && last < source.length) out.push('\n');
+      continue;
+    }
+    const tag = INLINE_TAGS[name] ?? ((name === 'span' || name === 'font') && !closing ? 'span' : null);
+    const closeTag = INLINE_TAGS[name] ?? (name === 'span' || name === 'font' ? 'span' : null);
+    if (!closing) {
+      if (!tag) continue;
+      if (tag === 'span') {
+        const color = colorOf(attrs);
+        out.push(color ? `<span style="color:${color}">` : '<span>');
+      } else {
+        out.push(`<${tag}>`);
+      }
+      open.push(tag);
+    } else if (closeTag) {
+      const at = open.lastIndexOf(closeTag);
+      if (at === -1) continue; // a closing tag that was never opened
+      // Close what was opened inside it, then the tag itself.
+      while (open.length > at) out.push(`</${open.pop()}>`);
+    }
+  }
+  if (dropping === null) out.push(textHtml(source.slice(last)));
+  while (open.length) out.push(`</${open.pop()}>`);
+  return out.join('').replace(/^\n+|\n+$/g, '');
 }
 
 /**

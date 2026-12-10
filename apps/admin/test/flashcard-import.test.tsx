@@ -82,9 +82,39 @@ const face = (f: Partial<ImportFace>): ImportFace => ({
 });
 
 describe('card text', () => {
-  it('escapes HTML, keeps line breaks, bolds **text** and isolates Latin runs', () => {
-    expect(cardTextHtml('<b>x</b>')).toBe('&lt;<bdi dir="ltr">b&gt;x&lt;/b</bdi>&gt;');
-    expect(cardTextHtml('نص <script>')).toBe('نص &lt;<bdi dir="ltr">script</bdi>&gt;');
+  it('draws HTML formatting from the sheet (e.g. copied from Word) and removes anything else', () => {
+    expect(cardTextHtml('قانون <b>نيوتن</b> الثاني')).toBe('قانون <strong>نيوتن</strong> الثاني');
+    expect(cardTextHtml('<strong>أ</strong> <i>ب</i> <u>ج</u> <em>د</em>')).toBe(
+      '<strong>أ</strong> <em>ب</em> <u>ج</u> <em>د</em>',
+    );
+    expect(cardTextHtml('m<sup>2</sup> و H<sub>2</sub>O')).toBe(
+      '<bdi dir="ltr">m</bdi><sup><bdi dir="ltr">2</bdi></sup> و <bdi dir="ltr">H</bdi><sub><bdi dir="ltr">2</bdi></sub><bdi dir="ltr">O</bdi>',
+    );
+    expect(cardTextHtml('سطر<br>سطر<br/>سطر')).toBe('سطر\nسطر\nسطر');
+    expect(cardTextHtml('<p>أولاً</p><p>ثانياً</p>')).toBe('أولاً\nثانياً');
+    expect(cardTextHtml('<span style="color: red">أحمر</span> <font color="#0074b4">أزرق</font>')).toBe(
+      '<span style="color:red">أحمر</span> <span style="color:#0074b4">أزرق</span>',
+    );
+    // Upper case, nesting closed in order, unclosed tags closed at the end, entities decoded.
+    expect(cardTextHtml('<B>عريض <I>ومائل</B> نص')).toBe('<strong>عريض <em>ومائل</em></strong> نص');
+    expect(cardTextHtml('<b>مفتوح')).toBe('<strong>مفتوح</strong>');
+    expect(cardTextHtml('أ&nbsp;ب &amp; ج')).toBe('أ\u00a0ب &amp; ج');
+    // Nothing that runs or loads: scripts and styles go with their content, attributes are dropped.
+    expect(cardTextHtml('نص <script>alert(1)</script>آمن')).toBe('نص آمن');
+    expect(cardTextHtml('<b onclick="x()">أ</b><img src=x onerror="y()">')).toBe('<strong>أ</strong>');
+    expect(cardTextHtml('<span style="color:red;background:url(x)">أ</span>')).toBe(
+      '<span style="color:red">أ</span>',
+    );
+    expect(cardTextHtml('<span style="color:expression(alert(1))">أ</span>')).toBe('<span>أ</span>');
+    expect(cardTextHtml('<a href="javascript:x">رابط</a>')).toBe('رابط');
+    expect(cardTextHtml('<p class=MsoNormal dir=RTL><b>نص</b><o:p></o:p></p>')).toBe('<strong>نص</strong>');
+    // Not tags: comparisons in a formula stay text.
+    expect(cardTextHtml('إذا a<b و c>d')).toBe(
+      'إذا <bdi dir="ltr">a&lt;b</bdi> و <bdi dir="ltr">c&gt;d</bdi>',
+    );
+  });
+
+  it('keeps line breaks, bolds **text** and isolates Latin runs', () => {
     expect(cardTextHtml('ما **القوة**؟\nسطر')).toBe('ما <strong>القوة</strong>؟\nسطر');
     expect(cardTextHtml('القانون F = m × a هنا')).toBe('القانون <bdi dir="ltr">F = m × a</bdi> هنا');
     expect(cardTextHtml('راسلنا على test@example.com')).toBe(
