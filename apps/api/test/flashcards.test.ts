@@ -188,6 +188,32 @@ describe('admin decks and cards (§13.1)', () => {
     expect((await adminCall('DELETE', `/units/${w.unitId}`)).error?.code).toBe('RESOURCE_IN_USE');
   });
 
+  it('returns a face original to admins for the frame change, the full variant when it is gone', async () => {
+    const w = await world();
+    const { cards } = await deckWithCards({ subjectId: w.subjectId }, 1, false);
+    const card = cards[0] as Card & { front: { mediaId: string }; back: { mediaId: string } };
+    const [front] = await t.c.db.select().from(mediaFiles).where(eq(mediaFiles.id, card.front.mediaId));
+    await t.storage.put('private', front!.storageKey, Buffer.from('png-original'), 'image/png');
+
+    const get = (face: string, headers: Record<string, string> = admin) =>
+      t.app.inject({ method: 'GET', url: `/api/v1/admin/cards/${card.id}/original?face=${face}`, headers });
+    const original = await get('front');
+    expect(original.statusCode).toBe(200);
+    expect(original.headers['content-type']).toBe('image/png');
+    expect(original.body).toBe('png-original');
+
+    // The back's original was never stored here: the processed full variant stands in.
+    const back = await get('back');
+    expect(back.statusCode).toBe(200);
+    expect(back.headers['content-type']).toBe('image/webp');
+    expect(back.body).toBe('img');
+
+    expect((await get('side')).statusCode).toBe(400);
+    expect((await get('front', {})).statusCode).toBe(401);
+    const { accessToken } = await tokensFor(t);
+    expect((await get('front', { authorization: `Bearer ${accessToken}` })).statusCode).toBe(403);
+  });
+
   it('applies the free rule on publish and supports overrides (§8.4)', async () => {
     const w = await world();
     await adminCall('PUT', '/free-rules', {

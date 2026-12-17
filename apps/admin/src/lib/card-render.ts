@@ -1,4 +1,14 @@
-import { CARD, cardTextHtml, fitCard, frameSlice, IMAGE_GAP, IMAGE_SHARE } from '@/lib/flashcard-import';
+import {
+  whitenPaper,
+  CARD,
+  cardTextHtml,
+  fitCard,
+  frameSlice,
+  IMAGE_GAP,
+  IMAGE_SHARE,
+  nineSlice,
+  reframeHeight,
+} from '@/lib/flashcard-import';
 
 /*
  * Renders a text face to PNG in the browser, matching the cards the owner made by hand: 1080×1527,
@@ -129,5 +139,53 @@ export async function renderFace(face: { text: string; image: string | null }, f
     return blob;
   } finally {
     host.remove();
+  }
+}
+
+/**
+ * Puts a new frame on a card face the importer drew (or a hand-made card with the same layout):
+ * the new frame is drawn around the whole card, then the old card's inside (text and pictures,
+ * everything within the frame band) goes on top with `multiply`, so white stays the new frame's
+ * centre. Null when the face does not have the card layout (a picture card of another shape).
+ */
+export async function reframeFace(original: Blob, frame: Frame): Promise<Blob | null> {
+  const img = await createImageBitmap(original);
+  try {
+    const height = reframeHeight(img.width, img.height);
+    if (height === null) return null;
+    const scale = img.width / CARD.width;
+    const canvas = document.createElement('canvas');
+    canvas.width = CARD.width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (frame) {
+      const art = new Image();
+      art.src = frame.src;
+      await art.decode();
+      for (const { from, to } of nineSlice(art.naturalWidth, art.naturalHeight, height)) {
+        if (from[2] > 0 && from[3] > 0 && to[2] > 0 && to[3] > 0) ctx.drawImage(art, ...from, ...to);
+      }
+    }
+    // The inside, with the old frame's near-white centre turned pure white so no faint box shows.
+    const [x, y, w, h] = [CARD.side, CARD.top, CARD.width - 2 * CARD.side, height - CARD.top - CARD.bottom];
+    const inner = document.createElement('canvas');
+    inner.width = w;
+    inner.height = h;
+    const ictx = inner.getContext('2d');
+    if (!ictx) throw new Error('canvas');
+    ictx.drawImage(img, x * scale, y * scale, w * scale, h * scale, 0, 0, w, h);
+    const pixels = ictx.getImageData(0, 0, w, h);
+    whitenPaper(pixels.data);
+    ictx.putImageData(pixels, 0, 0);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(inner, x, y);
+    return await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('render'))), 'image/png'),
+    );
+  } finally {
+    img.close();
   }
 }

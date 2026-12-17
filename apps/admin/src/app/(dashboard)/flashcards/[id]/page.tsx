@@ -10,6 +10,7 @@ import { BulkUpload } from '@/components/flashcards/bulk-upload';
 import { ExcelImport } from '@/components/flashcards/excel-import';
 import { CardPreview } from '@/components/flashcards/card-preview';
 import { MoveCardsDialog } from '@/components/flashcards/move-cards';
+import { ReframeDeck } from '@/components/flashcards/reframe-deck';
 import { ImageUpload, uploadImage } from '@/components/image-upload';
 import { PlacementPicker, type Placement } from '@/components/questions/placement-picker';
 import { Button } from '@/components/ui/button';
@@ -175,6 +176,7 @@ export default function DeckPage() {
         <NewCard deckId={id} onCreated={() => void run(async () => {})} />
         <BulkUpload deckId={id} onDone={() => void run(async () => {})} />
         <ExcelImport deckId={id} onDone={() => void run(async () => {})} />
+        <ReframeDeck cards={list} onDone={() => void run(async () => {})} />
         {list.length ? (
           <div className="flex flex-wrap items-center gap-3 rounded-lg bg-black/5 p-2 text-sm">
             <label className="flex items-center gap-2">

@@ -303,6 +303,52 @@ export function frameSlice(naturalWidth: number) {
   };
 }
 
+/**
+ * The height a stored face has once drawn 1080 wide, or null when it does not have the card layout:
+ * the importer's faces are 1080 wide (taller ones grow), and a hand-made card at another size keeps
+ * the 1080×1527 proportions.
+ */
+export function reframeHeight(width: number, height: number): number | null {
+  if (width === CARD.width) return height >= CARD.top + CARD.bottom + 200 ? height : null;
+  const ratio = height / width;
+  const card = CARD.height / CARD.width;
+  return Math.abs(ratio - card) <= card * 0.02 ? Math.round(ratio * CARD.width) : null;
+}
+
+/** Channel value from which a pixel counts as the card's paper (frame centres are 253–255). */
+export const PAPER = 240;
+
+/** Turns near-white RGBA pixels pure white in place; text, pictures and anti-aliasing stay. */
+export function whitenPaper(data: Uint8ClampedArray) {
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i]! >= PAPER && data[i + 1]! >= PAPER && data[i + 2]! >= PAPER) {
+      data[i] = data[i + 1] = data[i + 2] = 255;
+    }
+  }
+}
+
+type Rect = [x: number, y: number, w: number, h: number];
+
+/**
+ * The nine pieces of a frame image drawn around a card of `cardHeight` (CSS border-image with
+ * `stretch` and `fill`): each source rectangle in frame pixels with its destination on the card.
+ */
+export function nineSlice(frameWidth: number, frameHeight: number, cardHeight: number) {
+  const s = frameSlice(frameWidth);
+  const sx = [0, s.side, frameWidth - s.side, frameWidth];
+  const sy = [0, s.top, frameHeight - s.bottom, frameHeight];
+  const dx = [0, CARD.side, CARD.width - CARD.side, CARD.width];
+  const dy = [0, CARD.top, cardHeight - CARD.bottom, cardHeight];
+  const pieces: { from: Rect; to: Rect }[] = [];
+  for (let r = 0; r < 3; r++)
+    for (let c = 0; c < 3; c++)
+      pieces.push({
+        from: [sx[c]!, sy[r]!, sx[c + 1]! - sx[c]!, sy[r + 1]! - sy[r]!],
+        to: [dx[c]!, dy[r]!, dx[c + 1]! - dx[c]!, dy[r + 1]! - dy[r]!],
+      });
+  return pieces;
+}
+
 /** Runs `fn` over the items with at most `limit` running at once; results in input order. */
 export async function pool<T, R>(items: T[], limit: number, fn: (item: T, index: number) => Promise<R>) {
   const out: R[] = new Array<R>(items.length);

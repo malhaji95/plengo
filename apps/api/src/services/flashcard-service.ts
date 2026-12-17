@@ -519,6 +519,21 @@ export function createFlashcardService(deps: {
       return { reordered: true };
     },
 
+    /**
+     * The original upload behind one face (the lossless PNG the importer drew), or the processed
+     * full variant when the original is gone. The admin redraws the deck frame from it.
+     */
+    async cardOriginal(id: string, face: 'front' | 'back'): Promise<{ body: Buffer; contentType: string }> {
+      const card = (await repo.getCard(id)) ?? notFound();
+      const media = (face === 'front' ? card.front : card.back) ?? notFound();
+      const original = await storage.get(media.bucket, media.storageKey);
+      if (original) return { body: original, contentType: media.mimeType };
+      const full = media.variants.full;
+      const variant = full ? await storage.get(media.bucket, full.key) : null;
+      if (!variant) notFound();
+      return { body: variant!, contentType: 'image/webp' };
+    },
+
     async removeCard(actor: AdminActor, id: string) {
       const card = (await repo.getCard(id)) ?? notFound();
       await db.transaction(async (tx) => {

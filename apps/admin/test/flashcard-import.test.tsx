@@ -10,6 +10,9 @@ import {
   fitCard,
   frameSlice,
   missingFiles,
+  nineSlice,
+  reframeHeight,
+  whitenPaper,
   pool,
   type ImportFace,
   type ImportResult,
@@ -351,5 +354,37 @@ describe('Excel import panel', () => {
     expect(screen.getByText('تعذّر تحميل الصورة من الرابط')).toBeTruthy();
     // Only the failed row is left to retry.
     expect(screen.getByRole('button', { name: 'إعادة المحاولة (1)' })).toBeTruthy();
+  });
+});
+
+describe('deck frame change', () => {
+  it('only redraws faces with the card layout', () => {
+    expect(reframeHeight(1080, 1527)).toBe(1527);
+    expect(reframeHeight(1080, 2600)).toBe(2600);
+    expect(reframeHeight(1080, 300)).toBeNull();
+    // A hand-made card at another size with the card's proportions is scaled to 1080 wide.
+    expect(reframeHeight(2160, 3054)).toBe(1527);
+    expect(reframeHeight(828, 1170)).toBe(1526);
+    // Pictures of other shapes keep their own layout.
+    expect(reframeHeight(1600, 1200)).toBeNull();
+    expect(reframeHeight(1200, 1527)).toBeNull();
+  });
+
+  it('turns the old frame centre pure white and keeps the ink', () => {
+    const px = new Uint8ClampedArray([253, 254, 253, 255, 27, 27, 31, 255, 250, 120, 120, 255]);
+    whitenPaper(px);
+    expect(Array.from(px)).toEqual([255, 255, 255, 255, 27, 27, 31, 255, 250, 120, 120, 255]);
+  });
+
+  it('cuts the frame into nine pieces that cover the whole card', () => {
+    const pieces = nineSlice(828, 1170, 2000);
+    expect(pieces).toHaveLength(9);
+    // Corners keep their scale; the frame's 828 px width maps onto 1080.
+    expect(pieces[0]).toEqual({ from: [0, 0, 90, 92], to: [0, 0, 118, 120] });
+    expect(pieces[8]!.to).toEqual([962, 1896, 118, 104]);
+    // The centre stretches to the inside of the card.
+    expect(pieces[4]!.to).toEqual([118, 120, 844, 1776]);
+    const area = pieces.reduce((sum, p) => sum + p.to[2] * p.to[3], 0);
+    expect(area).toBe(1080 * 2000);
   });
 });

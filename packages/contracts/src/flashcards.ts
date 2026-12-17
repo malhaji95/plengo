@@ -389,6 +389,9 @@ export const updateCardBodySchema = z.object({
   status: contentStatusSchema.optional(),
 });
 
+/** Which face's original upload `GET /admin/cards/{id}/original` returns (the deck frame change). */
+export const cardOriginalQuerySchema = z.object({ face: z.enum(['front', 'back']) });
+
 export type CardImage = z.infer<typeof cardImageSchema>;
 export type StudentDeck = z.infer<typeof studentDeckSchema>;
 export type StudentCard = z.infer<typeof studentCardSchema>;

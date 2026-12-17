@@ -4,6 +4,7 @@ import { z } from 'zod';
 import {
   adminCardListSchema,
   bulkCardsBodySchema,
+  cardOriginalQuerySchema,
   adminCardSchema,
   adminDeckListSchema,
   adminDeckQuerySchema,
@@ -292,6 +293,26 @@ export function adminFlashcardRoutes(c: Container): FastifyPluginAsyncZod {
         },
       },
       async (request) => ok(await f.updateCard(actor(request), request.params.id, request.body)),
+    );
+    app.get(
+      '/cards/:id/original',
+      {
+        schema: {
+          operationId: 'adminCardOriginal',
+          description: 'The original image of one card face, for redrawing the deck frame in the admin.',
+          tags,
+          params: idParams,
+          querystring: cardOriginalQuerySchema,
+        },
+      },
+      async (request, reply) => {
+        const file = await f.cardOriginal(request.params.id, request.query.face);
+        return reply
+          .header('content-type', file.contentType)
+          .header('cache-control', 'private, no-store')
+          .header('x-content-type-options', 'nosniff')
+          .send(file.body);
+      },
     );
     app.delete(
       '/cards/:id',
